@@ -1,0 +1,14 @@
+{
+  "name": "scenariodna-analyzing-trends",
+  "description": "StoryEngine Workshop for Analyzing Trends (Parsons). Released versions only.",
+  "owner": {
+    "name": "Tim Stock, scenarioDNA"
+  },
+  "plugins": [
+    {
+      "name": "storyengine-workshop",
+      "source": "./plugins/storyengine-workshop",
+      "description": "Claude edition of StoryEngine Workshop for Analyzing Trends: the Workshop Primer, the four workshop modules and the final project."
+    }
+  ]
+}

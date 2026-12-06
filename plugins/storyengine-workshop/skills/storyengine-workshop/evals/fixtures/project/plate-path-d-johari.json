@@ -1,0 +1,40 @@
+{
+  "map": "johari",
+  "storyengine_material": false,
+  "key": "Key: Student: from your notes · ◐ hypothesis about knowledge. All notes are synthetic test material.",
+  "cells": {
+    "open": [
+      "Student: both know the tool-borrowing policy (supported by the notes)"
+    ],
+    "blind": [
+      "Student: patrons describe embarrassment asking for repair help",
+      "◐ No evidence management knows: a hypothesis about knowledge"
+    ],
+    "hidden": [
+      "Student: management privately considering removing fees",
+      "◐ No evidence patrons know: a hypothesis about knowledge"
+    ],
+    "unknown": [
+      "Student: future demand after fee removal (open question; neither side can know yet)"
+    ]
+  },
+  "plate": {
+    "title": "What management and patrons each know",
+    "subtitle": "Johari Window for template page 5 · self = library management, others = patrons · synthetic",
+    "notes": [
+      {
+        "head": "Contextual theme",
+        "body": "The barrier patrons describe is social (embarrassment), while the lever management holds is economic (fees)."
+      },
+      {
+        "head": "Why it matters",
+        "body": "Removing fees may not change participation if embarrassment persists. The near-term hypothesis has to test both."
+      },
+      {
+        "head": "Knowledge claims",
+        "body": "Two placements are hypotheses about knowledge: the notes show one side knows and say nothing about the other."
+      }
+    ],
+    "source": "Synthetic fixture from acceptance case 3, written for testing. It describes no real library or policy."
+  }
+}

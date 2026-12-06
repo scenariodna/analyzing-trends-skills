@@ -1,0 +1,40 @@
+{
+  "map": "culture",
+  "show_archetypes": true,
+  "storyengine_material": false,
+  "key": "Key: cell statuses only. Nothing is placed until the source's two items are re-read on the canonical axes.",
+  "cells": {},
+  "status": {
+    "residual": {
+      "status": "not_analyzed"
+    },
+    "dominant": {
+      "status": "not_analyzed"
+    },
+    "disruptive": {
+      "status": "not_analyzed"
+    },
+    "emergent": {
+      "status": "not_analyzed"
+    }
+  },
+  "plate": {
+    "title": "Corrected frame before re-placement",
+    "subtitle": "Case 4 · canonical geometry; source discrepancy kept as evidence",
+    "notes": [
+      {
+        "head": "What the source showed",
+        "body": "Emergent drawn at top left, and two tension pairs (Caregiver-Rebel, Hero-Explorer) that do not mirror across the X axis."
+      },
+      {
+        "head": "Corrected pairs",
+        "body": "Everyman-Rebel, Ruler-Sage, Caregiver-Magician, Hero-Jester, Lover-Creator, Innocent-Explorer."
+      },
+      {
+        "head": "Why every cell is empty",
+        "body": "The two source items were not supplied, so none is drawn. Each cell says not yet analyzed; none claims a search or an absence."
+      }
+    ],
+    "source": "Synthetic acceptance case 4. The two populated source items were not supplied, so none is drawn."
+  }
+}

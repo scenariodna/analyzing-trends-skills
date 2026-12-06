@@ -1,0 +1,23 @@
+{
+  "map": "culture",
+  "title": "Culture Map, canonical frame (case 4)",
+  "subtitle": "Source map had Emergent at top left; its two populated items were not pasted.",
+  "show_archetypes": true,
+  "storyengine_material": false,
+  "key": "Key: cell statuses only. Nothing is placed until the source's two items are re-read on the canonical axes.",
+  "cells": {},
+  "status": {
+    "residual": {
+      "status": "not_analyzed"
+    },
+    "dominant": {
+      "status": "not_analyzed"
+    },
+    "disruptive": {
+      "status": "not_analyzed"
+    },
+    "emergent": {
+      "status": "not_analyzed"
+    }
+  }
+}

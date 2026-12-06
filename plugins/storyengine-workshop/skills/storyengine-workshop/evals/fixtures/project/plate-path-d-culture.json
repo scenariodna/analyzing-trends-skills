@@ -1,0 +1,39 @@
+{
+  "map": "culture",
+  "show_archetypes": true,
+  "storyengine_material": false,
+  "key": "Key: Student: from your notes · ◐ placed by this session, an inference. All notes are synthetic test material.",
+  "cells": {
+    "residual": [
+      "◐ Written liability and borrowing rules: codified, procedural, affirm current lending"
+    ],
+    "dominant": [
+      "◐ Recurring neighborhood repair ritual: repeated, shared, communal"
+    ],
+    "disruptive": [
+      "Student: campaign arguing residents should govern the service (working interpretation)"
+    ],
+    "emergent": [
+      "Student: prototype mobile repair cart (working interpretation; 'prototype' reads Progressive, the Expressive side is open)"
+    ]
+  },
+  "plate": {
+    "title": "Who sets the terms for library repair?",
+    "subtitle": "Culture Map for template pages 6 and 7 · synthetic test material",
+    "notes": [
+      {
+        "head": "Analytic side, across the X axis",
+        "body": "Written rules (Ruler) face an argued case for resident governance (Sage): who holds authority over the service."
+      },
+      {
+        "head": "Expressive side, across the X axis",
+        "body": "A recurring ritual (Lover) meets a prototype cart (Creator): the cart may carry the ritual outward or bypass it."
+      },
+      {
+        "head": "Still open",
+        "body": "Both lower placements are working interpretations. The cart's Expressive reading needs its own words."
+      }
+    ],
+    "source": "Synthetic fixture from acceptance case 3, written for testing. It describes no real library, campaign or program."
+  }
+}

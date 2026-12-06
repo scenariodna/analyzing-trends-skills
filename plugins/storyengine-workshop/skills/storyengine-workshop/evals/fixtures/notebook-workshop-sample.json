@@ -1,0 +1,302 @@
+{
+  "title": "Research notebook: repair cafés",
+  "scope": "Repair cafés in the context of rising replacement costs. Narrative Systems Workshop output, with path B completed.",
+  "as_of": "22 November 2026",
+  "status_note": "Synthetic test material, not a real StoryEngine run. Paths A, C and D were not run, and this notebook does not supply their results.",
+  "sections": [
+    {
+      "heading": "Synthesis",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The output organizes repair cafés around one tension: whether repair stays a volunteer habit held inside insurance rules or becomes a right residents can claim. Path B traced how the story-space reading was built, move by move. The Emergent space is not addressed in the output, so the map leaves it open."
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Key data",
+            "From this analysis"
+          ],
+          "widths": [
+            1,
+            3
+          ],
+          "rows": [
+            [
+              "Question",
+              "Repair cafés in the context of rising replacement costs"
+            ],
+            [
+              "Structure in the source",
+              "Habit inside rules (Residual, Dominant) against a claimed right (Disruptive)"
+            ],
+            [
+              "Technique",
+              "Narrative Systems: story-space Narrative Deep Dive"
+            ],
+            [
+              "Open position",
+              "Emergent not addressed; no movement between spaces evidenced"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Supplied material and provenance",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "#",
+            "Material",
+            "Provenance",
+            "Status"
+          ],
+          "widths": [
+            0.5,
+            3,
+            2,
+            1.6
+          ],
+          "rows": [
+            [
+              "1",
+              "Narrative Systems Workshop output, three story-space items",
+              "StoryEngine (synthetic)",
+              "Generated hypotheses"
+            ],
+            [
+              "2",
+              "Path B instructor guidance on the output",
+              "This session",
+              "Teaching; no new evidence"
+            ],
+            [
+              "3",
+              "Learner's prior: repair cafés are about saving money",
+              "Learner",
+              "Learner judgment"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Technique",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A story-space Narrative Deep Dive reads each signal's language on two axes, Analytic or Expressive and Static or Progressive, then places it in one of four spaces and names the archetype that space carries. It shows where a meaning sits now. It cannot show a movement unless the output gives the meaning at an earlier and a later time."
+        }
+      ]
+    },
+    {
+      "heading": "Culture Map",
+      "blocks": [
+        {
+          "type": "map",
+          "spec": {
+            "map": "culture",
+            "show_archetypes": true,
+            "storyengine_material": true,
+            "key": "Key: StoryEngine: from the workshop output · ◐ placed by this session, an inference. Synthetic test material.",
+            "cells": {
+              "residual": [
+                "StoryEngine: insurance rules that limit what volunteers may fix"
+              ],
+              "dominant": [
+                "StoryEngine: monthly repair evenings as a neighborhood habit"
+              ],
+              "disruptive": [
+                "StoryEngine: a petition for a legal right to repair household goods"
+              ]
+            },
+            "status": {
+              "emergent": {
+                "status": "not_addressed",
+                "material": "the StoryEngine output"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "heading": "What path B taught",
+      "blocks": [
+        {
+          "type": "table",
+          "key": "Key: ◐ inference.",
+          "columns": [
+            "#",
+            "Move",
+            "Epistemic status",
+            "Technique"
+          ],
+          "widths": [
+            0.5,
+            3.2,
+            1.6,
+            2.2
+          ],
+          "rows": [
+            [
+              "1",
+              "Places insurance rules in Residual from \"rules\" and \"limit\"",
+              "◐ Inference",
+              "Narrative Deep Dive"
+            ],
+            [
+              "2",
+              "Places the petition in Disruptive from \"right\" and \"petition\"",
+              "◐ Inference",
+              "Narrative Deep Dive"
+            ],
+            [
+              "3",
+              "Leaves Emergent unaddressed",
+              "Not addressed",
+              "Narrative Deep Dive"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "#",
+            "Move",
+            "What it reveals",
+            "Assumption",
+            "Learner application"
+          ],
+          "widths": [
+            0.5,
+            1.6,
+            2.4,
+            2,
+            2
+          ],
+          "rows": [
+            [
+              "1",
+              "Rules in Residual",
+              "Repair is governed before it is chosen",
+              "Insurance wording reflects practice",
+              "Find one café's actual rules"
+            ],
+            [
+              "2",
+              "Petition in Disruptive",
+              "A rights claim reorganizes the system",
+              "The petition speaks for café users",
+              "Check who signs and why"
+            ],
+            [
+              "3",
+              "Emergent open",
+              "No new technique or material named yet",
+              "Absence is not evidence",
+              "Ask the workshop what is new"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Your hypothesis",
+      "blocks": [
+        {
+          "type": "labeled",
+          "items": [
+            [
+              "Module",
+              "3, Narrative Systems (inferred from the assistant)"
+            ],
+            [
+              "Question",
+              "Repair cafés in the context of rising replacement costs"
+            ],
+            [
+              "Prior",
+              "Repair cafés are about saving money"
+            ],
+            [
+              "Posterior narrative",
+              "Repair cafés also carry a contest over who may repair: rules held by insurers against a claimed right"
+            ],
+            [
+              "Structural result",
+              "Sharpened: the cost frame now sits beside an authority tension"
+            ],
+            [
+              "Falsifier",
+              "Café users describe repair only in terms of cost, never rules or rights"
+            ],
+            [
+              "Horizon",
+              "Near-term, unchanged by this pass"
+            ],
+            [
+              "Template page",
+              "Culture Mapping Narrative Analysis (pages 6-7; page 7 stays a visual page)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Unresolved questions",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "What, if anything, belongs in Emergent? The output does not address it.",
+            "Does the petition's language come from café users or from campaigners?"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Source register",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "#",
+            "Source",
+            "Type",
+            "Used for"
+          ],
+          "widths": [
+            0.5,
+            3,
+            1.6,
+            2.4
+          ],
+          "rows": [
+            [
+              "S1",
+              "Narrative Systems Workshop output (synthetic)",
+              "Generated",
+              "Map and path B"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "No external sources were consulted."
+        }
+      ]
+    },
+    {
+      "heading": "Next move",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Read one repair café's published volunteer rules and quote the line that limits what may be fixed."
+        }
+      ]
+    }
+  ]
+}

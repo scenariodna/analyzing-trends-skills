@@ -1,0 +1,414 @@
+{
+  "title": "Research notebook: library repair services",
+  "scope": "Analyzing Trends final project, Option 4 (Institution Futures). Working notes from paths A, C, D, E and F.",
+  "as_of": "22 November 2026",
+  "status_note": "Synthetic test material. Nothing here is verified evidence about a real library. This notebook is a working companion to the 16-page deck, not the submission.",
+  "sections": [
+    {
+      "heading": "Synthesis",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The project asks how the public library's role changes as residents ask it to support repair, and who gains authority over that service. Your notes point to two gates on participation: liability rules decide what can be lent, and booking rules decide who has time to come. Patrons also describe embarrassment about asking for help, which a fee change would not touch."
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Key data",
+            "From your work so far"
+          ],
+          "widths": [
+            1,
+            3
+          ],
+          "rows": [
+            [
+              "Project question",
+              "Public library repair services in the context of rising replacement costs"
+            ],
+            [
+              "Brief route",
+              "Option 4, Institution Futures (working)"
+            ],
+            [
+              "Sharpest asymmetry",
+              "Patrons' embarrassment (Blindspot) against management's fee option (Facade)"
+            ],
+            [
+              "Long-term change",
+              "Authority over lending moves from the library to a resident body (speculation)"
+            ],
+            [
+              "Open position",
+              "Whether a drop-in format reaches anyone booked sessions miss"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Supplied material and provenance",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "#",
+            "Material",
+            "Provenance",
+            "Status"
+          ],
+          "widths": [
+            0.5,
+            3,
+            2,
+            2
+          ],
+          "rows": [
+            [
+              "1",
+              "Seven PESTELE notes (grant, cost, knowledge exchange, booking, waste, liability, free time)",
+              "Student notes",
+              "Synthetic; unverified"
+            ],
+            [
+              "2",
+              "Johari notes: borrowing policy, embarrassment, fee removal, future demand",
+              "Student notes",
+              "Synthetic; two knowledge claims are hypotheses"
+            ],
+            [
+              "3",
+              "Culture items: written rules, repair ritual, governance campaign, prototype cart",
+              "Student notes; two placements are your interpretations",
+              "Synthetic"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Narrative dynamics (pages 5-7)",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Johari Window: self is library management and others are patrons. Each placement rests on what those actors know; a public search cannot show what an actor knows."
+        },
+        {
+          "type": "map",
+          "spec": {
+            "map": "johari",
+            "storyengine_material": false,
+            "key": "Key: Student: from your notes · ◐ hypothesis about knowledge. All notes are synthetic test material.",
+            "cells": {
+              "open": [
+                "Student: both know the tool-borrowing policy (supported by the notes)"
+              ],
+              "blind": [
+                "Student: patrons describe embarrassment asking for repair help",
+                "◐ No evidence management knows: a hypothesis about knowledge"
+              ],
+              "hidden": [
+                "Student: management privately considering removing fees",
+                "◐ No evidence patrons know: a hypothesis about knowledge"
+              ],
+              "unknown": [
+                "Student: future demand after fee removal (open question; neither side can know yet)"
+              ]
+            }
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "Culture Map: each item is placed by the words that carry it, read on both axes. The cart's Analytic or Expressive side is still open."
+        },
+        {
+          "type": "map",
+          "spec": {
+            "map": "culture",
+            "show_archetypes": true,
+            "storyengine_material": false,
+            "key": "Key: Student: from your notes · ◐ placed by this session, an inference. All notes are synthetic test material.",
+            "cells": {
+              "residual": [
+                "◐ Written liability and borrowing rules: codified, procedural, affirm current lending"
+              ],
+              "dominant": [
+                "◐ Recurring neighborhood repair ritual: repeated, shared, communal"
+              ],
+              "disruptive": [
+                "Student: campaign arguing residents should govern the service (working interpretation)"
+              ],
+              "emergent": [
+                "Student: prototype mobile repair cart (working interpretation; 'prototype' reads Progressive, the Expressive side is open)"
+              ]
+            }
+          }
+        },
+        {
+          "type": "table",
+          "key": "Story-space cells are shaded with the map's colors and keep their names.",
+          "columns": [
+            "#",
+            "Item",
+            "Words that place it",
+            "Story space",
+            "Archetype (partner)"
+          ],
+          "widths": [
+            0.5,
+            1.6,
+            3.2,
+            1.4,
+            1.8
+          ],
+          "rows": [
+            [
+              "M1",
+              "Written rules",
+              "\"written\", \"liability\", \"rules\": procedural; affirm current lending",
+              {
+                "text": "Residual",
+                "space": "residual"
+              },
+              "Ruler (Sage)"
+            ],
+            [
+              "M2",
+              "Repair ritual",
+              "\"recurring\", \"ritual\": repeated; shared",
+              {
+                "text": "Dominant",
+                "space": "dominant"
+              },
+              "Lover (Creator)"
+            ],
+            [
+              "M3",
+              "Governance campaign",
+              "\"arguing\": reasoned; \"residents should govern\": changed system",
+              {
+                "text": "Disruptive",
+                "space": "disruptive"
+              },
+              "Sage (Ruler)"
+            ],
+            [
+              "M4",
+              "Repair cart",
+              "\"prototype\": a trial; X-axis words absent",
+              {
+                "text": "Emergent (open)",
+                "space": "emergent"
+              },
+              "Creator (Lover)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "How the reasoning changed",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Step",
+            "Before",
+            "After",
+            "Result"
+          ],
+          "widths": [
+            1,
+            3,
+            3,
+            1.2
+          ],
+          "rows": [
+            [
+              "C. Scan",
+              "Contested over who sets the terms",
+              "Contested at two gates: liability and scheduling",
+              "Sharpened"
+            ],
+            [
+              "D. Maps",
+              "Participation limited by the two gates",
+              "Adds a social barrier fees do not reach",
+              "Split"
+            ],
+            [
+              "E. Horizons",
+              "Long term: the same service with more branches",
+              "Long term: a resident body governs tools and eligibility",
+              "Split"
+            ],
+            [
+              "F. Contrarian",
+              "Shared facilities strengthen participation",
+              "Holds for residents whose time fits booked sessions",
+              "Localized"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Working hypotheses",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Horizon",
+            "Current narrative",
+            "Falsifier",
+            "Status"
+          ],
+          "widths": [
+            1.2,
+            3.4,
+            2.6,
+            1
+          ],
+          "rows": [
+            [
+              "General",
+              "Libraries shift from lending objects to lending repair capacity, contested at liability and scheduling gates",
+              "Sessions fill evenly across work schedules",
+              "Working"
+            ],
+            [
+              "Near term, about 5 years",
+              "Participation widens only where repair goes to where residents gather; fee removal alone will not",
+              "Participation rises after fee removal with nothing else changed",
+              "Working"
+            ],
+            [
+              "Long term, 20 years or more",
+              "A resident body governs repair tools and eligibility; the library becomes steward",
+              "Resident governance draws only the residents booked sessions reach",
+              "Working"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Template alignment (16 pages)",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Pages",
+            "Template job",
+            "Status",
+            "Where the work is"
+          ],
+          "widths": [
+            0.9,
+            2.6,
+            1.2,
+            3
+          ],
+          "rows": [
+            [
+              "1-2",
+              "Title and introduction",
+              "Working",
+              "Synthesis; key data"
+            ],
+            [
+              "3-4",
+              "Six PESTELE cards",
+              "Working",
+              "Path C cards; notes need real sources"
+            ],
+            [
+              "5-7",
+              "Johari, Culture framework, Culture infographic",
+              "Working",
+              "Maps above; page 7 stays a visual page"
+            ],
+            [
+              "8-11",
+              "Near-term hypothesis, trends, concept, contrarian",
+              "Working",
+              "Hypotheses; drop-in cart test"
+            ],
+            [
+              "12-15",
+              "Long-term hypothesis, trends, concept, contrarian",
+              "Working",
+              "Resident charter; trends missing"
+            ],
+            [
+              "16",
+              "Final thoughts",
+              "Missing",
+              "Not started"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Unresolved questions",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Does the cart's language read Expressive (ritual, gathering) or Analytic (routes, eligibility)?",
+            "Does management know about patrons' embarrassment? The notes cannot show it.",
+            "Who carries liability if residents govern lending?"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Source register",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "#",
+            "Source",
+            "Type",
+            "Used for"
+          ],
+          "widths": [
+            0.5,
+            3,
+            1.6,
+            2.4
+          ],
+          "rows": [
+            [
+              "S1",
+              "Student notes, PESTELE (synthetic)",
+              "Supplied notes",
+              "Cards C1-C6"
+            ],
+            [
+              "S2",
+              "Student notes, Johari and culture items (synthetic)",
+              "Supplied notes",
+              "Pages 5-7"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "No external sources were consulted. Every claim above still needs a real, dated source before it goes into the deck."
+        }
+      ]
+    },
+    {
+      "heading": "Next move",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Quote the clause that limits tools from one real library lending policy, with its date, and add it to the source register as S3."
+        }
+      ]
+    }
+  ]
+}
