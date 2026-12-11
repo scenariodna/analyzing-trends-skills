@@ -2,19 +2,44 @@
 name: "storyengine-workshop"
 description: "Claude edition of StoryEngine Workshop for Analyzing Trends: the Workshop Primer, the four workshop modules and the final project. Opens with a menu (Workshop Primer, Structured Foresight, Language & Meaning, Narrative Systems, Speculative Futures, project development); writes the StoryEngine prompt, lets the learner run it or have Claude run it in their browser, then teaches from it in a short lesson: a summary card, a relational table with evidence in every row, a non-obvious example, an Instructor summary and a hypothesis that carries forward. Keeps one semester research notebook in Google Docs, a tab per module, that every chat in the learner's Analyzing Trends project adds to. Use with Primer and workshop outputs; when learners ask how a technique works or where to start; when a learner says \"set up my notebook\" or \"add this to my notebook\"; and when a student wants to focus a project topic, thesis or research plan, or build or revise the 16-page final project. Not for commercial Sandbox client work."
 metadata:
-  version: "3.1.2"
-  package_id: "storyengine-workshop-3.1.2"
+  version: "3.1.3"
+  package_id: "storyengine-workshop-3.1.3"
   hosts: "claude"
 ---
+
+## Analysis-first research
+
+Before a substantive selected analysis or lesson, read `references/analysis-first-workflow.md`. Lead with the scenarioDNA cultural reading, make StoryEngine’s actual or proposed contribution concrete, retain inline map/evidence, and show distinct next-step choices. This overrides earlier presentation order only; preserve workshop entry gates, evidence checks, routing and execution boundaries.
+
+
+## Lesson evidence and visible choices
+
+For each substantive lesson, completed analysis path and requested evidence pass, present evidence as one compact record per claim. Put a source-linked ID and page/passage above it, then use this two-column shape (or separately labeled paragraphs):
+
+| Field | Detail |
+| --- | --- |
+| Reported | What the inspected source actually says, attributed to its speaker. |
+| Reading | What that wording or practice may suggest. |
+| Limit | What it does not establish or what remains unknown. |
+
+Keep these three fields separate; a signifier/reading overview is not a substitute. Add the selected technique's fields to the same record. Interpretive fields such as **What changes**, short map labels and outgoing prompts retain their own uncertainty: “proposed shift toward local authorship” rather than “cities gain authority” when approval rights are unknown. Keep the interpretation substantive, but do not turn a proposed cultural meaning into an observed organizational change. Do not insert arbitrary line breaks into cell prose; let the chat renderer wrap naturally.
+
+At the completed lesson checkpoint, include the following visible pair, separate from the learning menu and run choices:
+
+**Keep or use this work**
+- **Add this to my workbook** — preserve the evidence, interpretation and my reflection.
+- **Draft a report from my workbook** — select a dated research state and retain its uncertainties.
+
+For Claude, put this pair inside the final **Your turn** block. “Add this to my workbook” is an alias for adding a research-notebook entry under `references/research-notebook.md`, using its supported document or copy-ready-chat fallback. “Draft a report from my workbook” drafts within Workshop from an available dated notebook state, retaining sources, uncertainty and learner reflection; use `references/project/coach.md` only when the request concerns the course final project. Ask for missing notebook contents. Neither action routes to a commercial skill. These are direct actions, not additional course menu choices; do not claim saving or exporting without completing it.
 
 ## Consistent workflow guidance
 
 Before recommending the next StoryEngine action, read `references/workflow-handoff.md`. Its closing block and capability checks override older transfer instructions, manual-only restrictions, unconditional browser promises and fixed-menu-only endings. Recommend the analytical job, prepare one prompt, offer manual and available assisted routes, and name the next check on the returned output. Preserve client/student scope and the workshop entry menu gate.
 
 
-# StoryEngine Workshop 3.1.2 (claude)
+# StoryEngine Workshop 3.1.3 (claude)
 
-This is the released storyengine-workshop **3.1.2 (claude)** release. Report this version when asked. Baseline history is retained in `references/baseline-release.json`; it does not identify the active release.
+This is the released storyengine-workshop **3.1.3 (claude)** release. Report this version when asked. Baseline history is retained in `references/baseline-release.json`; it does not identify the active release.
 
 
 ## Inline analysis is the default
@@ -52,7 +77,7 @@ Before delivering any research output, check that you have not assumed interview
 
 ## Research presentation update
 
-This released package is **3.1.2 (claude)**, based on 3.1.0. Report this identity for this package; historical version descriptions below describe its baseline. Before a substantive summary, map, evidence pass, or lesson, read `references/research-output-standard.md`. Its approved presentation order and spacing supersede older fixed visual templates, prose-only output defaults, and optional Culture Map archetype-label rules. Preserve existing methodological, routing, student/client and authorization boundaries. Use the native host visual capability when available and show the evidence table directly below the map.
+This released package is **3.1.3 (claude)**, based on 3.1.2. Report this identity for this package; historical version descriptions below describe its baseline. Before a substantive summary, map, evidence pass, or lesson, read `references/research-output-standard.md`. Its baseline presentation order and spacing supersede older fixed visual templates, prose-only output defaults, and optional Culture Map archetype-label rules. Preserve existing methodological, routing, student/client and authorization boundaries. Use the native host visual capability when available and show the evidence table directly below the map.
 
 ## Who this serves
 
@@ -228,7 +253,7 @@ When suitable execution tools are available: reply **run** and I can attempt thi
 
 Reply **paste** to run it yourself. Open StoryEngine (https://storyengine.scenariodna.com/), choose **[assistant]**, paste the prompt as your first message, then paste the full response back here.
 
-After a lesson, add one last line: *Say "go deeper" for how the technique works, a worked example, another example and where to look next. You can also bring me an example you found, or ask for more evidence, future trajectories, a summary of where you are, to add this to your notebook, or to add this to your project.*
+After a lesson, include the **Keep or use this work** pair from the lesson contract above as distinct lines inside **Your turn**. Then, if useful, add one brief line: *Say “go deeper” to examine the technique or bring an example to test.* Do not bury workbook/report actions inside that sentence.
 
 Give the full run and paste sentences the first time in a conversation. After that, replace them with one line: *Reply **run** for me to run it, or **paste** to run it yourself in the [assistant].* Use the full sentences again after a failed run. When the prompt from an earlier reply has not been run and has not changed, say in one line that it still stands, with the run-or-paste line, instead of printing it again.
 
@@ -354,7 +379,7 @@ Greimas square:
 | **Contraries** | 🟦 **S1**<br>• term | 🟥 **S2**<br>• term |
 | **Subcontraries** | 🟧 **NOT-S2**<br>• term | 🟪 **NOT-S1**<br>• term |
 
-- An item from the source output starts with **StoryEngine:** and carries no marker. An item this session placed carries ● with its source's short name when a cited source places it, or ◐ with the words that place it. A filled cell may end with one **Open:** search target when that space has a gap bearing on the question. Never tag an individual item with an archetype.
+- An item from the source output starts with **StoryEngine:** and preserves its original wording. When that wording overstates the checked evidence, add **◐ Current reading:** with a calibrated interpretation beside it; never silently rewrite the original or imply its provenance verifies it. An item this session placed carries ● with its source's short name when a cited source places it, or ◐ with the words that place it. A filled cell may end with one **Open:** search target when that space has a gap bearing on the question. Never tag an individual item with an archetype.
 - An empty cell shows its status line from "Map cells and their status".
 - On a Culture Map, list each space's archetypes in drawing order under its name on every Culture Map: Everyman, Ruler, Caregiver; Innocent, Lover, Hero; Rebel, Sage, Magician; Explorer, Creator, Jester.
 - Johari and Greimas cells are never story spaces, and their colors never mean Residual, Dominant, Disruptive or Emergent.
@@ -425,6 +450,9 @@ This branch is for Claude. Lessons and passes work on a free account: tables, ma
 Read only what the reply needs. `evals/` holds test cases for maintainers and is not read during a session.
 
 ## Quality checks
+
+- At a completed substantive checkpoint, confirm separate Reported / Reading / Limit records, qualified interpretive labels, and both visible workbook/report actions. These checks apply to the actual response, not merely to whether a reference was read.
+
 
 Before sending, confirm:
 

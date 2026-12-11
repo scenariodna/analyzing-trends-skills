@@ -1,27 +1,22 @@
 {
   "name": "storyengine-workshop",
-  "version": "3.1.2",
+  "version": "3.1.3",
   "host_package": "claude",
-  "package_id": "storyengine-workshop-3.1.2-claude",
-  "status": "released",
+  "package_id": "storyengine-workshop-3.1.3-claude",
+  "status": "approved-release",
   "published": true,
-  "baseline_version": "3.1.1",
+  "baseline_version": "3.1.2",
   "prepared": "2026-12-11",
   "changes": [
-    "Inline research is primary; exports optional",
-    "Compact canonical Culture Map with quadrant colors, axes and archetypes",
-    "Evidence directly below; preserve provenance",
-    "Scope report appendix guidance to report artifacts",
-    "Narrow evidence records use explicit short lines, linked IDs and separate observation/reading/limit",
-    "All inline relational comparisons use numbered two-column records; resolve legacy multi-column template conflict",
-    "Consistent next-assistant rationale, prepared prompt, manual/available-assisted routes, return check and truthful execution status"
+    "Analysis-first scenarioDNA synthesis; truthful case-specific StoryEngine contribution; visible next steps; existing inline layout and source checks retained",
+    "Separate lesson evidence records, qualified technique labels, visible workbook/report actions and resolved closing-menu conflict"
   ],
   "validation": {
-    "status": "Focused installed workflow guidance tested; see private workflow-retest for scope and unresolved source-mapping finding",
-    "scripts": "unchanged from approved baseline"
+    "status": "Focused installed checks reviewed; instruction advisory applied to Workshop",
+    "scope": "No new external research or gateway runs; existing Integration check retained; one fresh Workshop check per host"
   },
   "files": {
-    "SKILL.md": "cc1670f92f6935eb3a28921244d75b63868f9b7bf4e8caf0ce3a34d7609ade2e",
+    "SKILL.md": "932da7e6932e7a1a8389f93a0bcbdff28b7850553e691e99182893c0c378b295",
     "assets/icon.svg": "e9301497fa98ef56aaca7ede0857b9a18dc06c34040f0679c609a6bf49b1d38b",
     "assets/one-sheet/futures-layout-reference.png": "224efc7f3759a97c359cbf6d185d28f636087b7bf3584e0a4876d96500af4256",
     "assets/one-sheet/gold-standard-one-sheet.png": "0ebd71851ad3009552304d0e43bcf3a8b58752ab0593a44b68506dd6512ba3bc",
@@ -41,11 +36,12 @@
     "evals/project-cases.md": "1716c7de5317d7a126b928e755ef1f3ea0654537b8c6f4c6547e311942e0c7eb",
     "evals/static_checks.py": "33b95b9c0d4ddbff2e29ac5a550351dd8991d6c66c4a45547788798384ca296d",
     "evals/worked-example-path-b.md": "7e02bde153609732fe9a8f4c1cf25286740e4148dbbc9055de733a8d9886c9ae",
+    "references/analysis-first-workflow.md": "8c1de71eacb2703ad89ad437c0b59b8bccd56e69c21a7abcf2c36a2b03b8a888",
     "references/baseline-release.json": "11d8af8edd18840ad27c07fc74916215403572087e9ecc70fd0e54b1c6531de5",
     "references/concise-workshop-opening.md": "e71c87692787a5b0e217639dc8c2b7498b5b9a752a5e77ae3f10e215634c6c2a",
     "references/course-map.md": "c121beef52707c985e9772f79bf5f0337455ba41f547009b558138f3f23153fd",
     "references/hosts-and-rendering.md": "83badc2c18214c28def5aabcd885c2f864ba8e1df3bc26aecba1ec12e490138e",
-    "references/inline-research-presentation.md": "4636143b36381a9d9039d85751cdcb960134ac34ee926447aba9f49d0409a07f",
+    "references/inline-research-presentation.md": "7ad4e200bd1b23c47f05e5102a990ee734605cbcd531637912fb97f0e2e6b6eb",
     "references/learning-checks.md": "8c152c179b8b73e515e8e952e085730f94e25e0a384840277652ea776946ca00",
     "references/map-geometry-standards.md": "4b2877673d97e9c8590a5ebedd5d1a338f4f65fcfc8abc957d3a6e54f05de713",
     "references/one-sheet/exercise-standards.md": "ef696df6a04f58042309a555a2fb63fd62da80ed02b41a8eea606cd6793c296b",
@@ -73,12 +69,12 @@
     "references/quick-start.md": "0f9e9b16a8dc2d998dc5941f48652d0cf1574e5116f6310251446ffde16a0300",
     "references/release-notes.md": "b1d9182bd6352371bb60461bde72496a9cf52efb0c39371373e9b5ed2e4ff0d4",
     "references/research-notebook.md": "1d5b7241a20c61ce20e0d99a3085931fbdd13cfae871481860b5ff980ec9c688",
-    "references/research-output-standard.md": "93dba17f75058f931315c5c527b7ea5ecc76e7e9507b225a1335054c08483d06",
+    "references/research-output-standard.md": "116861aa3fce987de9e120344b94f18775ed19851f150b60531a412b7ead457e",
     "references/structural-pressure-test.md": "535b94046ccf79b5fc1ee3afab2b6bfb5458658f84d4efde2ec631150a72801b",
     "references/technique-learning-map.md": "9a1c6bfee7b8f10e3bed596b4397558b8c5d7904efb50e3f787de2c9a2fe0ca0",
     "references/technique-tables.md": "87b49eadf3d317c78ee1faf6d45b526bb0764dfdba5918cc93ce6de4a81ba06d",
     "references/visual-templates.md": "eb805405f8e2d2b5d630e11150fcaf5c74e3b7c30bfea65dff6c1008478bf9a4",
-    "references/workflow-handoff.md": "e1bf45d39a2e22af89c6de33ead975ecc8fd05ae35b725d8946d9509ed04e126",
+    "references/workflow-handoff.md": "3d28a930da45d3abda34566bef8f57f8abf303d8a1b81e7c1aae506ad1610867",
     "references/workshop-registry.md": "6b7f50b85241bdef734146e530f07d4fb6ccb57ed7dee443b085f9f5143bfa1b",
     "scripts/build_map_plate.py": "ddbe403e3349f52e8ea4c9ba799184a236a236f00e63276dc933004ff7bda160",
     "scripts/build_notebook_docx.py": "5749ff81c5564eede568c439625d6e84d73c204c071772f3c2b40f08ff3c7ea7",
@@ -104,5 +100,5 @@
     "scripts/verify_metadata_only_edit.py": "bdeb09d8060619199031d80bac87df901f396e685e0e8e4b1243609895237128"
   },
   "approved": "2026-12-11",
-  "tested_candidate": "3.1.2-rc.6"
+  "tested_candidate": "3.1.3-rc.3"
 }

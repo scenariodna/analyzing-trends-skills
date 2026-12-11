@@ -1,5 +1,7 @@
 # Inline research presentation
 
+For the opening synthesis and visible next-step choices, apply `analysis-first-workflow.md` first. Preserve the methodological and evidence requirements below.
+
 Apply this automatically to substantive analysis in the conversation. The user need not request visual formatting. Keep ordinary setup questions, navigation gates and brief follow-ups proportionate. This governs chat presentation; a requested report, plate or one-sheet retains its export specification.
 
 ## Primary reading experience

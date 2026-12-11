@@ -1,5 +1,7 @@
 # StoryEngine workflow handoff
 
+For the opening synthesis and visible next-step choices, apply `analysis-first-workflow.md` first. Preserve the methodological and evidence requirements below.
+
 Apply this at every substantive investigation or lesson handoff. It supersedes older manual-only, never-offer-assisted, unconditional browser promises, and fixed-menu-only endings. Preserve the package's client/student scope, workshop entry menu gate, analytical method, evidence standards and canonical maps. A local learning menu may precede this closing block; it must not replace the next StoryEngine action.
 
 ## Choose the analytical job first

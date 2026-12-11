@@ -1,5 +1,7 @@
 # Research output standard · candidate 2026-12-10
 
+For the opening synthesis and visible next-step choices, apply `analysis-first-workflow.md` first. Preserve the methodological and evidence requirements below.
+
 Use this standard for substantive research summaries, teaching from StoryEngine output, maps, and evidence passes. It governs presentation where older templates conflict; keep their method, geometry, scope, navigation, and authorization rules. Scale to the request: a brief follow-up needs only the changed finding and next action, not a complete report.
 
 ## Chat delivery takes precedence
