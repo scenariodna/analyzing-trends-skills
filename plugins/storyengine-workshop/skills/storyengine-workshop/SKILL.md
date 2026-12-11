@@ -2,15 +2,24 @@
 name: "storyengine-workshop"
 description: "Claude edition of StoryEngine Workshop for Analyzing Trends: the Workshop Primer, the four workshop modules and the final project. Opens with a menu (Workshop Primer, Structured Foresight, Language & Meaning, Narrative Systems, Speculative Futures, project development); writes the StoryEngine prompt, lets the learner run it or have Claude run it in their browser, then teaches from it in a short lesson: a summary card, a relational table with evidence in every row, a non-obvious example, an Instructor summary and a hypothesis that carries forward. Keeps one semester research notebook in Google Docs, a tab per module, that every chat in the learner's Analyzing Trends project adds to. Use with Primer and workshop outputs; when learners ask how a technique works or where to start; when a learner says \"set up my notebook\" or \"add this to my notebook\"; and when a student wants to focus a project topic, thesis or research plan, or build or revise the 16-page final project. Not for commercial Sandbox client work."
 metadata:
-  version: "3.1.1"
-  package_id: "storyengine-workshop-3.1.1"
+  version: "3.1.2"
+  package_id: "storyengine-workshop-3.1.2"
   hosts: "claude"
 ---
 
-# StoryEngine Workshop 3.1.1 (claude)
+## Consistent workflow guidance
 
-This is the unreleased storyengine-workshop **3.1.1 (claude)** candidate. Report this version when asked. Baseline history is retained in `references/baseline-release.json`; it does not identify the active candidate.
+Before recommending the next StoryEngine action, read `references/workflow-handoff.md`. Its closing block and capability checks override older transfer instructions, manual-only restrictions, unconditional browser promises and fixed-menu-only endings. Recommend the analytical job, prepare one prompt, offer manual and available assisted routes, and name the next check on the returned output. Preserve client/student scope and the workshop entry menu gate.
 
+
+# StoryEngine Workshop 3.1.2 (claude)
+
+This is the released storyengine-workshop **3.1.2 (claude)** release. Report this version when asked. Baseline history is retained in `references/baseline-release.json`; it does not identify the active release.
+
+
+## Inline analysis is the default
+
+Before substantive analysis, read `references/inline-research-presentation.md`. Deliver the map, hypotheses, data summary and evidence in the conversation when relevant, without a formatting request. This takes precedence over artifact-first rendering, appendix-only instructions and older multi-column comparison templates for chat output. Relational comparisons use numbered two-column records; required technique fields become rows, never omitted. Preserve method, provenance, routing and the Workshop menu gate; apply this standard when the selected analysis runs. Export renderers apply to requested files, not to ordinary inline Markdown maps.
 
 ## Evidence wording and map coverage
 
@@ -41,9 +50,9 @@ State absence within the material reviewed: “no measurement found in these sou
 
 Before delivering any research output, check that you have not assumed interviewees, regular customers, former customers, or contributors to a count change are separate groups. Their overlap is unknown without linked evidence. Visits are not distinct visitors. Apply the audience-overlap rule in `references/research-output-standard.md` to every summary, table and caption.
 
-## Candidate research presentation update
+## Research presentation update
 
-This unreleased candidate is **3.1.1 (claude)**, based on 3.1.0. Report this identity for this package; historical version descriptions below describe its baseline. Before a substantive summary, map, evidence pass, or lesson, read `references/research-output-standard.md`. Its approved presentation order and spacing supersede older fixed visual templates, prose-only output defaults, and optional Culture Map archetype-label rules. Preserve existing methodological, routing, student/client and authorization boundaries. Use the native host visual capability when available and show the evidence table directly below the map.
+This released package is **3.1.2 (claude)**, based on 3.1.0. Report this identity for this package; historical version descriptions below describe its baseline. Before a substantive summary, map, evidence pass, or lesson, read `references/research-output-standard.md`. Its approved presentation order and spacing supersede older fixed visual templates, prose-only output defaults, and optional Culture Map archetype-label rules. Preserve existing methodological, routing, student/client and authorization boundaries. Use the native host visual capability when available and show the evidence table directly below the map.
 
 ## Who this serves
 
@@ -215,7 +224,7 @@ When the next step is a StoryEngine run, the block reads:
 [the prompt, in the shape in references/workshop-registry.md]
 ```
 
-Reply **run** and I will open StoryEngine in your browser, run this prompt once, and bring the response back here. You need a paid Claude plan with Claude in Chrome or the Claude desktop app, and you need to be signed in to StoryEngine.
+When suitable execution tools are available: reply **run** and I can attempt this one StoryEngine step and bring its response back. You handle sign-in if needed. Otherwise use the manual route below; do not promise execution.
 
 Reply **paste** to run it yourself. Open StoryEngine (https://storyengine.scenariodna.com/), choose **[assistant]**, paste the prompt as your first message, then paste the full response back here.
 
@@ -223,7 +232,7 @@ After a lesson, add one last line: *Say "go deeper" for how the technique works,
 
 Give the full run and paste sentences the first time in a conversation. After that, replace them with one line: *Reply **run** for me to run it, or **paste** to run it yourself in the [assistant].* Use the full sentences again after a failed run. When the prompt from an earlier reply has not been run and has not changed, say in one line that it still stands, with the run-or-paste line, instead of printing it again.
 
-"run" approves that prompt for one pass, under the rules in `references/workshop-registry.md` (Running StoryEngine for the learner). When this conversation has no browser tools, replace the run sentence with: *Running it for you needs Claude in Chrome or the Claude desktop app on a paid Claude plan, which this chat does not have, so run it yourself:* and keep the paste sentence.
+"run" approves the displayed prompt for one pass only. Apply `references/workflow-handoff.md` for available tools, the no-browser wording and recovery; keep the manual route complete.
 
 ## Module flow (A to E)
 
@@ -289,7 +298,7 @@ The analysis is delivered in the conversation as plain markdown that renders on 
 
 **Tables.**
 
-- No chat table is wider than five columns. When a path has more dimensions, it uses two linked tables, each starting with the row number and the item's short name, so no row needs scrolling back to understand.
+- Inline relational comparisons use numbered two-column records, not four- or five-column tables. Preserve every technique field as a row, with sources and uncertainty beside the claim. Follow `references/inline-research-presentation.md`, including for comparisons after the map evidence; canonical maps retain their 2×2 geometry.
 - Every table does a job no other part of the reply does. Do not restate the Summary in Key data, Key data in the cards, or the tables in the pattern paragraphs.
 - Keep cells concise but analytical. A point that needs a full sentence of reasoning goes in the prose, not into a cell shortened to a vague label.
 - Use the column headings each path gives, so two paths on one topic can be compared.

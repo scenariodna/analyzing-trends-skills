@@ -1,5 +1,7 @@
 # Technique tables and Instructor summaries
 
+**Inline layout override:** Follow the compact relational-record rule in `inline-research-presentation.md`. All column lists and multi-column examples below define analytical fields only. In chat, render each comparison item as a numbered two-column record, with one row per field, sources, uncertainty and the next check retained. References to rows mean record numbers. Never restore a wide table after the map evidence.
+
 Read this for every lesson, technique card and Go deeper reply. Find the technique the StoryEngine output ran (its own label first, then `course-map.md`; if neither names it, infer it and say so in the lesson's first sentence). Each technique has:
 
 - **Table:** the columns of the lesson's relational table, left to right. Four to six rows. Every row develops evidence in its evidence column (Evidence or search target, or the technique's own evidence columns such as New evidence or Evidence for and against): a sourced item (●, short source and date), an inference (◐, with the words that support it), or **Open:** a specific search target. Never leave it blank and never write "no evidence" or "not found".

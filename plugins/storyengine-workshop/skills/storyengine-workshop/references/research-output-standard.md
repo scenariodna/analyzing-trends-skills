@@ -2,6 +2,10 @@
 
 Use this standard for substantive research summaries, teaching from StoryEngine output, maps, and evidence passes. It governs presentation where older templates conflict; keep their method, geometry, scope, navigation, and authorization rules. Scale to the request: a brief follow-up needs only the changed finding and next action, not a complete report.
 
+## Chat delivery takes precedence
+
+For conversational output, read `inline-research-presentation.md` and show the map and evidence together in the chat. Native Markdown with colored quadrant markers is the default when inline styling is unavailable. An image, artifact pane or downloadable report is not a substitute. The canonical geometry, palette and evidence distinctions below still apply.
+
 ## Division of labor
 
 StoryEngine supplies structure, scaffolding, and analysis of data and information: relationships, tensions, placements, and hypotheses. It can supply initial evidence and source leads to establish a hypothesis. Its analysis is not itself evidence. Inspect the underlying source before treating an initial factual claim as verified. Thin initial evidence gives the host a research question; it does not invalidate the structural method.
@@ -35,7 +39,7 @@ Prefer one concise reading per cell when that preserves the distinctions; show m
 
 Leave an unplaced space open with a useful research question; absence of a placement is not absence of a phenomenon. Preserve a supplied StoryEngine hypothetical or speculative placement with that label rather than silently deleting it for lack of evidence. Alternatively, move it to a clearly labelled possibilities note and record that display decision. Never invent a new practice to complete the grid. Report actual corrections separately from preserved structure; do not call the whole analysis unchanged after correcting a consequential method error.
 
-Use native inline visual tools where available. Inspect their actual capabilities; do not assume one vendor's tool exists on another. A portable rendered HTML or image can serve when the host supports it. Without visual tools use a coordinate-labelled Markdown map with colour markers and the same archetype labels, followed by the evidence table. Do not claim a graphic or image exists unless produced. Never show two renditions of the same map in a single reply.
+Use native inline visual tools where available. Inspect their actual capabilities; do not assume one vendor's tool exists on another. A portable rendered HTML or image can serve for a requested export; it does not replace the inline chat map. Without visual tools use a coordinate-labelled Markdown map with colour markers and the same archetype labels, followed by the evidence table. Do not claim a graphic or image exists unless produced. Never show two renditions of the same map in a single reply.
 
 ## Evidence integrity and research direction
 

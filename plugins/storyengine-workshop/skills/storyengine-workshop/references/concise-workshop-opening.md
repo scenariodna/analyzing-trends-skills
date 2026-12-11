@@ -1,5 +1,7 @@
 # Concise illustrated workshop opening
 
+**Scope:** The linked appendix and two-column front layout below apply to requested report artifacts. In ordinary chat, keep the opening concise but show the relevant map and detailed evidence immediately below it in the same response, following `inline-research-presentation.md`. Never hide the analysis behind an export or appendix link. The opening word budget does not cap the full lesson or its evidence.
+
 Use for the opening of a substantive workshop lesson, illustrated summary or workshop research report. Keep the analytical depth in the linked appendix; shorten the front by editing, never by shrinking type or clipping content. This supersedes an earlier report's long opening layout when continuing its workbook. Preserve earlier editions unchanged.
 
 ## Editorial budget and order

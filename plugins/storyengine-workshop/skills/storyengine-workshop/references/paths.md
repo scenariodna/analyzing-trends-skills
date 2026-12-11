@@ -1,5 +1,7 @@
 # The lesson and the on-request passes
 
+**Inline layout override:** Follow the compact relational-record rule in `inline-research-presentation.md`. All column lists and multi-column examples below define analytical fields only. In chat, render each comparison item as a numbered two-column record, with one row per field, sources, uncertainty and the next check retained. References to rows mean record numbers. Never restore a wide table after the map evidence.
+
 Read this file whenever StoryEngine output arrives or the learner asks for evidence, futures, a notebook or a plate. SKILL.md holds the rules that govern every reply: structure first, epistemic labels, map-cell status, presentation defaults, the Your hypothesis block and the Your turn block. This file holds what each pass does and which tables it uses.
 
 ## The lesson
