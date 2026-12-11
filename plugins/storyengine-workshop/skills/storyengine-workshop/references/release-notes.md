@@ -77,11 +77,11 @@ Parent: 3.0.0-beta.1. Same internal name, `storyengine-workshop-beta`.
 
 ## 3.0.0-beta.1 (Claude branch, beta, prepared 27 November 2026)
 
-Parents: StoryEngine Workshop 2.6.0-rc.2 and Final Futures Project Coach — Visual 2.1.0-rc.2. Internal name `storyengine-workshop-beta`, so it can be installed beside the current skills for testing. At release it takes the name `storyengine-workshop` and retires `develop-final-futures-project-visual`.
+Parents: StoryEngine Workshop 2.6.0-rc.4 and Final Futures Project Coach — Visual 2.1.0-rc.4. Internal name `storyengine-workshop-beta`, so it can be installed beside the current skills for testing. At release it takes the name `storyengine-workshop` and retires `develop-final-futures-project-visual`.
 
 - Menu F, "Help me focus and develop my project idea", added after E. The gate, the six-line menu and every quality check now name A-F.
 - The coach's A-G paths become seven internal stages under F (Topic focus, Materials, Context, Narrative dynamics, Futures, Contrarian, Final project). Students ask in their own words; stages are never shown as a submenu. Coach row IDs C1-C6 become S3-1 to S3-6.
-- Coach material moved to `references/project/` (coach.md, stages.md, course brief and template, presentation, analysis discipline, methods and assessment, StoryEngine in the project, project notebook, both PDFs). It loads only when F runs, so module paths cost what they did in 2.6.0-rc.2.
+- Coach material moved to `references/project/` (coach.md, stages.md, course brief and template, presentation, analysis discipline, methods and assessment, StoryEngine in the project, project notebook, both PDFs). It loads only when F runs, so module paths cost what they did in 2.6.0-rc.4.
 - Stage 1 adds a Research plan table (technique and module, what it does for the topic, template page). Every stage ends with Take it into the modules, which replaces the coach's Optional deeper research advisory with a full Back in StoryEngine prompt.
 - A first message about the project goes straight to F with no course-position question. F never blocks on the module.
 - The project record feeds paths A-D: the Prior line uses the record's general hypothesis when the topic matches.
@@ -90,7 +90,7 @@ Parents: StoryEngine Workshop 2.6.0-rc.2 and Final Futures Project Coach — Vis
 - New `references/quick-start.md`; `scripts/build_map_plate.py` and its test added from the coach.
 - Static checks extended for F, the project references, the receipt and the removal of Codex.
 
-## 2.6.0-rc.2 (Claude branch, release candidate, prepared 22 November 2026)
+## 2.6.0-rc.4 (Claude branch, release candidate, prepared 22 November 2026)
 
 Parent: 2.5.3. Host branch: Claude only. The ChatGPT branch (2.2.3) is maintained separately and is unchanged.
 

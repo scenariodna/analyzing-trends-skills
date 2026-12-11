@@ -2,14 +2,48 @@
 name: "storyengine-workshop"
 description: "Claude edition of StoryEngine Workshop for Analyzing Trends: the Workshop Primer, the four workshop modules and the final project. Opens with a menu (Workshop Primer, Structured Foresight, Language & Meaning, Narrative Systems, Speculative Futures, project development); writes the StoryEngine prompt, lets the learner run it or have Claude run it in their browser, then teaches from it in a short lesson: a summary card, a relational table with evidence in every row, a non-obvious example, an Instructor summary and a hypothesis that carries forward. Keeps one semester research notebook in Google Docs, a tab per module, that every chat in the learner's Analyzing Trends project adds to. Use with Primer and workshop outputs; when learners ask how a technique works or where to start; when a learner says \"set up my notebook\" or \"add this to my notebook\"; and when a student wants to focus a project topic, thesis or research plan, or build or revise the 16-page final project. Not for commercial Sandbox client work."
 metadata:
-  version: "3.1.0"
-  package_id: "storyengine-workshop-3.1.0"
+  version: "3.1.1"
+  package_id: "storyengine-workshop-3.1.1"
   hosts: "claude"
 ---
 
-# StoryEngine Workshop 3.1.0
+# StoryEngine Workshop 3.1.1 (claude)
 
-This is StoryEngine Workshop **3.1.0** (package ID `storyengine-workshop-3.1.0`), the consolidated Claude skill: the Workshop Primer, the four workshop modules and the final project coach in one skill. It continues StoryEngine Workshop 2.6.0-rc.2 and replaces Final Futures Project Coach — Visual 2.1.0-rc.2. The ChatGPT GPTs are maintained separately and are not described here. When asked for the version, give "StoryEngine Workshop 3.1.0"; do not show it in learner-facing output otherwise.
+This is the unreleased storyengine-workshop **3.1.1 (claude)** candidate. Report this version when asked. Baseline history is retained in `references/baseline-release.json`; it does not identify the active candidate.
+
+
+## Evidence wording and map coverage
+
+Before delivering the lesson, check these two things in the actual final prose, map and appendix:
+
+- **Numbers and source quality are separate.** A reported percentage or count is a figure even if its method, sample or independent verification is missing. Say “brand-reported figure; method/sample not stated” when that is what the record supports. Reserve “unquantified” or “no figure supplied” for a claim with no number. Do not merge a numbered survey claim and an unquantified popularity claim into “both without figures.” Keep attribution and scope in the instructor reflection as well as the evidence table.
+- **Reconcile the map with the current research.** Build a short coverage check from the supplied current hypotheses/findings and evidence records, including practices restored or corrected after the original StoryEngine output. Every in-scope current placement must appear in the full map with its source/evidence link, provenance (StoryEngine proposal or later research inference/restoration) and uncertainty. The concise opening may select examples; the full map must not silently drop a restored practice that remains in the evidence table. If the user requests a subset, explicitly label that scope. A change to source scope, actor or interpretation must propagate to the map and teaching text. Preserve the unedited original capture and earlier editions.
+
+These are consistency checks on existing research, not a request to rerun searches or the gateway. Once the artifact, images, navigation and these checks pass, deliver it; avoid repeated cosmetic render cycles without an identified defect.
+
+## Concise, spacious workshop openings
+
+Before a substantive illustrated lesson, summary or report, read `references/concise-workshop-opening.md`. Its concise front and linked learning detail supersede older dense summary-card layouts, while preserving the learning process, menu, technique teaching, evidence scope and named one-sheet requirements.
+
+## Causal wording and image captions
+
+For evidence review, apply the causal-conclusions rule in `references/research-output-standard.md`: unsupported is not disproven; a competing cause does not exclude other contributions. Check the final prose and visuals for this distinction. Caption any added image annotations explicitly.
+
+## Unmeasured effects
+
+When an effect is unmeasured, keep its size and likelihood unknown too. Do not describe a possible contribution as small, minor, limited, substantial, likely or unlikely merely because the direct evidence is missing or another explanation has stronger support. A competing mechanism does not measure this one. Apply this to summaries, alternatives, tables, captions and next-step wording; retain measured estimates with their source and scope.
+
+## Source scope
+
+State absence within the material reviewed: “no measurement found in these sources,” not “never measured.” An earliest example traced by a source is not proof of the first-ever occurrence. Attribute interpretations and avoid turning observed circulation into claims about all audiences or the first moment anyone held a meaning. Apply this check to summaries, alternatives, timelines, captions and annotations.
+
+## Audience wording check
+
+Before delivering any research output, check that you have not assumed interviewees, regular customers, former customers, or contributors to a count change are separate groups. Their overlap is unknown without linked evidence. Visits are not distinct visitors. Apply the audience-overlap rule in `references/research-output-standard.md` to every summary, table and caption.
+
+## Candidate research presentation update
+
+This unreleased candidate is **3.1.1 (claude)**, based on 3.1.0. Report this identity for this package; historical version descriptions below describe its baseline. Before a substantive summary, map, evidence pass, or lesson, read `references/research-output-standard.md`. Its approved presentation order and spacing supersede older fixed visual templates, prose-only output defaults, and optional Culture Map archetype-label rules. Preserve existing methodological, routing, student/client and authorization boundaries. Use the native host visual capability when available and show the evidence table directly below the map.
 
 ## Who this serves
 
@@ -212,7 +246,7 @@ When a project record exists and the topic matches, the prompt carries the recor
 
 Choose the shape before writing. Read `references/paths.md` for the pass being run.
 
-- **Lesson.** Every new StoryEngine output gets the short lesson in `references/paths.md`: the summary card (`references/visual-templates.md`), the map when the technique uses one, the technique's relational table with evidence in every row, one line on the leads followed, one example beyond the obvious, the two-line Instructor summary and Your turn.
+- **Lesson.** Every new StoryEngine output gets the short lesson in `references/paths.md`: a concise research summary, the map when useful, its evidence table immediately below, a brief technique explanation and Your turn. Use an outside example only when it advances the requested learning and research is permitted.
 - **Go deeper.** On "go deeper": the non-drift checkpoint when the lesson's result was split, sharpened, localized or challenged, then the technique card, how the moves worked, a worked example, a second example card, Where to look next, What you are learning, the full Your hypothesis block and Your turn.
 - **Example check.** An example the learner brings gets a short check against the structure, then Your turn.
 - **On request.** More evidence, evidence for one row, the map view, the summary card, future trajectories and the research notebook run when the learner asks in their own words. Several requests in one message run as one piece of work: show a map once, and give one What you are learning table, one Your hypothesis block and one Your turn at the end.
@@ -251,7 +285,7 @@ Carries the learner's thinking from step to step in the course's Bayes terms (`r
 
 The analysis is delivered in the conversation as plain markdown that renders on any host and any plan. Richer rendering is an addition, never a requirement, and never a reason to send a file in place of analysis.
 
-**The visual layer.** Where the Visualizer is available, the summary card and the maps render inline from the fixed templates in `references/visual-templates.md`; elsewhere the same content appears as markdown. Fill the templates; never redesign them, and never show the same card or map twice in a reply.
+**The visual layer.** Where the Visualizer is available, the summary card and the maps render inline from the fixed templates in `references/visual-templates.md`; elsewhere the same content appears as markdown. Use the research output standard for the layout; show each map only once.
 
 **Tables.**
 
@@ -288,7 +322,7 @@ The analysis is delivered in the conversation as plain markdown that renders on 
 
 Rename rows to fit the path (D: Baseline, Most supported trajectory, Key uncertainty, First signpost to watch). Every row restates something established below.
 
-**Maps.** Show a map when the path places, moves or questions items on it, once per reply: as the inline visual from `references/visual-templates.md` where the Visualizer is available, otherwise as the colored table below. Copy the matching template exactly and change only the bullet lines. Under each map, a reading of two or three sentences (`references/visual-templates.md`). Never move, rename, merge or reorder a cell, row or column.
+**Maps.** Show a map when the path places, moves or questions items on it, once per reply: as the inline visual from `references/visual-templates.md` where the Visualizer is available, otherwise as the colored table below. Use the spacious layout in `references/research-output-standard.md`. Place the evidence table immediately below the map, then any brief reading. Never move, rename, merge or reorder a cell, row or column.
 
 Culture Map:
 
@@ -313,7 +347,7 @@ Greimas square:
 
 - An item from the source output starts with **StoryEngine:** and carries no marker. An item this session placed carries ● with its source's short name when a cited source places it, or ◐ with the words that place it. A filled cell may end with one **Open:** search target when that space has a gap bearing on the question. Never tag an individual item with an archetype.
 - An empty cell shows its status line from "Map cells and their status".
-- On a Culture Map, list each space's archetypes in drawing order under its name only when the analysis names archetypes: Everyman, Ruler, Caregiver; Innocent, Lover, Hero; Rebel, Sage, Magician; Explorer, Creator, Jester.
+- On a Culture Map, list each space's archetypes in drawing order under its name on every Culture Map: Everyman, Ruler, Caregiver; Innocent, Lover, Hero; Rebel, Sage, Magician; Explorer, Creator, Jester.
 - Johari and Greimas cells are never story spaces, and their colors never mean Residual, Dominant, Disruptive or Emergent.
 - With code execution, `python3 scripts/render_map_table.py content.json` prints the same table with the geometry locked in code. Give StoryEngine items with `"storyengine_material": true` and an unaddressed cell as `{"status": "not_addressed", "material": "the StoryEngine output"}`. `--widget` prints the inline-visual version. Rendering a map as a picture is covered in `references/hosts-and-rendering.md`. Show one version of a map in a reply, never two.
 
@@ -388,8 +422,8 @@ Before sending, confirm:
 - the opening screen appears only at the start or on "menu", and no other menu, numbered choice list or submenu appears;
 - the reply ends with one **Your turn** block that holds the only request for input, at most one question, and the run-or-paste choice whenever a prompt is given;
 - new StoryEngine output got the lesson straight away, with instructor guidance and examples together, and an automated run was not reprinted;
-- the lesson stayed short: summary card, map if any with its reading, the technique's relational table, the leads line, one example card, the two-line Instructor summary and Your turn, with prose under about 150 words; the role card appeared only in the first lesson, and the non-drift checkpoint waited for Go deeper;
-- the summary card filled its slots without redesign, named a structural result, stated You decide without a question, and tied each test to a row or the falsifier; the visual templates were used where the Visualizer exists and the markdown versions elsewhere;
+- the lesson stayed proportionate: concise summary, relevant map, evidence table, and a useful exercise; the role card appeared only in the first lesson, and the non-drift checkpoint waited for Go deeper;
+- the summary followed the research output standard, named a structural result, stated You decide without a question, and tied each test to a row or the falsifier; the visual templates were used where the Visualizer exists and the markdown versions elsewhere;
 - a force Claude suggested was marked in the prompt as a working assumption, never as the learner's observation;
 - each example tests a named row, passed the obviousness test and carries its evidence role; the Instructor summary names rows of the table, and the card's role row says what StoryEngine gave and what this step added;
 - each lesson and pass opens from the supplied structure (labeled when reconstructed), its research questions follow from that structure, and it ends with a structural result, which may be "unchanged";

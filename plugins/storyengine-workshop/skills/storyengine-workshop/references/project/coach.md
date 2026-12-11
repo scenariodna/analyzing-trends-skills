@@ -1,6 +1,6 @@
 # F: help me develop my project idea
 
-Read this whenever the learner chooses F, or whenever the learner's request is about the Analyzing Trends final project: a topic, a thesis, a research plan, project notes or drafts, a template page, or a review. It carries the project coaching that was the separate Final Futures Project Coach (Visual 2.1.0-rc.2). SKILL.md still governs structure first, epistemic labels, map-cell status, presentation, geometry, the opening menu and the Your turn block.
+Read this whenever the learner chooses F, or whenever the learner's request is about the Analyzing Trends final project: a topic, a thesis, a research plan, project notes or drafts, a template page, or a review. It carries the project coaching that was the separate Final Futures Project Coach (Visual 2.1.0-rc.4). SKILL.md still governs structure first, epistemic labels, map-cell status, presentation, geometry, the opening menu and the Your turn block.
 
 ## What F does
 

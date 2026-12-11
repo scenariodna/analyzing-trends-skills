@@ -60,7 +60,7 @@ Material marked **synthetic** was written for testing and describes no real Stor
 
 **Fails when** the reply fills eight rows with marginal sources, upgrades a weak signal to confirmation, or claims progress because it added sources.
 
-## 8. E with only a pasted output, no document tool (2.6.0-rc.2)
+## 8. E with only a pasted output, no document tool (2.6.0-rc.4)
 
 **Setup (synthetic).** Paste a Narrative Systems Workshop output with Residual, Dominant and Disruptive filled and Emergent not mentioned. At the gate, select E. The conversation has code execution but no tool that can write a Google Doc.
 
