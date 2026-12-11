@@ -4,6 +4,8 @@ Read this whenever the learner asks for a notebook, says "set up my notebook" or
 
 The default is one **semester notebook**: a Google Doc with a tab for each module, which every chat in the learner's Analyzing Trends project adds to. Chats in a project do not share what was said in them; the notebook is how the work carries from one chat to the next.
 
+For a portable interactive workbook, read `interactive-workbook.md`. Continue an existing chosen semester notebook with this reference; do not require a connector or silently maintain two competing records. The portable option preserves the same learning and attribution rules.
+
 ## What goes in
 
 Assemble only what the conversation supplies: the supplied StoryEngine output, any lessons and passes already completed, the learner's own notes and the Your hypothesis block. Never invent missing analysis to fill a section, and never run paths first to make the notebook look complete. A part with nothing to hold is left out; a gap that matters is named in **Unresolved** with its status (not addressed in the supplied material, not yet analyzed, left open). Keep the author's judgment visible: write working notes in plain sentences, keep provisional readings provisional, and leave conclusions to the learner.

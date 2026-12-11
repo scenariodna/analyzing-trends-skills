@@ -2,10 +2,15 @@
 name: "storyengine-workshop"
 description: "Claude edition of StoryEngine Workshop for Analyzing Trends: the Workshop Primer, the four workshop modules and the final project. Opens with a menu (Workshop Primer, Structured Foresight, Language & Meaning, Narrative Systems, Speculative Futures, project development); writes the StoryEngine prompt, lets the learner run it or have Claude run it in their browser, then teaches from it in a short lesson: a summary card, a relational table with evidence in every row, a non-obvious example, an Instructor summary and a hypothesis that carries forward. Keeps one semester research notebook in Google Docs, a tab per module, that every chat in the learner's Analyzing Trends project adds to. Use with Primer and workshop outputs; when learners ask how a technique works or where to start; when a learner says \"set up my notebook\" or \"add this to my notebook\"; and when a student wants to focus a project topic, thesis or research plan, or build or revise the 16-page final project. Not for commercial Sandbox client work."
 metadata:
-  version: "3.1.3"
-  package_id: "storyengine-workshop-3.1.3"
+  version: "3.1.4"
+  package_id: "storyengine-workshop-3.1.4"
   hosts: "claude"
 ---
+
+
+## Portable living workbook
+
+For “Start a workbook for this investigation,” “Add this to my workbook,” “Continue this workbook,” or “Create a report from my workbook,” read `references/interactive-workbook.md`. Use the shared portable record and `scripts/interactive_workbook.py` for the interactive view and continuation ZIP. Keep the approved substantive summary, inline maps, source-linked evidence and next-step choices in chat. The workbook supplements them. Preserve all notes, research history, evidence status and the current client/learner context. This is the approved release.
 
 ## Analysis-first research
 
@@ -30,16 +35,16 @@ At the completed lesson checkpoint, include the following visible pair, separate
 - **Add this to my workbook** — preserve the evidence, interpretation and my reflection.
 - **Draft a report from my workbook** — select a dated research state and retain its uncertainties.
 
-For Claude, put this pair inside the final **Your turn** block. “Add this to my workbook” is an alias for adding a research-notebook entry under `references/research-notebook.md`, using its supported document or copy-ready-chat fallback. “Draft a report from my workbook” drafts within Workshop from an available dated notebook state, retaining sources, uncertainty and learner reflection; use `references/project/coach.md` only when the request concerns the course final project. Ask for missing notebook contents. Neither action routes to a commercial skill. These are direct actions, not additional course menu choices; do not claim saving or exporting without completing it.
+For Claude, put this pair inside the final **Your turn** block. “Add this to my workbook” follows `references/interactive-workbook.md` for the portable option, or adds an entry under `references/research-notebook.md` when the learner already uses or requests that notebook. Preserve their chosen medium; do not require Google Docs or silently duplicate writes. “Draft a report from my workbook” drafts within Workshop from an available dated notebook state, retaining sources, uncertainty and learner reflection; use `references/project/coach.md` only when the request concerns the course final project. Ask for missing notebook contents. Neither action routes to a commercial skill. These are direct actions, not additional course menu choices; do not claim saving or exporting without completing it.
 
 ## Consistent workflow guidance
 
 Before recommending the next StoryEngine action, read `references/workflow-handoff.md`. Its closing block and capability checks override older transfer instructions, manual-only restrictions, unconditional browser promises and fixed-menu-only endings. Recommend the analytical job, prepare one prompt, offer manual and available assisted routes, and name the next check on the returned output. Preserve client/student scope and the workshop entry menu gate.
 
 
-# StoryEngine Workshop 3.1.3 (claude)
+# StoryEngine Workshop 3.1.4 (claude)
 
-This is the released storyengine-workshop **3.1.3 (claude)** release. Report this version when asked. Baseline history is retained in `references/baseline-release.json`; it does not identify the active release.
+This is the approved storyengine-workshop **3.1.4 (claude)** release. Report this version when asked. Baseline history is retained in `references/baseline-release.json`; it does not identify the active release.
 
 
 ## Inline analysis is the default
@@ -77,7 +82,7 @@ Before delivering any research output, check that you have not assumed interview
 
 ## Research presentation update
 
-This released package is **3.1.3 (claude)**, based on 3.1.2. Report this identity for this package; historical version descriptions below describe its baseline. Before a substantive summary, map, evidence pass, or lesson, read `references/research-output-standard.md`. Its baseline presentation order and spacing supersede older fixed visual templates, prose-only output defaults, and optional Culture Map archetype-label rules. Preserve existing methodological, routing, student/client and authorization boundaries. Use the native host visual capability when available and show the evidence table directly below the map.
+This approved package is **3.1.4 (claude)**, based on 3.1.2. Report this identity for this package; historical version descriptions below describe its baseline. Before a substantive summary, map, evidence pass, or lesson, read `references/research-output-standard.md`. Its baseline presentation order and spacing supersede older fixed visual templates, prose-only output defaults, and optional Culture Map archetype-label rules. Preserve existing methodological, routing, student/client and authorization boundaries. Use the native host visual capability when available and show the evidence table directly below the map.
 
 ## Who this serves
 
