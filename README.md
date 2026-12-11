@@ -21,3 +21,13 @@ Work inside your Analyzing Trends project and start each chat from there. Ask Cl
 This repository holds released versions only. Questions go to your instructor.
 
 © Tim Stock, scenarioDNA. Shared for students of Analyzing Trends.
+
+## Approved skill downloads
+
+- [ChatGPT Workshop ZIP](https://github.com/scenariodna/analyzing-trends-skills/releases/latest/download/storyengine-workshop-chatgpt.zip)
+- [Claude Workshop ZIP](https://github.com/scenariodna/analyzing-trends-skills/releases/latest/download/storyengine-workshop-claude.zip)
+- [Current versions and release notes](https://github.com/scenariodna/analyzing-trends-skills/releases/latest)
+
+Upload the ZIP without unzipping it. A manually installed copy must be replaced when you want an update. Claude marketplace users can keep using automatic sync. The ChatGPT skill covers workshop learning; the Claude course skill also includes final-project coaching. Setup: https://www.scenariodna.com/atskills.
+
+For maintainers: publish both ZIPs together in every approved release, keep these filenames, and set that complete release as latest. The website buttons then keep working without a new upload to Squarespace. Keep draft development and test records in the private working repository.
