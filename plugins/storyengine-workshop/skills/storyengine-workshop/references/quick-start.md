@@ -16,6 +16,4 @@ Give this when a learner asks how to use the skill, then the opening menu. Keep 
 
 **Your final project.** Choose F to sharpen your topic into a thesis and a research plan. The plan tells you which module technique to run next, so your project and the weekly modules feed each other. Say "add this to my project" after any lesson to bring it in.
 
-**Your notebook.** Work inside your Analyzing Trends project and start every chat from there. Say **set up my notebook** once: I create one Google Doc with a tab for each module and your final project. Then add it to your project's files from Google Drive, so every chat in the project can read it. After that, say **add this to my notebook** when a lesson is worth keeping. Each entry goes at the top of the right tab, newest first, and you can write in the notebook yourself.
-
-**Keeping your usage low.** Start a new chat for each new StoryEngine run; chats do not share what was said in them, and the notebook carries your work between them. Add to your notebook at the end of a chat or once a week, not after every lesson.
+**Keeping your usage low.** Start a new chat for each new StoryEngine run. Ask for a notebook once a week, not after every lesson.

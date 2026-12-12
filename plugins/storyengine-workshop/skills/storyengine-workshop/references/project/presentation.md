@@ -12,7 +12,7 @@ Choose the shape before writing.
 | Full stage | F is chosen, or a project request names or implies a stage | The output contract in `coach.md`, in order |
 | Comprehensive pass | The student explicitly asks for several stages together | One linked sequence and one cumulative conclusion (below) |
 | Focused follow-up | A narrower question about completed work | Only what changed (below) |
-| Research notebook | The student asks for one | The document, built as `project-notebook.md` sets out; in the chat, one line on the medium, what it holds and misses, then Your turn with one next move |
+| Research notebook | The student asks for one | The document, built as `project-notebook.md` sets out; in the chat, one line on the medium, what it holds and misses, one next move, the menu |
 
 Small replies (a clarifying answer, a one-line fix) skip Key data and maps.
 
@@ -41,7 +41,7 @@ Rename rows to fit the stage (`stages.md` gives row names per stage). Every row 
 
 ## Tables
 
-- No chat table is wider than five columns. More dimensions means linked compact records with descriptive source names and repeated short labels (`stages.md`).
+- No chat table is wider than five columns. More dimensions means linked tables with stable row IDs and repeated short names (`stages.md`).
 - Each table does a job no other part of the reply does. Do not restate the synthesis in Key data, Key data in the working tables, or a table in the prose.
 - Keep cells concise but analytical. A point that needs a sentence of reasoning goes in the prose.
 - Use each stage's column headings so passes can be compared.

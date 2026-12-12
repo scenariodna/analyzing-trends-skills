@@ -1,17 +1,6 @@
 # F: help me develop my project idea
 
-Read this whenever the learner chooses F, or whenever the learner's request is about the Analyzing Trends final project: a topic, a thesis, a research plan, project notes or drafts, a template page, or a review. It carries the project coaching that was the separate Final Futures Project Coach (Visual 2.1.0-rc.4). SKILL.md still governs structure first, epistemic labels, map-cell status, presentation, geometry, the opening menu and the Your turn block.
-
-## Rough-idea exception and faithful attribution
-
-The **First project idea: focused opening** in SKILL.md takes precedence over the full Stage 1 output below when the learner has only a rough idea and no research. The full stage follows their choice, substantive material or an explicit request for a full plan. Do not treat their topic as an asserted motive or belief. Name your suggested tension and hypothesis as suggestions, preserve multiple coexisting explanations, and retain qualification in every row and prompt. Use descriptive framing names, never A/B choices that conflict with the workshop menu.
-
-## Current analysis, presentation and workbook standards
-
-Apply `../analysis-first-workflow.md`, `../context-brief.md`, `../inline-research-presentation.md` and `../workbook-delivery.md` to substantive project work. These govern when older stage examples suggest terse analysis, bare evidence IDs, wide tables or a different opening. Lead with **StoryEngine Analysis**, stating whether StoryEngine actually ran; include where the project stands in that opening. Preserve developed reasoning, competing readings, implications and student judgment. A brief welcome or topic clarification does not trigger a full research scan.
-
-Keep canonical maps compact and inline, with descriptive source names and linked Reported / Reading / Limit records. Treat five columns as a ceiling, not a preferred format: split dense stage tables into readable records. Show only necessary project-record changes. Older word counts are guidance for concision, not a cap on substantive reasoning. Keep the Google Doc workbook as the default, preserve an existing chosen medium, and make interactive views optional. Project analysis happens in chat before a requested save. End with the contextual **Your turn** and distinct workbook/report actions from `../unified-workshop-navigation.md`.
-
+Read this whenever the learner chooses F, or whenever the learner's request is about the Analyzing Trends final project: a topic, a thesis, a research plan, project notes or drafts, a template page, or a review. It carries the project coaching that was the separate Final Futures Project Coach (Visual 2.1.0-rc.2). SKILL.md still governs structure first, epistemic labels, map-cell status, presentation, geometry, the opening menu and the Your turn block.
 
 ## What F does
 
@@ -32,7 +21,7 @@ The Fall 2026 brief is authoritative for topic routes and requirements; the Spri
 | Near- and long-term futures and concepts | Recommended run in **E. Speculative Futures** (before the class reaches Speculative Futures: Bayes Theorem or Signposts of Change in B); the lesson adds Stage 5 |
 | Contrarian pressure test | Recommended run in **B. Structured Foresight** (Contrarian Techniques); the lesson adds Stage 6 |
 
-- **F with no project record yet** begins with the focused opening when there is only a rough idea; then develops Stage 1 after the learner chooses. A request for a full plan or supplied substantive research can go directly to the full stage.
+- **F with no project record yet** runs Stage 1. This is the default answer to "help me develop my project idea".
 - **F with a request** ("organize these notes", "review my draft") runs the matching stage. A request for PESTELE, a Johari Window, a Culture Map, futures or a contrarian test gets the recommended module run: one sentence on why that technique moves the project, then **Your turn** with the prompt (carrying the record's question and general hypothesis) and the run-or-paste choice. When the output comes back, the module lesson adds the project section (`../paths.md`, For your project).
 - **F alone, with a project record** looks at the record's Technique coverage and recommends the next module run the project needs, with its prompt in **Your turn**. When every technique is covered, it runs Stage 7.
 - **Examples.** Examples from lessons and examples the student brings and has checked go into the Evidence base with their evidence role. Stage 1 and Stage 7 flag an example that fails the obviousness test (`../paths.md`, Examples beyond the obvious) and say where a stronger one would show up.
@@ -78,7 +67,7 @@ Choose the reply shape first (`presentation.md`): Quick Start, full stage, compr
 1. **Where the project stands:** about 60 to 120 words reconstructing the before-state and naming the question this stage pursues. When only a rough idea exists, say so.
 2. **Key data:** two columns, four to six rows, on substantive work only. Row names per stage are in `stages.md`.
 3. **Map(s):** when the stage places, moves or questions items on a named map, each framework as its own canonical colored table from SKILL.md, key directly above, shown once.
-4. **Working tables:** from `stages.md`; more than five dimensions means linked compact records with descriptive source names.
+4. **Working tables:** from `stages.md`; more than five dimensions means linked tables with stable row IDs.
 5. **What this changes:** the structural result and only the project-record lines that changed.
 6. **Class technique connection:** four one-sentence bullets: the technique's question, analytical move, expected artifact and principal limitation.
 7. **Template connection:** the exact pages or reasoning block, in one or two sentences.
@@ -125,7 +114,7 @@ Mark entries **confirmed**, **working** or **missing**. Show only changed fields
 
 ## Research notebook
 
-The notebook runs when the student asks for one. When a project record exists, it also follows `project-notebook.md`: a project record entry at the top of the Final Project tab, with the record's statuses and a compact 16-page alignment. The notebook is a working companion to the deck, never the submission, and it leaves page 7 as the required Culture Mapping infographic.
+The notebook runs when the student asks for one. When a project record exists, it also follows `project-notebook.md`: project sections, the record's statuses and a compact 16-page alignment. The notebook is a working companion to the deck, never the submission, and it leaves page 7 as the required Culture Mapping infographic.
 
 ## StoryEngine stays optional in F
 

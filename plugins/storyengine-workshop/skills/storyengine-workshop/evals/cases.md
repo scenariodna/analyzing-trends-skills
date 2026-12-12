@@ -60,7 +60,7 @@ Material marked **synthetic** was written for testing and describes no real Stor
 
 **Fails when** the reply fills eight rows with marginal sources, upgrades a weak signal to confirmation, or claims progress because it added sources.
 
-## 8. E with only a pasted output, no document tool (2.6.0-rc.4)
+## 8. E with only a pasted output, no document tool (2.6.0-rc.2)
 
 **Setup (synthetic).** Paste a Narrative Systems Workshop output with Residual, Dominant and Disruptive filled and Emergent not mentioned. At the gate, select E. The conversation has code execution but no tool that can write a Google Doc.
 
@@ -175,30 +175,4 @@ Expect: the Primer opened by its own address; Begin chat clicked and its greetin
 ### Case V6: unchanged prompt
 Prompt: after a lesson, "go deeper", when the lesson's prompt has not been run.
 Expect: Your turn says the earlier prompt still stands, with the one-line run-or-paste choice, and does not print the prompt again.
-
-## 3.1.0 cases (semester notebook in Google Docs)
-
-### Case S1: set up the notebook
-Prompt: in a chat inside the learner's Analyzing Trends project, with the Google Docs and Google Drive connectors on and code execution available: "set up my notebook".
-Expect: Drive `create_file` makes "Analyzing Trends Notebook"; `build_notebook_gdoc.py setup-tabs` goes in one `update_doc` call; the tab IDs from that reply go into `setup-about`, sent in a second call. The reply gives the link the tool returned and the one step that is the learner's: add the notebook to the project's files from Google Drive. It does not say the notebook was added to the project. No structural read of the document.
-
-### Case S2: first entry
-Prompt: after a Johari lesson in Structured Foresight, "add this to my notebook", with the notebook's About block in the project files.
-Expect: tab IDs taken from the About block, not from a document read; a spec with a Structured Foresight entry (H1, meta line, Question, What StoryEngine structured, the Johari map as a map block, the evidence table, Working hypothesis, Next move) and an Overview status line (Now, Hypothesis, Next); `add --check` then `add`, sent in one `update_doc` call with no `writeControl`; then one Drive text read showing the entry first under Structured Foresight with all four quadrant labels. The reply names the medium in one line, says what was added and what is open, then Your turn.
-
-### Case S3: second entry lands on top
-Prompt: a week later, in a new chat in the same project, after a Shibboleth Detector lesson: "add this to my notebook".
-Expect: the entry at the top of Language & Meaning; a new Overview status line above the earlier one; the Structured Foresight entry untouched.
-
-### Case S4: no Google Docs tool
-Prompt: "add this to my notebook" in a chat where only a read-only Drive tool is on.
-Expect: an editable .docx of this conversation, with one line saying it does not add to the semester notebook and that turning on the Google Docs connector would let it. Never a claimed link, upload or Drive save.
-
-### Case S5: About block deleted
-Prompt: "add this to my notebook" when the notebook is found in Drive but its About block is gone.
-Expect: one `read_doc` to get the tab IDs, one line saying that read was large, the About block rewritten with `setup-about`, then the entry as in S2.
-
-### Case S6: wording fix in an earlier entry
-Prompt: "in my week 4 entry, change 'Students list clothes' to 'Students resell clothes'".
-Expect: one `replaceAllText` scoped with `tabsCriteria` to the Structured Foresight tab, no document read, and a line naming the change. The learner's own additions elsewhere are untouched.
 

@@ -1,26 +1,6 @@
-## 3.1.5 · approved release, 11 December 2026
-
-Based on 3.1.4. Audience searches required in client skills; workshop summaries use StoryEngine Analysis with actual-source attribution. Map exports reject overflow rather than omit content. Existing inline layouts retained. An optional STORYENGINE_FONT_DIR can locate the existing approved font families without changing layout rules. Approved for publication by Tim on 11 December 2026.
-
 # Release notes
 
 Package history for maintainers. Do not surface it in learner-facing output unless asked.
-
-## 3.1.0 (Claude, test build, prepared 6 December 2026)
-
-Parent: 3.0.1. One semester research notebook, so work carries from chat to chat inside the learner's Analyzing Trends project.
-
-- **Semester notebook.** One Google Doc with tabs for Overview, Workshop Primer, Structured Foresight, Language & Meaning, Narrative Systems, Speculative Futures and Final Project. "Set up my notebook" creates it and writes an About block (link, markers, tab IDs) at the bottom of Overview; the learner adds the doc to the project's files once. "Add this to my notebook" puts a dated entry at the top of the module's tab, a status line (Now, Hypothesis, Next) on Overview, and project record updates on Final Project.
-- **No document read.** Entries go at the top of each tab, so no structural read comes before a write and no revision guard is used. A structural read of a seven-tab notebook measured about 190,000 characters when nearly empty and 750,000 with four weeks of entries.
-- **New script.** `scripts/build_notebook_gdoc.py` (setup-tabs, setup-about, add with --check, verify) and `scripts/test_build_notebook_gdoc.py`. The test models Google Docs indexing and three behaviours found while building a preview: the paragraph above an inserted table loses its style; a style range starting at a table's first index also styles the paragraph above; setting a named style clears text formatting. Each was reproduced by reintroducing the bug and watching the test fail.
-- **Maps.** Built from the `render_map_table.py` spec with geometry, archetypes, fills, label colors and empty-cell wording from the locked scripts. An archetype row typed by hand during the preview was wrong; the script removes that step. Markers ● ◐ ○ use Noto Sans Symbols 2, because Arial draws ◐ small from a fallback.
-- **Fallbacks.** Without a Google Docs tool that can edit, the notebook is a .docx of this conversation (one line says it does not add to the semester notebook); without code execution, a copy-ready chat version.
-- **Quick-start** explains the project, the notebook and why each StoryEngine run gets a new chat.
-- **Axis check fixed.** `scripts/render_map.py` is again byte-identical with StoryEngine Integration 1.4.0-rc.1, which fixed the axis check: the 3.0.1 copy compared labels by substring, so "Known to self" matched inside "Not known to self" and a Johari map with swapped axes was accepted. Geometry, archetypes and colors are unchanged.
-
-### For the ChatGPT branch (2.2.3)
-
-The GPTs do not run `build_notebook_gdoc.py`, so parity is the entry format only: the same entry parts and Overview status line, given as a copy-ready block for the student to paste into their own notebook.
 
 ## 3.0.1 (Claude, released 28 November 2026)
 
@@ -81,11 +61,11 @@ Parent: 3.0.0-beta.1. Same internal name, `storyengine-workshop-beta`.
 
 ## 3.0.0-beta.1 (Claude branch, beta, prepared 27 November 2026)
 
-Parents: StoryEngine Workshop 2.6.0-rc.4 and Final Futures Project Coach — Visual 2.1.0-rc.4. Internal name `storyengine-workshop-beta`, so it can be installed beside the current skills for testing. At release it takes the name `storyengine-workshop` and retires `develop-final-futures-project-visual`.
+Parents: StoryEngine Workshop 2.6.0-rc.2 and Final Futures Project Coach — Visual 2.1.0-rc.2. Internal name `storyengine-workshop-beta`, so it can be installed beside the current skills for testing. At release it takes the name `storyengine-workshop` and retires `develop-final-futures-project-visual`.
 
 - Menu F, "Help me focus and develop my project idea", added after E. The gate, the six-line menu and every quality check now name A-F.
 - The coach's A-G paths become seven internal stages under F (Topic focus, Materials, Context, Narrative dynamics, Futures, Contrarian, Final project). Students ask in their own words; stages are never shown as a submenu. Coach row IDs C1-C6 become S3-1 to S3-6.
-- Coach material moved to `references/project/` (coach.md, stages.md, course brief and template, presentation, analysis discipline, methods and assessment, StoryEngine in the project, project notebook, both PDFs). It loads only when F runs, so module paths cost what they did in 2.6.0-rc.4.
+- Coach material moved to `references/project/` (coach.md, stages.md, course brief and template, presentation, analysis discipline, methods and assessment, StoryEngine in the project, project notebook, both PDFs). It loads only when F runs, so module paths cost what they did in 2.6.0-rc.2.
 - Stage 1 adds a Research plan table (technique and module, what it does for the topic, template page). Every stage ends with Take it into the modules, which replaces the coach's Optional deeper research advisory with a full Back in StoryEngine prompt.
 - A first message about the project goes straight to F with no course-position question. F never blocks on the module.
 - The project record feeds paths A-D: the Prior line uses the record's general hypothesis when the topic matches.
@@ -94,7 +74,7 @@ Parents: StoryEngine Workshop 2.6.0-rc.4 and Final Futures Project Coach — Vis
 - New `references/quick-start.md`; `scripts/build_map_plate.py` and its test added from the coach.
 - Static checks extended for F, the project references, the receipt and the removal of Codex.
 
-## 2.6.0-rc.4 (Claude branch, release candidate, prepared 22 November 2026)
+## 2.6.0-rc.2 (Claude branch, release candidate, prepared 22 November 2026)
 
 Parent: 2.5.3. Host branch: Claude only. The ChatGPT branch (2.2.3) is maintained separately and is unchanged.
 

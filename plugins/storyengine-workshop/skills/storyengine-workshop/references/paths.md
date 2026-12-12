@@ -1,12 +1,10 @@
 # The lesson and the on-request passes
 
-**Inline layout override:** Follow the compact relational-record rule in `inline-research-presentation.md`. All column lists and multi-column examples below define analytical fields only. In chat, render each comparison item as a numbered two-column record, with one row per field, sources, uncertainty and the next check retained. References to rows mean record numbers. Never restore a wide table after the map evidence.
-
 Read this file whenever StoryEngine output arrives or the learner asks for evidence, futures, a notebook or a plate. SKILL.md holds the rules that govern every reply: structure first, epistemic labels, map-cell status, presentation defaults, the Your hypothesis block and the Your turn block. This file holds what each pass does and which tables it uses.
 
 ## The lesson
 
-Every new StoryEngine output, pasted or run, gets the lesson straight away. Use a short opening and spacious sections so the learner can follow a substantive analysis. Include the worked technique explanation, meaningful competing reading and implications automatically; “go deeper” extends an already developed lesson.
+Every new StoryEngine output, pasted or run, gets the lesson straight away. It is short on purpose: a learner new to intelligence work should see the research process, not a wall of analysis. Depth comes when the learner says "go deeper".
 
 ### Parts, in order
 
@@ -24,7 +22,7 @@ Every new StoryEngine output, pasted or run, gets the lesson straight away. Use 
 8. **For your project**, only when a project record exists and the topic matches (below).
 9. **Your turn** (SKILL.md), with the next prompt, run or paste, and the go-deeper line.
 
-There is no total prose cap for the lesson. Use the analysis-first opening, inline map with evidence directly beneath, and short follow-on sections for the cultural mechanism, a worked technique relationship, competing reading and implications. If the interpretation materially changes the original structure, show the non-drift checkpoint where that change is explained; do not postpone its provenance until “go deeper.”
+Prose outside the tables, the card and the Instructor summary stays under about 150 words. No other headings. The non-drift checkpoint does not appear in the lesson; the card names the structural result and Go deeper opens with the checkpoint.
 
 **The role card.** In the first lesson of a conversation, give this as written, then do not repeat it:
 
@@ -34,7 +32,7 @@ There is no total prose cap for the lesson. Use the analysis-first opening, inli
 
 1. Identify the technique by its own label or `course-map.md`; when neither names it, infer it and say so.
 2. Reconstruct the structure: the relationships, tensions and placements StoryEngine proposed. Read its scan sources as leads (SKILL.md, How the work is divided).
-3. Develop every consequential in-scope relationship and hypothesis from the return. Four to six compact records may be a useful starting layout, never a coverage cap. Explain any grouping or deferral; order the records to make the relationships and unresolved questions clear.
+3. Choose the four to six rows that carry the structure. Order them so the table reads as an argument: the strongest relationship first, the most open one last.
 4. Develop each row's evidence. Follow StoryEngine's leads where they matter to the argument, then add newer or different sources. Where nothing is found yet, write a precise search target.
 5. Choose one example beyond the obvious for the row the evidence leaves most open.
 6. Write the Instructor summary from what the table shows.
@@ -45,7 +43,7 @@ There is no total prose cap for the lesson. Use the analysis-first opening, inli
 
 ### Go deeper
 
-The ordinary lesson already includes a worked explanation and meaningful learning judgment. When the learner says "go deeper", extend the requested dimension using the elements below without repeating the lesson:
+When the learner says "go deeper", or asks how the technique works, add these to the same output, without repeating the lesson:
 
 0. **Non-drift checkpoint** (`structural-pressure-test.md`), first, when the lesson's result was split, sharpened, localized or challenged.
 1. **Technique card:** four short lines: the question the technique asks; what goes in; what comes out; the common mistake.
@@ -268,12 +266,12 @@ The uncertainty that matters most; the trajectory current evidence most supports
 
 ## On request: research notebook
 
-Add the supplied output and any completed lessons and passes to the learner's semester notebook, or set it up. Read `research-notebook.md` for the entry, the medium order (the Google Docs semester notebook when a tool here can edit one, then a .docx of this conversation, then a copy-ready chat version), finding the notebook, setup, adding entries and how to edit an earlier entry.
+Assemble the supplied output and any completed lessons and passes into an organized, editable research notebook. Read `research-notebook.md` for the sections, the medium order (Google Doc when a tool here can write one, then .docx, then a copy-ready chat version), the design rules and how to edit an existing notebook.
 
-- The notebook works on what is in hand. With only a pasted output, the entry organizes its structure, technique, map (each empty cell with its status) and open questions. It does not require a lesson first and does not supply missing analysis.
-- Every table keeps the column headings its pass used, at most five columns; maps are editable 2x2 tables built by the script from the canonical geometry, with their keys.
-- The Your hypothesis block goes into the entry as it stands. The notebook adds no new analysis and no structural result of its own.
-- After the update, the chat reply names the medium in one line, says in one or two lines what was added and what it leaves open, then gives Your turn.
+- The notebook works on what is in hand. With only a pasted output, the notebook organizes its structure, technique, map (each empty cell with its status) and open questions. It does not require a lesson first and does not supply missing analysis.
+- Every table keeps the column headings its pass used, at most five columns; maps are editable 2x2 tables with canonical geometry and their keys.
+- The Your hypothesis block goes into the notebook as it stands. The notebook adds no new analysis and no structural result of its own.
+- After the notebook, the chat reply names the medium in one line, says in one or two lines what it holds and leaves open, then gives Your turn.
 
 ## Plates on request
 

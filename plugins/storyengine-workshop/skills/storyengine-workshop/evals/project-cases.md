@@ -1,6 +1,6 @@
 # Behavioral cases (2.1.0-rc.1)
 
-Maintainer material copied from Final Futures Project Coach — Visual 2.1.0-rc.4. In this package the coach paths A-G are menu F stages 1-7, and the coach menu lines below map to the A-F menu.
+Maintainer material copied from Final Futures Project Coach — Visual 2.1.0-rc.2. In this package the coach paths A-G are menu F stages 1-7, and the coach menu lines below map to the A-F menu.
 
 For maintainers. Not read during a session. These are the twelve acceptance cases supplied with the update brief of 22 November 2026, restated with pass and fail signs. Run each in a fresh Claude conversation with the installed skill, paste the input exactly, save the reply as markdown, lint it with `python3 evals/check_reply.py reply.md`, then read it against the signs below. Record the result in `README.md`.
 

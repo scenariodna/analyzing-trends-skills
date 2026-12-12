@@ -1,22 +1,13 @@
-# Evaluations for StoryEngine Workshop 3.1.0 (Claude branch)
+# Evaluations for StoryEngine Workshop 3.0.1 (Claude branch)
 
 For maintainers. Nothing in this folder is read during a learner session.
 
 | File | What it is |
 | --- | --- |
-| `cases.md` | Behavioral cases; 1-7 carried from 2.5.3, 8-11 for the research notebook and plates, N and P cases from the 3.0.0 betas, V1-V6 new in 3.0.1, S1-S6 new in 3.1.0 (semester notebook) |
+| `cases.md` | Behavioral cases; 1-7 carried from 2.5.3, 8-11 for the research notebook and plates, N and P cases from the 3.0.0 betas, V1-V6 new in 3.0.1 |
 | `worked-example-path-b.md` | A complete path B reply taught from structure (synthetic material, labeled); menu E line updated |
 | `fixtures/notebook-workshop-sample.json` | Spec for the synthetic sample notebook (repair cafés; path B completed; Emergent not addressed) |
 | `static_checks.py` | Reads the instruction files: menu, contract, geometry, sibling name, notebook rules, references, versions, manifest |
-
-## Validation record, 6 December 2026 (3.1.0, editing conversation)
-
-| Test | Result |
-| --- | --- |
-| `scripts/test_build_notebook_gdoc.py` (new: model of Google Docs indexing with the live table and named-style behaviours; entry structure, headings kept, Johari and Culture Map cells, fills, label colors, archetypes from the locked list, empty-cell wording, key formatting, symbol-font markers, newest-first order over earlier entries and the About block, setup, validation refusals, size budget, verify) | Pass; three reintroduced bugs each made it fail |
-| All earlier code tests and `evals/static_checks.py` | Pass |
-| Live Google Doc: setup-tabs, setup-about and two entries written with the final script, no document read before writing | Text read: entries first in their tabs, all map labels, items and statuses present. PDF export: canonical cells and fills, colored labels, small italic key, markers in Noto Sans Symbols 2 at full size |
-| S1-S6 in an installed copy | Not run |
 
 ## Validation record, 22 November 2026 (editing conversation)
 

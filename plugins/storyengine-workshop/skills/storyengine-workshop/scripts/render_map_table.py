@@ -214,7 +214,7 @@ def render_md(spec: dict) -> str:
         marker = PALETTE[key][ckey][0]
         head = f"{marker} **{label.upper()}**" + (" ◆" if ckey == accent else "")
         parts = [head]
-        if key == "culture" and spec.get("show_archetypes", True):
+        if key == "culture" and spec.get("show_archetypes"):
             parts.append(f"*{', '.join(ARCHETYPES[ckey])}*")
         lines = [md_cell(x) for x in filled(ckey, cells)]
         if lines:
@@ -287,7 +287,7 @@ def render_fragment(spec: dict, size: str = "chat") -> str:
         border = f"3px solid {head}" if ckey == accent else "1px solid #FFFFFF"
         parts = [f'<div style="font:700 {lab}px {FONT};color:{head};letter-spacing:.04em;'
                  f'margin-bottom:4px;">{esc(label.upper())}</div>']
-        if key == "culture" and spec.get("show_archetypes", True):
+        if key == "culture" and spec.get("show_archetypes"):
             parts.append(f'<div style="font:italic {arc}px {FONT};color:{MUTED};margin-bottom:8px;">'
                          f'{esc(", ".join(ARCHETYPES[ckey]))}</div>')
         lines = filled(ckey, cells)
@@ -328,10 +328,10 @@ def render_fragment(spec: dict, size: str = "chat") -> str:
 
 
 WIDGET_CSS = (
-    ".m{border-collapse:separate;border-spacing:12px;width:100%;table-layout:fixed}"
+    ".m{border-collapse:separate;border-spacing:4px;width:100%;table-layout:fixed}"
     ".m th{font-size:12px;font-weight:400;color:var(--text-secondary);padding:6px 4px;text-align:center}"
     ".m th.n{font-weight:500;color:var(--text-primary);text-align:left}"
-    ".m td{vertical-align:top;padding:22px 24px;border-radius:8px}"
+    ".m td{vertical-align:top;padding:12px 14px;border-radius:8px}"
     ".m b{display:block;font-size:15px;font-weight:500;margin-bottom:4px}"
     ".m ul{margin:0;padding-left:16px;font-size:13px;line-height:1.45;color:#111111}"
     ".m li{margin:0 0 4px}.m .a{font-size:12px;font-style:italic;color:#4A4640;margin-bottom:6px}"
@@ -364,7 +364,7 @@ def render_widget(spec: dict) -> str:
         _, fill, head = PALETTE[key][ckey]
         border = f";outline:2px solid {head}" if ckey == accent else ""
         parts = [f'<b style="color:{head}">{esc(label)}</b>']
-        if key == "culture" and spec.get("show_archetypes", True):
+        if key == "culture" and spec.get("show_archetypes"):
             parts.append(f'<div class="a">{esc(", ".join(ARCHETYPES[ckey]))}</div>')
         lines = filled(ckey, cells)
         if lines:

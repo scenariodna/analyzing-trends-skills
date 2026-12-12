@@ -5,7 +5,7 @@ Read this before showing card images, rendering any picture, building a notebook
 ## Files and plans
 
 - Read uploaded workshop output, notes and images directly; never ask the learner to paste a file they attached. Extract a PDF's text before analyzing.
-- The analysis always appears in the conversation. A notebook on request adds an entry to the learner's semester notebook in Google Docs, or delivers an editable research notebook of this conversation when Google Docs cannot be edited here (`research-notebook.md`; with a project record, also `project/project-notebook.md`). Plates and one-sheets, made on request, are delivered as PNG files; a map becomes a file only when the learner asks to keep it.
+- The analysis always appears in the conversation. A notebook on request delivers an editable research notebook (`research-notebook.md`; with a project record, also `project/project-notebook.md`). Plates and one-sheets, made on request, are delivered as PNG files; a map becomes a file only when the learner asks to keep it.
 - Lessons and passes need no tool. Search, image search and code execution improve a reply and never condition it. Say in one line what was unavailable and continue.
 - The lesson examples and the evidence pass use live web search when the conversation has it, with citations in the host's own format. Without it, use the fallback in `paths.md` (The lesson, Without live search).
 
@@ -34,7 +34,7 @@ Claude cannot generate raster images. That affects only the illustrative layer o
 
 ## Scripts
 
-All scripts are Python. `render_map_table.py`, `render_map.py`, `build_notebook_gdoc.py`, `build_notebook_docx.py`, `render_plate.py` and `check_plate.py` need only the standard library to run; a PNG also needs a rasterizer, and `check_plate.py` needs Pillow. The one-sheet scripts need Pillow. Without code execution, use the text fallback named in each section.
+All scripts are Python. `render_map_table.py`, `render_map.py`, `build_notebook_docx.py`, `render_plate.py` and `check_plate.py` need only the standard library to run; a PNG also needs a rasterizer, and `check_plate.py` needs Pillow. The one-sheet scripts need Pillow. Without code execution, use the text fallback named in each section.
 
 ### Map tables
 
@@ -69,7 +69,7 @@ Empty-cell status values and the wording they print:
 | `target` | Open: [search target]. | `"target"` |
 | (none given) | No items placed. | nothing |
 
-The renderer never claims a search happened unless `"terms"` were supplied, and it refuses a cell that has both items and a status. It also refuses an item that starts with `StoryEngine:` unless the content file declares `"storyengine_material": true`, so a learner's own notes are never labeled as StoryEngine output. In 2.6.0-rc.4 the renderer is shared byte-for-byte with the Final Futures Project Coach (Visual); its presentation size widens the row-heading column so the Mainstream and Subculture labels no longer run into the map cells. Pass the real status for every empty cell; the neutral default is a fallback, not an answer. In lessons use `target`, `searched` or `open`; keep `not_addressed` and `not_analyzed` for a learner's own notes in project work, never to present a gap as something StoryEngine missed.
+The renderer never claims a search happened unless `"terms"` were supplied, and it refuses a cell that has both items and a status. It also refuses an item that starts with `StoryEngine:` unless the content file declares `"storyengine_material": true`, so a learner's own notes are never labeled as StoryEngine output. In 2.6.0-rc.2 the renderer is shared byte-for-byte with the Final Futures Project Coach (Visual); its presentation size widens the row-heading column so the Mainstream and Subculture labels no longer run into the map cells. Pass the real status for every empty cell; the neutral default is a fallback, not an answer. In lessons use `target`, `searched` or `open`; keep `not_addressed` and `not_analyzed` for a learner's own notes in project work, never to present a gap as something StoryEngine missed.
 
 Output modes:
 
@@ -108,8 +108,6 @@ Claude in Chrome and the built-in browser run one StoryEngine pass when the lear
 
 ## Documents: the research notebook
 
-`research-notebook.md` sets out what the notebook holds and the medium order: the Google Docs semester notebook when a tool in this conversation can edit a Google Doc (a Drive tool that only searches or reads does not count), otherwise an editable .docx of this conversation, otherwise a copy-ready chat version. Never invent a link, claim an upload or change sharing, and never make connecting an app a condition for continuing.
-
-`python3 scripts/build_notebook_gdoc.py` prints the `update_doc` request lists for the semester notebook: `setup-tabs` and `setup-about` for setup, `add spec.json` for an entry (`--check` validates it and prints its size), and `verify spec.json notebook.md` to check the Drive text read afterwards. Every entry goes at the top of its tab, so no structural read of the document is needed before writing; maps take the `render_map_table.py` spec and get their geometry, archetypes, colors and empty-cell wording from the locked scripts; markers get a symbol font. A one-module update with its Overview line is about 12,000 to 20,000 characters of requests; a full structural read of a semester notebook is far larger, which is why none is made.
+`research-notebook.md` sets out what the notebook holds and the medium order: a Google Doc when a tool in this conversation can create or edit one (a Drive tool that only searches or reads does not count), otherwise an editable .docx, otherwise a copy-ready chat version. Never invent a link, claim an upload or change sharing, and never make connecting an app a condition for continuing.
 
 `python3 scripts/build_notebook_docx.py notebook.json --out notebook.docx` writes native Word from a JSON spec: real headings, list styles, tables of at most five columns with repeated header rows and rows that do not split, short tables kept on one page, and named maps built from `render_map_table.py` with the same coordinates, colors, drawing order and empty-cell statuses as the chat. `--check` validates the spec; `--markdown` prints the copy-ready chat version. After writing, convert to PDF when `soffice` is available, look at every page, and fix overflow, orphaned headings or unreadable glyphs before handing the file over. Give a PDF only when the learner asks for one.

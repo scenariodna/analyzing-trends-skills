@@ -1,7 +1,5 @@
 # Workshop assistants, the start path and the round trip
 
-**Transfer guidance:** `workflow-handoff.md` controls manual/assisted availability, one-pass approval and recovery. Keep this registry’s assistant scope and prompt schema. Offer assisted execution only when actual session tools support it; never infer access from the skill or subscription name.
-
 Use this file when identifying which workshop assistant produced a paste, when a learner has nothing yet and needs a starting point, and whenever writing a prompt the learner will take back to StoryEngine.
 
 ## Where learners run the assistants
@@ -75,7 +73,7 @@ Workshop assistants often end by offering their own numbered options. Those opti
 
 ## Running StoryEngine for the learner (Claude in Chrome or the built-in browser)
 
-Every prepared prompt uses the manual/available-assisted handoff in `workflow-handoff.md`. A clear **run** instruction approves that displayed prompt for one pass. Availability is determined by the actual session tools, not a presumed product, plan or installed skill.
+Every prompt in **Your turn** comes with the choice to run it or paste it (SKILL.md). When the learner replies **run** and this conversation has browser tools (Claude in Chrome, or the built-in browser in the Claude desktop app), Claude runs one pass and hands the work back. Use the browser the learner prefers (the session names it); when it is unavailable, use the other one without comment. In the learner's words it is "your browser", not a product name. Running needs a paid Claude plan and counts against the learner's usage limits, which is why the paste route is always offered beside it.
 
 **Before the pass.**
 
@@ -89,7 +87,7 @@ Every prepared prompt uses the manual/available-assisted handoff in `workflow-ha
 - Put the approved prompt in the message box ("Type your message here...") with the form tool, then click the **Submit** button found by its element reference, not by screen position. The scenarioDNA Q&A chat bubble sits over the bottom right corner where Submit is: if the Q&A panel opens, close it with its X and click Submit again. Before waiting, confirm in the page text that the prompt now appears in the conversation; if it does not, the prompt was not sent.
 - Wait for the full response with spaced checks. Check cheaply: read only the length of the page's main text (a one-line script), about every 10 seconds, until two checks return the same length and the reply ends with the assistant's own menu or its Retry and Copy controls. Then read the reply once as page text rather than repeated screenshots, which use far more of the learner's allowance. Take a screenshot only when the page text does not show whether the reply has finished.
 - Read the complete reply, including tables, as the workshop output. Do not reprint it in the conversation; it stays in the learner's StoryEngine tab.
-- Run one analytical pass only. A menu routing selection may use only the technique already approved in the displayed prompt; never choose a new path, chain another pass or switch assistants without new approval.
+- Run one pass only. Never choose one of the assistant's own menu options, never send a follow-up inside StoryEngine, never chain passes and never switch assistants without a new **run**.
 
 **Assistant addresses.** Open these directly:
 
