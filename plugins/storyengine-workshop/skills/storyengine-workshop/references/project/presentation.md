@@ -115,7 +115,7 @@ When the student asks for real trend examples, or a stage's method needs them (p
 ```
 ### 1. Name of the example, month and year
 
-[image line, Look for line, or "No image shown."]
+[image line or Look for line; nothing when no image can be shown]
 
 **Source:** [Publisher, title](link), date · **Domain:** design / brand / public space / service / policy
 

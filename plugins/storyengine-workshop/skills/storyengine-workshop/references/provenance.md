@@ -1,5 +1,9 @@
 # Methodology provenance
 
+- **Release (3.0.3):** package ID `storyengine-workshop-3.0.3`, approved by Tim Stock on 12 December 2026; content of 3.0.3-rc.3 plus original-publisher sources and no "No image shown." line.
+- **Test build (3.0.3-rc.3):** package ID `storyengine-workshop-3.0.3-rc.3`, prepared 12 December 2026. Parent 3.0.3-rc.2. No longer requires the intermittent automatic menu: the send script waits for the new chat to settle; verified live (sent in 7 seconds, StoryEngine reply in 19).
+- **Test build (3.0.3-rc.2):** package ID `storyengine-workshop-3.0.3-rc.2`, prepared 12 December 2026. Parent 3.0.3-rc.1. Sends nothing until the new chat's automatic menu is answered (proof the session is live); "session not ready" reloads safely and resends once; plainer image line.
+- **Test build (3.0.3-rc.1):** package ID `storyengine-workshop-3.0.3-rc.1`, prepared 12 December 2026. Parent 3.0.2. Send waits for the automatic menu answer, single Submit, no reload while StoryEngine writes, null-reply gate, shared run file, no "thin" framing of StoryEngine.
 - **Release (3.0.2):** package ID `storyengine-workshop-3.0.2`, approved by Tim Stock on 12 December 2026; content of 3.0.2-rc.2.
 - **Test build (3.0.2-rc.2):** package ID `storyengine-workshop-3.0.2-rc.2`, prepared 12 December 2026. Signed-out check, send retries, compact lesson widget, tighter lesson budget.
 - **Test build (3.0.2-rc.1):** package ID `storyengine-workshop-3.0.2-rc.1`, prepared 12 December 2026. Parent 3.0.1. Speed: lesson pack, in-page run scripts, one lesson widget, lighter lesson evidence.

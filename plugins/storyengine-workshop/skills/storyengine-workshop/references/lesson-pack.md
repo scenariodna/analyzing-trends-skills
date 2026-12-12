@@ -9,7 +9,7 @@ Students run this on the Pro plan, so every tool call costs time and allowance. 
 | Stage | Tool calls |
 | --- | --- |
 | Write the prompt | None beyond this read |
-| Run StoryEngine | About 6: load the browser tools in one search, tab context, open the assistant, the send script, the wait script (again only if it reports not done), one page-text read |
+| Run StoryEngine | About 6 to 10: load the browser tools in one search, tab context, open the assistant, the send script, the wait script until done (never reload while StoryEngine writes), one page-text read |
 | Lesson | About 8: one grep for the technique's table row, one batch of three or four searches sent together, at most one page opened (for the example card), one image search, one render command, the Visualizer guidance once per conversation, one widget |
 
 No screenshots unless a script reports a state it cannot read. No natural-language find on StoryEngine pages: the sidebar lists every past chat and floods the result.
@@ -48,7 +48,7 @@ Leave out empty lines. The learner's lines hold only the learner's words; this s
 
 1. Load the browser tools in one search: tab context, navigate, javascript, page text.
 2. Get the tab context, then open the assistant's address in this session's tab.
-3. Run the send script with the approved prompt pasted between the backticks (escape any backtick or `${` in the prompt). Begin chat opens a new chat page, and that page can swap its message box a moment after it opens, so the script waits for the page, then tries up to three times, stopping as soon as a new user message appears; it never sends twice:
+3. Run the send script with the approved prompt pasted between the backticks (escape any backtick or `${` in the prompt; send the prompt text only, with no code-fence label). It clicks Begin, waits until the new chat has settled (its first seconds can flash a message that then disappears), and if StoryEngine sent a "menu" message it waits for that answer too (a prompt sent while that answer is being written can get no reply at all). Then it clicks Submit once and confirms that StoryEngine took the message. If the prompt is already the last message in the conversation, it sends nothing and reports "already sent". It never sends twice:
 
 ```js
 await (async () => {
@@ -56,12 +56,33 @@ await (async () => {
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   if (document.querySelector('input[type=password]')) return { ok: false, step: 'sign-in page' };
   if (/(^|; )__client_uat=0(;|$)/.test(document.cookie)) return { ok: false, step: 'signed out' };
-  const begin = [...document.querySelectorAll('button')].find(b => /begin chat/i.test(b.textContent + ' ' + (b.getAttribute('aria-label') || '')));
+  const begin = [...document.querySelectorAll('button')].find(b => /^\s*begin( chat)?\s*$/i.test(b.textContent || b.getAttribute('aria-label') || ''));
   if (begin) begin.click();
   for (let i = 0; i < 40 && !location.pathname.includes('/chat/'); i++) await sleep(250);
   await sleep(1500);
   for (let i = 0; i < 40 && /Generating response|Composing answer/i.test(document.querySelector('[role=log]')?.innerText || ''); i++) await sleep(500);
-  const users = () => document.querySelector('[role=log]')?.querySelectorAll('.is-user').length || 0;
+  const isMenuOnly = () => { const l = document.querySelector('[role=log]'); const u = l ? [...l.querySelectorAll('.is-user')] : []; return u.length > 0 && u.every(e => /^\s*menu\s*$/i.test(e.innerText)); };
+  // Let a new chat settle: the message box is there and the conversation has stopped changing for 3 seconds.
+  // Some StoryEngine versions also send "menu" by themselves; if one appears, wait for its answer so it is not read as the reply to the prompt.
+  const counts = () => { const l = document.querySelector('[role=log]'); return l ? l.querySelectorAll('.is-user').length + ':' + l.querySelectorAll('.is-assistant').length : 'none'; };
+  let prev = counts(), still = 0;
+  for (let i = 0; i < 40 && still < 6; i++) { await sleep(500); const c = counts(); still = (c === prev && document.querySelector('textarea')) ? still + 1 : 0; prev = c; }
+  if (!document.querySelector('textarea')) return { ok: false, step: 'session not ready' };
+  if (isMenuOnly()) {
+    const done = () => { const a = [...(document.querySelector('[role=log]')?.querySelectorAll('.is-assistant') || [])].pop(); return a && [...a.querySelectorAll('button')].some(b => /copy|retry/i.test(b.textContent + (b.getAttribute('aria-label') || ''))) && !/Generating response|Composing answer/i.test(document.querySelector('[role=log]')?.innerText || ''); };
+    for (let i = 0; i < 120 && !done(); i++) await sleep(500);
+    if (!done()) return { ok: false, step: 'assistant not responding' };
+    await sleep(1000);
+  }
+  const log = () => document.querySelector('[role=log]');
+  const users = () => log()?.querySelectorAll('.is-user').length || 0;
+  const norm = t => (t || '').replace(/\s+/g, ' ').trim();
+  const lastUser = [...(log()?.querySelectorAll('.is-user') || [])].pop();
+  if (lastUser && norm(lastUser.innerText) === norm(PROMPT)) {
+    const after = [...(log()?.querySelectorAll('.is-user,.is-assistant') || [])].slice(-1)[0];
+    window.__seRun = { assistants0: (log()?.querySelectorAll('.is-assistant').length || 0) - (after && after.classList.contains('is-assistant') ? 1 : 0) };
+    return { ok: true, sent: false, step: 'already sent; wait for or read the reply instead' };
+  }
   const users0 = users();
   window.__seRun = { assistants0: document.querySelector('[role=log]')?.querySelectorAll('.is-assistant').length || 0 };
   for (let attempt = 1; attempt <= 3; attempt++) {
@@ -71,14 +92,16 @@ await (async () => {
     ta.dispatchEvent(new Event('input', { bubbles: true }));
     await sleep(400);
     document.querySelector('button[aria-label="Submit"]')?.click();
-    for (let i = 0; i < 20; i++) { await sleep(250); if (users() > users0) return { ok: true, sent: true, attempt }; }
-    await sleep(1500);
+    // Confirm by any sign that StoryEngine took the message: a new user message, the box cleared, or a reply starting.
+    const took = () => users() > users0 || !(document.querySelector('textarea')?.value || '').trim() || /Generating response|Composing answer/i.test(log()?.innerText || '') || (log()?.querySelectorAll('.is-assistant').length || 0) > window.__seRun.assistants0;
+    for (let i = 0; i < 40; i++) { await sleep(250); if (took()) return { ok: true, sent: true, attempt }; }
+    return { ok: false, step: 'prompt not confirmed in the conversation' };
   }
   return { ok: false, step: 'prompt not confirmed in the conversation' };
 })()
 ```
 
-4. Run the wait script. It checks inside the page every 2 seconds for up to 40 seconds and returns `done: true` once the newest reply has stopped growing and shows its Copy or Retry controls. When it returns `done: false`, run it once more.
+4. Run the wait script. It checks the page every 2 seconds for up to 40 seconds and returns `done: true` once the newest reply has stopped growing and shows its Copy or Retry controls. When it returns `done: false`, run it again, up to five times, with one short line to the learner after each ("StoryEngine is still writing, about 2,400 characters so far."). **Never reload, leave or close the StoryEngine tab while it is writing:** StoryEngine saves a new chat only when its first reply finishes, so a reload loses the run.
 
 ```js
 await (async () => {
@@ -100,13 +123,17 @@ await (async () => {
     }
     await sleep(2000);
   }
-  return { done: false, chars: last };
+  const l2 = document.querySelector('[role=log]');
+  const m2 = l2 ? [...l2.querySelectorAll('.is-assistant')] : [];
+  const writing = m2.length > run.assistants0 ? m2[m2.length - 1].innerText.length : 0;
+  const busy2 = l2 && /Generating response|Composing answer/i.test(l2.innerText);
+  return { done: false, chars: writing, writing: writing > 0, busy: !!busy2, signedOut: /(^|; )__client_uat=0(;|$)/.test(document.cookie) };
 })()
 ```
 
 5. Read the reply once with the page-text tool. Do not reprint it; it stays in the learner's tab. Leave the tab open.
 
-**When a script reports a problem.** "prompt not confirmed": fall back once to the form tool on the message box and a click on the Submit button by element reference, then confirm. "signed out" or "sign-in page": a signed-out assistant page is blank, so open https://storyengine.scenariodna.com/ in the same browser and ask the learner to sign in there themselves, then reply **run** again. The built-in browser keeps its own sign-ins, separate from Chrome, so a learner's first run there usually needs this once. Before asking, check the browser's tab context: when the built-in browser's pane is hidden, ask the learner to bring it back in the Claude desktop app (Cmd+Shift+B on Mac, Ctrl+Shift+B on Windows) first. Never type a password or code. Anything else after one retry: the reply is **I could not finish this run.** [One line on why.] Your work is not lost. Then Your turn with the same prompt and the paste sentence only.
+**When a script reports a problem.** Read `references/storyengine-browser-run.md` (shared with StoryEngine Integration) for the full handling. In short: "session not ready": the message box never appeared and nothing was sent, so reload the assistant page once and send again. "already sent": wait, then read. "prompt not confirmed": read the conversation first; if the prompt is not there, send once more, then stop. No reply started after two waits (about 80 seconds) with nothing generating: check sign-in, then send once more in a new chat; a second empty reply means stop. "signed out" or "sign-in page": a signed-out assistant page is blank, so open https://storyengine.scenariodna.com/ in the same browser and ask the learner to sign in there themselves, then reply **run** again. The built-in browser keeps its own sign-ins, separate from Chrome, so a learner's first run there usually needs this once. Before asking, check the browser's tab context: when the built-in browser's pane is hidden, ask the learner to bring it back in the Claude desktop app (Cmd+Shift+B on Mac, Ctrl+Shift+B on Windows) first. Never type a password or code. When a run cannot finish, the reply is **I could not finish this run.** [One line on why.] Your work is not lost. Then Your turn with the same prompt and the paste sentence only.
 
 ## 4. The lesson
 
@@ -126,9 +153,9 @@ await (async () => {
 
 Prose outside the widget, tables, card and Instructor summary stays under about 150 words, and the whole reply after the widget under about 600 words: the lesson's writing time is now the slowest part of the loop. No other headings.
 
-**The technique's table.** Get only its section: `grep -A5 "### [Technique]" references/technique-tables.md`. It gives the columns, the Doing line and the In practice line. Four rows in a lesson (Go deeper may add more), the strongest relationship first and the most open last. Keep each evidence cell to one or two sentences with one or two sources. Every evidence cell holds a sourced item with linked source and date, an inference with the words that support it, or **Open:** a precise search target. The Primer often places nothing on the map; then head the space column **Culture Map space (inference)** and say in the reading that every placement is this session's.
+**The technique's table.** Get only its section: `grep -A5 "### [Technique]" references/technique-tables.md`. It gives the columns, the Doing line and the In practice line. Four rows in a lesson (Go deeper may add more), the strongest relationship first and the most open last. Keep each evidence cell to one or two sentences with one or two sources. Link the original publisher, never a syndicated or aggregator copy (Yahoo, MSN, AOL, or a wire story reprinted on another site): search for the original and cite it; if only a copy can be reached, name the original publisher and say it is a reprint. Every evidence cell holds a sourced item with linked source and date, an inference with the words that support it, or **Open:** a precise search target. The Primer often places nothing on the map; then head the space column **Culture Map space (inference)** and say in the reading that every placement is this session's.
 
-**Evidence, lighter.** Write the row questions from the structure first. Send three or four searches together in one batch, then work from the search results. Open a full page only for the example card, or when a row's claim depends on a detail the results do not show. StoryEngine's scan sources are leads: count them for the leads line, and treat a thin spot as a search target, never as a fault in the output.
+**Evidence, lighter.** Write the row questions from the structure first. Send three or four searches together in one batch, then work from the search results. Open a full page only for the example card, or when a row's claim depends on a detail the results do not show. StoryEngine's scan sources are leads: count them for the leads line. Where StoryEngine cites few sources, that row is a search target for this session, never a fault in the output; StoryEngine is the structure tool and this session brings the evidence.
 
 **Summary card slots** (`lesson.json` → `card`): `question`; `step` (2 for a lesson: Evidence current); `see`, `see_note` (the headline reading and where it circulates); `result` (Preserved, Sharpened, Split, Localized, Challenged or Unchanged); `revealed`, `revealed_note` (the posterior narrative in one factual sentence, then the evidence fact that moved it); `test_1`, `test_2` (each tied to a numbered row or the falsifier); `se_did`; `claude_did` (leads followed, what was added, any claim challenged); `you_decide` (the decision stated, never a question). Keep each slot to one short sentence.
 
@@ -141,7 +168,7 @@ Prose outside the widget, tables, card and Instructor summary stays under about 
 ```
 ### 1. Name of the example, month and year
 
-*Image set 1 (under the card and map above): what the image shows.* When the images do not show the example, say so and add **Look for:** one line.
+*Images: what they show, in one plain line.* When they do not show the example, add **Look for:** what would show it, in one line, instead of saying what is missing.
 
 **Source:** [Publisher, title](link), date · **Domain:** institution / public space / subculture / ...
 
@@ -151,10 +178,10 @@ Two or three sentences in your own words: what it is and what a person can obser
 **Why it is not the obvious case:** one line. **Limit:** what it cannot show.
 ```
 
-Skip the image line for a minor, a private person, a film or series, licensed sports, fashion-magazine photography, an artwork reproduction or graphic content: write "No image shown."
+Skip the image line for a minor, a private person, a film or series, licensed sports, fashion-magazine photography, an artwork reproduction or graphic content, and when no usable image comes back: leave the line out entirely and write nothing about the missing image.
 
 **The role card** (first lesson only, as written):
 
-> **How StoryEngine and Claude work together.** StoryEngine is the structure. It organizes signals into patterns, tensions and a first hypothesis, using a quick initial scan of sources. Claude takes that structure as the plan for research: it follows the sources up, finds new evidence for each relationship, and shows where the evidence supports, complicates or counters the pattern. You decide what holds. A thin spot in StoryEngine's evidence is where your research starts.
+> **How StoryEngine and Claude work together.** StoryEngine is the structure. It organizes signals into patterns, tensions and a first hypothesis, using a quick initial scan of sources. Claude takes that structure as the plan for research: it follows the sources up, finds new evidence for each relationship, and shows where the evidence supports, complicates or counters the pattern. You decide what holds. Where StoryEngine cites few sources is where your research starts.
 
 **Without live search.** Say so in one line; every evidence cell becomes **Open:** with a search target; skip the image search, the example card and the leads line; the card's result is Unchanged.

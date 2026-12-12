@@ -2,6 +2,36 @@
 
 Package history for maintainers. Do not surface it in learner-facing output unless asked.
 
+## 3.0.3 (Claude, release, 12 December 2026)
+
+Approved by Tim Stock on 12 December 2026, 12:33, after a live Primer run on 3.0.3-rc.3 (first send went through, lesson in about 2 minutes). Content of 3.0.3-rc.3 plus two fixes he asked for at approval:
+
+- **Sources.** Evidence cells link the original publisher, never a syndicated or aggregator copy (Yahoo, MSN, AOL, a wire story reprinted elsewhere).
+- **Images.** When no image can be shown, the image line is left out; the card no longer prints "No image shown."
+
+## 3.0.3-rc.3 (Claude, test build, 12 December 2026)
+
+Parent: 3.0.3-rc.2, which failed live because it required StoryEngine's automatic "menu" as proof the chat was ready, and at midday no menu came. The start button did not change (it shows "Begin" with the hidden label "Begin chat"); the automatic menu is intermittent.
+
+- **Send script.** Clicks Begin, waits until the new chat has its message box and has stopped changing for 3 seconds, then sends once. If a "menu" message does appear (older page), it still waits for that answer first. "session not ready" now means the message box never appeared.
+- **Verified live** in the Primer with the flip phone prompt: sent 7 seconds after opening the assistant page; StoryEngine's full reply (about 5,100 characters) done at 19 seconds.
+
+## 3.0.3-rc.2 (Claude, test build, 12 December 2026)
+
+Parent: 3.0.3-rc.1. From a live Primer run where the first send got no reply and the null-reply gate recovered it in a new chat (about 3 minutes in all).
+
+- **Session check before sending.** The send script waits up to 20 seconds for a new chat's automatic "menu" and its finished answer, and sends nothing until both have happened. That answer proves the session can reach StoryEngine. When it never comes, the script reports "session not ready"; nothing was sent, so the page is reloaded once and the prompt sent then. A sign-in problem now costs about 20 seconds, not 80 plus a second chat.
+- **Image line.** One plain line on what the images show, with a Look for line when they do not show the example.
+
+## 3.0.3-rc.1 (Claude, test build, 12 December 2026)
+
+Parent: 3.0.2. The run and division-of-labor fixes proven in StoryEngine Integration 1.4.0 the same day.
+
+- **Sending.** The send script waits for StoryEngine's automatic "menu" message on a new chat and its finished answer before sending (a prompt sent during that answer got no reply in live tests), clicks Submit once, confirms by any sign StoryEngine took the message, and refuses to resend a prompt already in the conversation.
+- **Waiting.** Up to five waits with a short progress line to the learner; never reload or leave the StoryEngine tab while it writes, since StoryEngine saves a new chat only when its first reply finishes. A run with no reply started after about 80 seconds checks sign-in and sends once more in a new chat, then stops.
+- **Shared run file.** `references/storyengine-browser-run.md` is now identical to StoryEngine Integration's and checked as a shared file.
+- **Division of labor.** StoryEngine is never called thin, weak or partial for citing few sources; those rows are this session's search targets.
+
 ## 3.0.2 (Claude, release, 12 December 2026)
 
 Approved by Tim Stock on 12 December 2026. Same content as 3.0.2-rc.2.

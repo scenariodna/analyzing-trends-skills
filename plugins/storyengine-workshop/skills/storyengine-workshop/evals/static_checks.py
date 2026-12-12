@@ -164,7 +164,7 @@ def main() -> None:
                  "Instructor summary", "### Go deeper"):
         if must not in text("references/paths.md"):
             fails.append(f"paths.md is missing: {must}")
-    if "### How the work is divided" not in skill or "Thin evidence in StoryEngine is never a roadblock" not in skill:
+    if "### How the work is divided" not in skill or "Few sources in StoryEngine is never a roadblock" not in skill:
         fails.append("SKILL.md does not set the StoryEngine and Claude division of labor")
     if "Not addressed in the StoryEngine output" in skill:
         fails.append("SKILL.md still prints a dead-end empty-cell label")

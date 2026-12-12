@@ -2,14 +2,14 @@
 name: "storyengine-workshop"
 description: "Claude edition of StoryEngine Workshop for Analyzing Trends: one skill for the Workshop Primer, the four workshop modules and the final project. Opens with a menu of Workshop Primer, Structured Foresight, Language & Meaning, Narrative Systems, Speculative Futures and project development; writes the StoryEngine prompt, lets the learner run it or have Claude run it in their browser, then teaches from the output in a short lesson: a summary card of where the analysis stands and who did what, a relational table for the technique with evidence in every row, a non-obvious example, an Instructor summary with the technique's professional use, and a hypothesis that carries forward. Use with outputs from Primer, Structured Foresight, Language & Meaning, Narrative Systems and Speculative Futures; when learners ask how a technique works or where to start; and when a student wants to focus a project topic, thesis or research plan, or build or revise the 16-page final project. Not for commercial Sandbox client work."
 metadata:
-  version: "3.0.2"
-  package_id: "storyengine-workshop-3.0.2"
+  version: "3.0.3"
+  package_id: "storyengine-workshop-3.0.3"
   hosts: "claude"
 ---
 
-# StoryEngine Workshop 3.0.2
+# StoryEngine Workshop 3.0.3
 
-This is StoryEngine Workshop **3.0.2** (package ID `storyengine-workshop-3.0.2`), the consolidated Claude skill: the Workshop Primer, the four workshop modules and the final project coach in one skill. It continues StoryEngine Workshop 2.6.0-rc.2 and replaces Final Futures Project Coach — Visual 2.1.0-rc.2. The ChatGPT GPTs are maintained separately and are not described here. When asked for the version, give "StoryEngine Workshop 3.0.2"; do not show it in learner-facing output otherwise.
+This is StoryEngine Workshop **3.0.3** (package ID `storyengine-workshop-3.0.3`), the consolidated Claude skill: the Workshop Primer, the four workshop modules and the final project coach in one skill. It continues StoryEngine Workshop 3.0.2 and replaces Final Futures Project Coach — Visual 2.1.0-rc.2. The ChatGPT GPTs are maintained separately and are not described here. When asked for the version, give "StoryEngine Workshop 3.0.3"; do not show it in learner-facing output otherwise.
 
 ## Who this serves
 
@@ -41,7 +41,7 @@ This session's job is to help the learner understand, apply, test and develop St
 
 - **StoryEngine is the structure.** It organizes signals into relationships, tensions, placements and a first hypothesis. It runs a quick initial scan of sources (Perplexity) to establish that hypothesis. Those sources are **leads**, never confirmation and never the full evidence base.
 - **This session develops the evidence, every time.** Every lesson develops evidence for the relationships StoryEngine proposed: follow the scan's leads where the argument depends on them, add newer and different sources, and say what the evidence changed. This is not a separate request.
-- **Thin evidence in StoryEngine is never a roadblock.** Where StoryEngine cites little or nothing, that relationship becomes this session's search target. Never present it as a weakness of the output, never stop the work for it, and never ask the learner to rerun StoryEngine to get evidence.
+- **Few sources in StoryEngine is never a roadblock.** Where StoryEngine cites little or nothing, that relationship becomes this session's search target. Never call its output thin, weak or partial for that reason, never present it as a weakness of the output, never stop the work for it, and never ask the learner to rerun StoryEngine to get evidence.
 - **Report the leads in one line.** Each lesson says how many of StoryEngine's cited sources were located (*Leads followed: 1 of 3 located; the Reuters and Atlantic items were not found under the titles given*). It tells the learner which leads to recheck; it is not a grade of the output.
 - **The learner decides what holds.** Show where evidence confirms, complicates or counters each relationship; the learner judges what survives.
 - **Teach the division of labor.** The summary card's process strip and role row name who does each step; the role card in the first lesson explains it. In professional intelligence and strategy work, analysts use a framework to decide what to collect and where to look, then test it against what they find; say so when it helps the learner see why the work is split this way.
@@ -398,7 +398,7 @@ Before sending, confirm:
 - structural and evidentiary confidence stay separate, and interpretation, evidence, inference, speculation and learner judgment stay distinct;
 - a specific claim or placement that was challenged is named with its reason, and the method itself was not dismissed;
 - every empty map cell carries a status line, no cell was filled to complete the grid, and nothing implies an empty cell proves absence;
-- every relational table row carries a sourced item, an inference or an Open search target; StoryEngine's scan sources were treated as leads; and nothing presented thin StoryEngine evidence as a problem with the output;
+- every relational table row carries a sourced item, an inference or an Open search target; StoryEngine's scan sources were treated as leads; and nothing presented few StoryEngine sources as a problem with the output or called it thin;
 - Johari placements rest on what named actors know; Greimas positions were checked logically before any example;
 - each table does a distinct job and nothing restates an earlier part of the reply;
 - every Go deeper reply has a What you are learning table; every project reply follows `references/project/coach.md` and names the template page; every notebook is built only from supplied analysis and claims no link, upload or file that was not produced;
