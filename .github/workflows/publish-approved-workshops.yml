@@ -1,0 +1,22 @@
+name: Publish approved workshop downloads
+on:
+  push:
+    paths:
+      - release-assets/workshop-release-recipe.json
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Reconstruct and verify exact approved packages
+        run: python3 release-assets/restore-approved-workshops.py
+      - name: Upload approved download files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload workshop-2026-12-11-analysis-label dist/*.zip --clobber
