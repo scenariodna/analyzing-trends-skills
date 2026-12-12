@@ -34,7 +34,7 @@ There is no total prose cap for the lesson. Use the analysis-first opening, inli
 
 1. Identify the technique by its own label or `course-map.md`; when neither names it, infer it and say so.
 2. Reconstruct the structure: the relationships, tensions and placements StoryEngine proposed. Read its scan sources as leads (SKILL.md, How the work is divided).
-3. Choose the four to six rows that carry the structure. Order them so the table reads as an argument: the strongest relationship first, the most open one last.
+3. Develop every consequential in-scope relationship and hypothesis from the return. Four to six compact records may be a useful starting layout, never a coverage cap. Explain any grouping or deferral; order the records to make the relationships and unresolved questions clear.
 4. Develop each row's evidence. Follow StoryEngine's leads where they matter to the argument, then add newer or different sources. Where nothing is found yet, write a precise search target.
 5. Choose one example beyond the obvious for the row the evidence leaves most open.
 6. Write the Instructor summary from what the table shows.

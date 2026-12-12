@@ -20,5 +20,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create workshop-2026-12-12-unified dist/*.zip --draft --target "${{ github.sha }}" --title "StoryEngine Workshop: unified project coaching" --notes "Approved ChatGPT Workshop 2.2.10 and Claude Workshop 3.1.7. Unified A–F navigation and project coaching, concise first-idea guidance, careful assumptions and named choices. Rich analysis, inline visuals and Google Doc workbooks retained."
-          gh release edit workshop-2026-12-12-unified --draft=false --latest
+          gh release create workshop-2026-12-12-return-depth dist/*.zip --draft --target "${{ github.sha }}" --title "StoryEngine Workshop: richer return analysis" --notes "Approved ChatGPT Workshop 2.2.11 and Claude Workshop 3.1.8. Unified A–F navigation and project coaching, concise first-idea guidance, careful assumptions and named choices. Rich analysis, inline visuals and Google Doc workbooks retained."
+          gh release edit workshop-2026-12-12-return-depth --draft=false --latest

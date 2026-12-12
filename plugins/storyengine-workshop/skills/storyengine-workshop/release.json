@@ -1,24 +1,23 @@
 {
   "name": "storyengine-workshop",
-  "version": "3.1.7",
+  "version": "3.1.8",
   "host_package": "claude",
-  "package_id": "storyengine-workshop-3.1.7-claude",
-  "status": "approved",
+  "package_id": "storyengine-workshop-3.1.8-claude",
+  "status": "approved-release",
   "published": true,
   "baseline_version": "3.1.5",
   "prepared": "2026-12-11",
   "changes": [
-    "Restore layered analysis and contextual pathways automatically for substantive inputs.",
-    "Make a designed Google Doc the default evolving workbook; retain interactive views as optional secondary outputs.",
-    "Preserve visual, evidence and workbook code improvements.",
-    "Maintain scoped context brief, working hypothesis and inspected supporting visuals without replacing rich chat analysis or the Google Doc workbook.",
-    "Compact natural-wrap map; descriptive evidence names; qualified interpretations; narrow workbook evidence records."
+    "Develop consequential StoryEngine hypotheses, knowns/unknowns and relationships with evidence in chat.",
+    "Use readable hypothesis records and source-complete return prompts.",
+    "Keep source scope and qualification consistent throughout chat and workbook.",
+    "Preserve inline visuals, Google Doc workbook, workshop A\u2013F navigation and project coaching."
   ],
   "validation": {
-    "scope": "One private menu/project check and one targeted project-opening check per host; source-preservation checks. No research tests during publication."
+    "scope": "Prior focused attachment-based Workshop checks in ChatGPT and Claude; shared instructions inspected across four packages. Final editorial refinements reviewed by user. No new research/model tests during release."
   },
   "files": {
-    "SKILL.md": "b9b6132b2f53a7970f1c7099379ecdaac14b4f889cc0fe787219c709f9ce45ee",
+    "SKILL.md": "eb2739013bbf40eba1dfdc37e5640a6ef7ff21acc8eba0672cb2fe9660dba746",
     "assets/icon.svg": "e9301497fa98ef56aaca7ede0857b9a18dc06c34040f0679c609a6bf49b1d38b",
     "assets/living-workbook.html": "fe9f6e3d5290d8bd2d56116913c669ccade10924002584e480dae9da4e9f4b00",
     "assets/one-sheet/futures-layout-reference.png": "224efc7f3759a97c359cbf6d185d28f636087b7bf3584e0a4876d96500af4256",
@@ -39,7 +38,7 @@
     "evals/project-cases.md": "1716c7de5317d7a126b928e755ef1f3ea0654537b8c6f4c6547e311942e0c7eb",
     "evals/static_checks.py": "f8d403b6fa6471eed0234c46bdabe2cc3017dbd68e206d2478934f9a89e4b43c",
     "evals/worked-example-path-b.md": "5b071ef79531a48324ae99c8abac4c48f04fac59d5faf548a493b89c5348abda",
-    "references/analysis-first-workflow.md": "c726d5bcf61ec30043755b2db47a3c28ad202fef52db225ffff1540f085a8be9",
+    "references/analysis-first-workflow.md": "9287c8589fbefbc8e823c98cf0f2a544529cbc93fdb5b5c7fd8476eacf0141af",
     "references/baseline-release.json": "11d8af8edd18840ad27c07fc74916215403572087e9ecc70fd0e54b1c6531de5",
     "references/concise-workshop-opening.md": "e7a715bf37b13f8ae488b334fb48bbcb9b73b8c5f7e34f1a1130ad88258ea110",
     "references/context-brief.md": "7274144050b27ee3d6faebd23fb7581e5964edaa5628f1eef8e933dbb44c4393",
@@ -58,7 +57,7 @@
     "references/one-sheet/revision-lock.md": "1691f0b744ff0eac32deb7764d35a6a7fb63aad99d6656ae4d530fcc9bd3a984",
     "references/one-sheet/visual-system.md": "1c4ba732e29984aa37c961cc11cb88f1e2eb94d5dfe93a9e61304116ebf528b4",
     "references/one-sheet/workshop-handoff.md": "3a86742820df2c3ff3e77450d15dad46bde7409995f75d487403ea7022992fb0",
-    "references/paths.md": "78f008162f4b9cdb88eb72dfff9419621c0a0c37fcd0849e43abf1fc91ab0659",
+    "references/paths.md": "5dd66d4754080e2b726ad3af8039f5c33c956a8c58377cd292564c907aa93b4f",
     "references/plate-brief.md": "69bf2e8bd42915e667731baf360aab35dfbac5572ba8877db307bb0e61c8dad8",
     "references/project/analysis-discipline.md": "c47b152d9e40633849459704846479222cff12c2b974841480eb02b4d27ca32f",
     "references/project/coach.md": "a9bbec2673d521120aa132d89b8af398b5418746bdf64ad359065f33cc3ae471",
@@ -109,5 +108,6 @@
     "scripts/verify_metadata_only_edit.py": "bdeb09d8060619199031d80bac87df901f396e685e0e8e4b1243609895237128"
   },
   "approved": "2026-12-12",
-  "tested_candidate": "focused-opening-fix"
+  "tested_candidate": "focused-fix; final editorial refinements reviewed without another model test",
+  "review_source": "da55711b41c11f1a164161e7663321b3c93dce76"
 }
