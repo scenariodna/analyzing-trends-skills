@@ -1,5 +1,7 @@
 # Research notebook: project sections
 
+`../workbook-delivery.md` governs delivery and the readable two-column evidence format. Use existing Google Doc tabs when available, or equivalent headed sections; do not require tabs or duplicate a workbook. Preserve the student’s chosen medium. The project alignment is a planning aid, not a replacement for the final presentation.
+
 Read this together with `../research-notebook.md` whenever a notebook is requested while a project record exists, or the student asks to add the project's working material to the notebook. `../research-notebook.md` sets the medium, finding the semester notebook, setup, adding entries, the design and the editing rules; this file adds the project record entry and the 16-page alignment. A research notebook is an editable working document that organizes analysis already done in this conversation. It is not new analysis, and it is not a finished assignment.
 
 ## What goes in

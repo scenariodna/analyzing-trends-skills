@@ -1,8 +1,8 @@
 {
   "name": "storyengine-workshop",
-  "version": "3.1.6",
+  "version": "3.1.7",
   "host_package": "claude",
-  "package_id": "storyengine-workshop-3.1.6-claude",
+  "package_id": "storyengine-workshop-3.1.7-claude",
   "status": "approved",
   "published": true,
   "baseline_version": "3.1.5",
@@ -15,11 +15,10 @@
     "Compact natural-wrap map; descriptive evidence names; qualified interpretations; narrow workbook evidence records."
   ],
   "validation": {
-    "status": "Approved after focused private review",
-    "scope": "Two attachment-based Workshop checks plus formatting correction; Integration shared instruction/package checks. No new research tests during release."
+    "scope": "One private menu/project check and one targeted project-opening check per host; source-preservation checks. No research tests during publication."
   },
   "files": {
-    "SKILL.md": "4b21dfa0c75dfc8da1a71bae8d91c243793c4497512e81ffa7e286ffa020b389",
+    "SKILL.md": "b9b6132b2f53a7970f1c7099379ecdaac14b4f889cc0fe787219c709f9ce45ee",
     "assets/icon.svg": "e9301497fa98ef56aaca7ede0857b9a18dc06c34040f0679c609a6bf49b1d38b",
     "assets/living-workbook.html": "fe9f6e3d5290d8bd2d56116913c669ccade10924002584e480dae9da4e9f4b00",
     "assets/one-sheet/futures-layout-reference.png": "224efc7f3759a97c359cbf6d185d28f636087b7bf3584e0a4876d96500af4256",
@@ -62,11 +61,11 @@
     "references/paths.md": "78f008162f4b9cdb88eb72dfff9419621c0a0c37fcd0849e43abf1fc91ab0659",
     "references/plate-brief.md": "69bf2e8bd42915e667731baf360aab35dfbac5572ba8877db307bb0e61c8dad8",
     "references/project/analysis-discipline.md": "c47b152d9e40633849459704846479222cff12c2b974841480eb02b4d27ca32f",
-    "references/project/coach.md": "37078d0ee098054e2914dd82c48d8b9a539fdc215ff04ab5636f11b284c4d770",
+    "references/project/coach.md": "a9bbec2673d521120aa132d89b8af398b5418746bdf64ad359065f33cc3ae471",
     "references/project/course-brief-and-template.md": "a5f1980139ddd6f966de3c766d0eae4e11ff050e8b7f09d82f360083938d804e",
     "references/project/methods-and-assessment.md": "2ec3e319c6f75f8da1401ac7202712f4e3b446f470c043ea941fd9318234ceea",
-    "references/project/presentation.md": "91216f66ed47e552f00c10a74b24c503c04bc99c3e383bc8d295ad98e5f8b7c7",
-    "references/project/project-notebook.md": "c99c8b55d549253592a3db053ddfa8f24a6c26740049bc86cbd1b81c40c0ca47",
+    "references/project/presentation.md": "6436dd46ef956a54aa3229187e3dac20bfb315fefe1fb09b93b220162a55f0e2",
+    "references/project/project-notebook.md": "35c08bb821129d181ba8086f7c2bc6f293797a0ad0a8599d76c4d980f108c358",
     "references/project/source-documents/final-project-briefs-analyzing-trends-fall-2026.pdf": "fcfc2ca5b037b3e9b595859b1c847fa9f3f3ea70f85bae11237b9d65d479c8b5",
     "references/project/source-documents/final-project-template-spring-2026.pdf": "138d18999ea04132077a48711756f2c0eb10892e366dfee7e8810e163431acf2",
     "references/project/stages.md": "5783d62cd21092f25f297d9b0cfb47cce30550835407fa4b66bd7f607e4bdc95",
@@ -79,6 +78,7 @@
     "references/structural-pressure-test.md": "535b94046ccf79b5fc1ee3afab2b6bfb5458658f84d4efde2ec631150a72801b",
     "references/technique-learning-map.md": "9a1c6bfee7b8f10e3bed596b4397558b8c5d7904efb50e3f787de2c9a2fe0ca0",
     "references/technique-tables.md": "87b49eadf3d317c78ee1faf6d45b526bb0764dfdba5918cc93ce6de4a81ba06d",
+    "references/unified-workshop-navigation.md": "990d0f872bda603dde9fca44d9272b0945a426a52ba59789d7ad0815761f840d",
     "references/visual-templates.md": "eb805405f8e2d2b5d630e11150fcaf5c74e3b7c30bfea65dff6c1008478bf9a4",
     "references/workbook-delivery.md": "43d61055ceb8c141d60b2c21ad220da4a6d5b276521fc0751e9c59a0a6b295d0",
     "references/workflow-handoff.md": "00e044a2b512446e6f5a6c706dc866e635247912046946f4d09287f562243240",
@@ -108,6 +108,6 @@
     "scripts/validate_visual_lock.py": "a661f055829f13e148ff5f0aa19f11dd6d24d8a72436fe9b75ef7ea87565920f",
     "scripts/verify_metadata_only_edit.py": "bdeb09d8060619199031d80bac87df901f396e685e0e8e4b1243609895237128"
   },
-  "approved": "2026-12-11",
-  "tested_candidate": "3.1.6-rc.2"
+  "approved": "2026-12-12",
+  "tested_candidate": "focused-opening-fix"
 }
