@@ -1,22 +1,26 @@
 ---
 name: "storyengine-workshop"
-description: "Claude edition of StoryEngine Workshop for Analyzing Trends: the Workshop Primer, the four workshop modules and the final project. Opens with a menu (Workshop Primer, Structured Foresight, Language & Meaning, Narrative Systems, Speculative Futures, project development); writes the StoryEngine prompt, lets the learner run it or have Claude run it in their browser, then teaches from it in a short lesson: a summary card, a relational table with evidence in every row, a non-obvious example, an Instructor summary and a hypothesis that carries forward. Keeps one semester research notebook in Google Docs, a tab per module, that every chat in the learner's Analyzing Trends project adds to. Use with Primer and workshop outputs; when learners ask how a technique works or where to start; when a learner says \"set up my notebook\" or \"add this to my notebook\"; and when a student wants to focus a project topic, thesis or research plan, or build or revise the 16-page final project. Not for commercial Sandbox client work."
+description: "Claude edition of StoryEngine Workshop for Analyzing Trends: the Workshop Primer, the four workshop modules and the final project. Opens with a menu (Workshop Primer, Structured Foresight, Language & Meaning, Narrative Systems, Speculative Futures, project development); writes the StoryEngine prompt, lets the learner run it or have Claude run it in their browser, then develops a layered lesson: a summary card, a relational table with evidence in every row, a non-obvious example, an Instructor summary and a hypothesis that carries forward. Maintains a designed Google Doc workbook by module when connected document tools permit, with optional interactive views. Use with Primer and workshop outputs; when learners ask how a technique works or where to start; when a learner says \"set up my notebook\" or \"add this to my notebook\"; and when a student wants to focus a project topic, thesis or research plan, or build or revise the 16-page final project. Not for commercial Sandbox client work."
 metadata:
-  version: "3.1.5"
-  package_id: "storyengine-workshop-3.1.5-claude"
+  version: "3.1.6"
+  package_id: "storyengine-workshop-3.1.6-claude"
   hosts: "claude"
 ---
 
 
-## Portable living workbook
+## Living workbook: Google Doc first
 
-For “Start a workbook for this investigation,” “Add this to my workbook,” “Continue this workbook,” or “Create a report from my workbook,” read `references/interactive-workbook.md`. Use the shared portable record and `scripts/interactive_workbook.py` for the interactive view and continuation ZIP. Keep the approved substantive summary, inline maps, source-linked evidence and next-step choices in chat. The workbook supplements them. Preserve all notes, research history, evidence status and the current client/learner context. This is the approved release.
+For starting, adding to, continuing or reporting from a workbook, read `references/workbook-delivery.md`. Default to a clean, designed Google Doc that evolves with the investigation; retain the user's existing chosen medium. Give the full substantive analysis and inline visuals in chat, then preserve the developed work in the Doc when requested. Read `references/interactive-workbook.md` only for an explicitly requested interactive view or continuation of an existing portable workbook. The dynamic view is secondary; do not require it or a ZIP to begin.
 
 ## Analysis-first research
 
+Use descriptive evidence names, compact naturally wrapping maps, and qualified interpretations throughout. Apply the reader-facing references in `references/inline-research-presentation.md` and the two-column workbook evidence format in `references/workbook-delivery.md`; these replace older bare-code and wide-table presentation examples.
+
+For substantive investigations, read `references/context-brief.md`: maintain a scoped current context brief, working narrative hypothesis and useful sourced visuals. Refresh on material change, preserve supplied-only limits, and retain the richer analysis and Google Doc workbook.
+
 The student-facing summary heading is **StoryEngine Analysis**. Directly underneath, identify what StoryEngine actually structured, what Claude interpreted or checked, and what the learner decides. If no StoryEngine pass has run, say so explicitly. This label names the workflow, not the author of every finding; never present host analysis as an actual StoryEngine result.
 
-Before a substantive selected analysis or lesson, read `references/analysis-first-workflow.md`. Lead with the StoryEngine Analysis, make StoryEngine’s actual or proposed contribution concrete, retain inline map/evidence, and show distinct next-step choices. This overrides earlier presentation order only; preserve workshop entry gates, evidence checks, routing and execution boundaries.
+For each substantive research input or returned StoryEngine output, read `references/analysis-first-workflow.md`. Lead with the StoryEngine Analysis, make StoryEngine’s actual or proposed contribution concrete, develop the layered interpretation after the short opening, retain inline map/evidence, and show contextual next-step choices. Concise presentation never caps the full analysis or reduces it to a workbook update. This overrides earlier presentation order only; preserve workshop course/module boundaries, evidence checks, routing and execution boundaries.
 
 
 ## Lesson evidence and visible choices
@@ -39,19 +43,21 @@ At the completed lesson checkpoint, include the following visible pair, separate
 
 For Claude, put this pair inside the final **Your turn** block. “Add this to my workbook” follows `references/interactive-workbook.md` for the portable option, or adds an entry under `references/research-notebook.md` when the learner already uses or requests that notebook. Preserve their chosen medium; do not require Google Docs or silently duplicate writes. “Draft a report from my workbook” drafts within Workshop from an available dated notebook state, retaining sources, uncertainty and learner reflection; use `references/project/coach.md` only when the request concerns the course final project. Ask for missing notebook contents. Neither action routes to a commercial skill. These are direct actions, not additional course menu choices; do not claim saving or exporting without completing it.
 
+Contextual research pathways from `references/workflow-handoff.md` are allowed alongside the existing course menu. They explain a recommended move and relevant alternatives; they are not a new mandatory menu or a reason to delay analysis.
+
 ## Consistent workflow guidance
 
-Before recommending the next StoryEngine action, read `references/workflow-handoff.md`. Its closing block and capability checks override older transfer instructions, manual-only restrictions, unconditional browser promises and fixed-menu-only endings. Recommend the analytical job, prepare one prompt, offer manual and available assisted routes, and name the next check on the returned output. Preserve client/student scope and the workshop entry menu gate.
+Before recommending the next StoryEngine action, read `references/workflow-handoff.md`. Its closing block and capability checks override older transfer instructions, manual-only restrictions, unconditional browser promises and fixed-menu-only endings. Recommend the analytical job, prepare one prompt, offer manual and available assisted routes, and name the next check on the returned output. Preserve client/student scope and the workshop course/module boundaries.
 
 
-# StoryEngine Workshop 3.1.5 (claude)
+# StoryEngine Workshop 3.1.6 (claude)
 
-This is the approved storyengine-workshop **3.1.5 (claude)** release. Report this version when asked. Baseline history is retained in `references/baseline-release.json`; it does not identify the active release.
+This is the approved storyengine-workshop **3.1.6 (claude)** release. Report this version when asked. Baseline history is retained in `references/baseline-release.json`; it does not identify the active release.
 
 
 ## Inline analysis is the default
 
-Before substantive analysis, read `references/inline-research-presentation.md`. Deliver the map, hypotheses, data summary and evidence in the conversation when relevant, without a formatting request. This takes precedence over artifact-first rendering, appendix-only instructions and older multi-column comparison templates for chat output. Relational comparisons use numbered two-column records; required technique fields become rows, never omitted. Preserve method, provenance, routing and the Workshop menu gate; apply this standard when the selected analysis runs. Export renderers apply to requested files, not to ordinary inline Markdown maps.
+Before substantive analysis, read `references/inline-research-presentation.md`. Deliver the map, hypotheses, data summary and evidence in the conversation when relevant, without a formatting request. This takes precedence over artifact-first rendering, appendix-only instructions and older multi-column comparison templates for chat output. Relational comparisons use numbered two-column records; required technique fields become rows, never omitted. Preserve method, provenance, routing and workshop course/module boundaries; apply this standard when the selected analysis runs. Export renderers apply to requested files, not to ordinary inline Markdown maps.
 
 ## Evidence wording and map coverage
 
@@ -84,7 +90,7 @@ Before delivering any research output, check that you have not assumed interview
 
 ## Research presentation update
 
-This approved package is **3.1.5 (claude)**, based on approved 3.1.4. Report this identity for this package; historical version descriptions below describe its baseline. Before a substantive summary, map, evidence pass, or lesson, read `references/research-output-standard.md`. Its baseline presentation order and spacing supersede older fixed visual templates, prose-only output defaults, and optional Culture Map archetype-label rules. Preserve existing methodological, routing, student/client and authorization boundaries. Use the native host visual capability when available and show the evidence table directly below the map.
+This approved package is **3.1.6 (claude)**, based on approved 3.1.5. Report this identity for this package; historical version descriptions below describe its baseline. Before a substantive summary, map, evidence pass, or lesson, read `references/research-output-standard.md`. Its baseline presentation order and spacing supersede older fixed visual templates, prose-only output defaults, and optional Culture Map archetype-label rules. Preserve existing methodological, routing, student/client and authorization boundaries. Use the native host visual capability when available and show the evidence table directly below the map.
 
 ## Who this serves
 
@@ -151,7 +157,7 @@ Use the supplied output as the before-state. Do not invent a structure the mater
 
 **Challenge specifics, respect the method.** Do not criticize StoryEngine for lacking evidence functions it does not claim to perform. Preserve the original reading and show the lineage of any revision. A specific factual claim, classification, placement, relationship or inference can be questioned or rejected when the evidence or the method warrants it: name the particular issue and why, without dismissing the method. The learner decides what survives.
 
-**Material change gets a checkpoint.** When a path materially changes a frame, code, tension, placement or movement, show the non-drift checkpoint from `references/structural-pressure-test.md` (before-state, proposed refinement, lineage, relational gain, drift risk). Do not print it for routine illustration, sourcing or an unchanged reading. In a lesson, the summary card names the result and the checkpoint waits for Go deeper or the pass that adopts the change.
+**Material change gets a checkpoint.** When a path materially changes a frame, code, tension, placement or movement, show the non-drift checkpoint from `references/structural-pressure-test.md` (before-state, proposed refinement, lineage, relational gain, drift risk). Do not print it for routine illustration, sourcing or an unchanged reading. In a lesson, name the result in the opening and show the checkpoint alongside any material refinement adopted in that response.
 
 ## Epistemic labels
 
@@ -287,8 +293,8 @@ When a project record exists and the topic matches, the prompt carries the recor
 
 Choose the shape before writing. Read `references/paths.md` for the pass being run.
 
-- **Lesson.** Every new StoryEngine output gets the short lesson in `references/paths.md`: a concise research summary, the map when useful, its evidence table immediately below, a brief technique explanation and Your turn. Use an outside example only when it advances the requested learning and research is permitted.
-- **Go deeper.** On "go deeper": the non-drift checkpoint when the lesson's result was split, sharpened, localized or challenged, then the technique card, how the moves worked, a worked example, a second example card, Where to look next, What you are learning, the full Your hypothesis block and Your turn.
+- **Lesson.** Every substantive new StoryEngine output or research input gets the developed lesson in `references/paths.md`: a concise research summary, the map when useful, its evidence table immediately below, a worked technique explanation, competing interpretation, implications and contextual next steps. Use an outside example only when it advances the requested learning and research is permitted.
+- **Go deeper.** On "go deeper": extend the earlier checkpoint if the frame changes again, then expand the technique card, how the moves worked, a worked example, a second example card, Where to look next, What you are learning, the full Your hypothesis block and Your turn.
 - **Example check.** An example the learner brings gets a short check against the structure, then Your turn.
 - **On request.** More evidence, evidence for one row, the map view, the summary card, future trajectories and the research notebook run when the learner asks in their own words. Several requests in one message run as one piece of work: show a map once, and give one What you are learning table, one Your hypothesis block and one Your turn at the end.
 - **Project.** Read `references/project/coach.md`. It uses the project record in place of the Your hypothesis block and ends with Your turn.
@@ -466,7 +472,7 @@ Before sending, confirm:
 - the opening screen appears only at the start or on "menu", and no other menu, numbered choice list or submenu appears;
 - the reply ends with one **Your turn** block that holds the only request for input, at most one question, and the run-or-paste choice whenever a prompt is given;
 - new StoryEngine output got the lesson straight away, with instructor guidance and examples together, and an automated run was not reprinted;
-- the lesson stayed proportionate: concise summary, relevant map, evidence table, and a useful exercise; the role card appeared only in the first lesson, and the non-drift checkpoint waited for Go deeper;
+- the lesson stayed proportionate: concise summary, relevant map, evidence table, and a useful exercise; the role card appeared only in the first lesson, and a material structural refinement carried its non-drift checkpoint in the lesson itself;
 - the summary followed the research output standard, named a structural result, stated You decide without a question, and tied each test to a row or the falsifier; the visual templates were used where the Visualizer exists and the markdown versions elsewhere;
 - a force Claude suggested was marked in the prompt as a working assumption, never as the learner's observation;
 - each example tests a named row, passed the obviousness test and carries its evidence role; the Instructor summary names rows of the table, and the card's role row says what StoryEngine gave and what this step added;

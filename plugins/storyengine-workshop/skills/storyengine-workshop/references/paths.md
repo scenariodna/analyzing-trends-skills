@@ -6,7 +6,7 @@ Read this file whenever StoryEngine output arrives or the learner asks for evide
 
 ## The lesson
 
-Every new StoryEngine output, pasted or run, gets the lesson straight away. It is short on purpose: a learner new to intelligence work should see the research process, not a wall of analysis. Depth comes when the learner says "go deeper".
+Every new StoryEngine output, pasted or run, gets the lesson straight away. Use a short opening and spacious sections so the learner can follow a substantive analysis. Include the worked technique explanation, meaningful competing reading and implications automatically; “go deeper” extends an already developed lesson.
 
 ### Parts, in order
 
@@ -24,7 +24,7 @@ Every new StoryEngine output, pasted or run, gets the lesson straight away. It i
 8. **For your project**, only when a project record exists and the topic matches (below).
 9. **Your turn** (SKILL.md), with the next prompt, run or paste, and the go-deeper line.
 
-Prose outside the tables, the card and the Instructor summary stays under about 150 words. No other headings. The non-drift checkpoint does not appear in the lesson; the card names the structural result and Go deeper opens with the checkpoint.
+There is no total prose cap for the lesson. Use the analysis-first opening, inline map with evidence directly beneath, and short follow-on sections for the cultural mechanism, a worked technique relationship, competing reading and implications. If the interpretation materially changes the original structure, show the non-drift checkpoint where that change is explained; do not postpone its provenance until “go deeper.”
 
 **The role card.** In the first lesson of a conversation, give this as written, then do not repeat it:
 
@@ -45,7 +45,7 @@ Prose outside the tables, the card and the Instructor summary stays under about 
 
 ### Go deeper
 
-When the learner says "go deeper", or asks how the technique works, add these to the same output, without repeating the lesson:
+The ordinary lesson already includes a worked explanation and meaningful learning judgment. When the learner says "go deeper", extend the requested dimension using the elements below without repeating the lesson:
 
 0. **Non-drift checkpoint** (`structural-pressure-test.md`), first, when the lesson's result was split, sharpened, localized or challenged.
 1. **Technique card:** four short lines: the question the technique asks; what goes in; what comes out; the common mistake.

@@ -19,14 +19,14 @@ An **entry** is one technique run in one chat, in this order, leaving out what d
 | Question | The learner's question for this run |
 | What StoryEngine structured | One or two lines, labeled **StoryEngine:** |
 | Map (H3 + map) | Each named map the lesson used, once |
-| Evidence (H3 + table) | The technique's table, at most five columns, with its source column |
+| Evidence (H3 + table) | One descriptive source heading per record, then two-column Field / Detail rows for Reported, Reading, Limit and technique fields |
 | How the reasoning changed or Working hypothesis (H3) | Before, After, What would change my mind, Horizon; never a probability |
 | Unresolved | Open questions and empty-cell statuses that matter |
 | Next move | One bounded learner action with a visible output |
 
 Every update also adds a **status line** to the Overview tab: an H2 "Date · Week N · Module" with three labeled lines, **Now**, **Hypothesis** and **Next**, each one sentence.
 
-Provenance and markers carry over unchanged: **StoryEngine:** items stay labeled, student notes stay **Student:**, this session's placements keep ◐ and the words that place them, sourced items keep ● and their source. Color supports a map's meaning and never replaces its words: the notebook reaches later chats as text, so every map cell names its quadrant and its items in words.
+Preserve provenance. Explain any displayed marker in words at its first appearance; use descriptive source names instead of bare reference codes. In retained original captures, markers carry over unchanged: **StoryEngine:** items stay labeled, student notes stay **Student:**, this session's placements keep ◐ and the words that place them, sourced items keep ● and their source. Color supports a map's meaning and never replaces its words: the notebook reaches later chats as text, so every map cell names its quadrant and its items in words.
 
 ## Choose the medium
 
@@ -57,16 +57,16 @@ Say in one line which medium was used and why (for example, "No Google Docs tool
 1. **Choose the tabs.** The entry goes to the tab of the module that teaches its technique (`course-map.md`): Primer runs to Workshop Primer; Structured Foresight, Language & Meaning, Narrative Systems and Speculative Futures techniques to their tabs; a project record update from F to Final Project (`project/project-notebook.md`). Add the Overview status line every time. One update may touch several tabs, each once.
 2. **Write the spec** (`spec.json`): `{"tab_ids": {…from the About block…}, "tabs": [{"tab": "Structured Foresight", "blocks": [...]}, {"tab": "Overview", "blocks": [...]}]}`. Blocks are `{"h": 1|2|3, "text": …}`, `{"meta": …}`, `{"p": …, "label": …}`, `{"table": [[header…], [row…]], "widths": [pt…]}` and `{"map": {…}}`. A map block takes the same spec as `render_map_table.py` (`map`, `cells`, `status`, `key`, `show_archetypes`, `storyengine_material`); the script draws its geometry, archetypes, colors and empty-cell wording from the locked scripts. Never type quadrant labels, archetypes or colors by hand.
 3. **Check, then send.** `python3 scripts/build_notebook_gdoc.py add spec.json --check`, fix what it names, then `python3 scripts/build_notebook_gdoc.py add spec.json` and send the printed list as the `requests` of one `update_doc` call.
-4. **No document read before writing, and no revision guard.** Every entry goes at the top of its tab, so its positions never depend on the rest of the document. A structural read of a semester notebook runs to hundreds of thousands of characters, which a student plan cannot afford, and a revision guard would need that read. This is the one exception to the Google Workspace guidance on reading before every write.
+4. **Legacy append helper optimization; follow current host requirements.** Read the relevant current section when available, preserve user edits and use revision protection when supported. Do not skip a read or revision guard required by the connected document tool. The historical append-only rationale is: Every entry goes at the top of its tab, so its positions never depend on the rest of the document. A structural read of a semester notebook runs to hundreds of thousands of characters, which a student plan cannot afford, and a revision guard would need that read. This is the one exception to the Google Workspace guidance on reading before every write.
 5. **Check the result** with the Drive text read of the notebook (`read_file_content`): under each tab's title, the new entry comes first, and every map label and item is there. When the read is saved to a file, `python3 scripts/build_notebook_gdoc.py verify spec.json <file>` checks this. If something is missing, never resend the whole batch, which would add the entry twice: add only the missing part, or say what is missing.
-6. **Reply** with one line on the medium, one or two lines on what was added and what it leaves open, then Your turn. No new analysis.
+6. **Reply** with one line on the medium, one or two lines on what was added and what it leaves open, then Your turn. For a save-only request, do not add new analysis. If the same message supplies research and requests interpretation, complete the layered chat analysis first, then save and confirm.
 
 Without code execution, the script cannot run: say so in one line and give the copy-ready chat version for the learner to paste into the notebook.
 
 ## Design
 
 - Strong heading hierarchy (entry H1, part H3; Overview status lines H2), restrained type, real paragraph spacing.
-- Short tables of at most five columns, header rows pinned and shaded, column widths totaling at most 468 pt. No clipped tables, no orphaned headings.
+- Evidence and context use separate two-column records or labeled paragraphs, never a five-column evidence grid. Preserve all fields as rows, with descriptive source names. Header rows are pinned and shaded, and column widths total at most 468 pt. No clipped tables, no orphaned headings.
 - Maps as editable tables with the fixed Culture Map colors (Residual blue, Dominant red, Disruptive green, Emergent purple); Johari and Greimas colors are presentation conventions only. Markers ● ◐ ○ use a symbol font, set by the script.
 - No hero image, no screenshot of text, no rasterized page. Diagrams that matter are editable tables first.
 - Short: no padding parts, no restated paragraphs.
