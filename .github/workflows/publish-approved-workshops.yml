@@ -1,24 +1,11 @@
-name: Publish approved workshop downloads
+name: Workshop publishing paused after rollback
 on:
-  push:
-    paths:
-      - release-assets/workshop-release-recipe.json
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
 jobs:
-  publish:
+  paused:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-      - name: Reconstruct and verify exact approved packages
-        run: python3 release-assets/restore-approved-workshops.py
-      - name: Publish complete approved download set
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh release create workshop-2026-12-12-return-depth dist/*.zip --draft --target "${{ github.sha }}" --title "StoryEngine Workshop: richer return analysis" --notes "Approved ChatGPT Workshop 2.2.11 and Claude Workshop 3.1.8. Unified A–F navigation and project coaching, concise first-idea guidance, careful assumptions and named choices. Rich analysis, inline visuals and Google Doc workbooks retained."
-          gh release edit workshop-2026-12-12-return-depth --draft=false --latest
+      - name: Keep restored original release live
+        run: echo 'Publishing is paused. Claude Workshop 3.0.1 is live; ChatGPT Workshop is withdrawn. Obtain approval before preparing a replacement release.'
