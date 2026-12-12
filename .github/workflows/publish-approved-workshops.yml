@@ -16,7 +16,9 @@ jobs:
           python-version: '3.11'
       - name: Reconstruct and verify exact approved packages
         run: python3 release-assets/restore-approved-workshops.py
-      - name: Upload approved download files
+      - name: Publish complete approved download set
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release upload workshop-2026-12-11-analysis-label dist/*.zip --clobber
+        run: |
+          gh release create workshop-2026-12-11-display-label dist/*.zip --draft --target "${{ github.sha }}" --title "StoryEngine Workshop: corrected ChatGPT version label" --notes "ChatGPT Workshop 2.2.8 now displays its correct version. Research instructions unchanged. Claude Workshop 3.1.5 retained unchanged."
+          gh release edit workshop-2026-12-11-display-label --draft=false --latest
