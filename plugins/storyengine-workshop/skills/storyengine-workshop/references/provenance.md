@@ -1,5 +1,8 @@
 # Methodology provenance
 
+- **Release (3.0.2):** package ID `storyengine-workshop-3.0.2`, approved by Tim Stock on 12 December 2026; content of 3.0.2-rc.2.
+- **Test build (3.0.2-rc.2):** package ID `storyengine-workshop-3.0.2-rc.2`, prepared 12 December 2026. Signed-out check, send retries, compact lesson widget, tighter lesson budget.
+- **Test build (3.0.2-rc.1):** package ID `storyengine-workshop-3.0.2-rc.1`, prepared 12 December 2026. Parent 3.0.1. Speed: lesson pack, in-page run scripts, one lesson widget, lighter lesson evidence.
 - **Release (3.0.1):** package ID `storyengine-workshop-3.0.1`, released 28 November 2026. Parent 3.0.0. Summary card, colored map widgets, row evidence and map view shapes, running fixes.
 - **Release (3.0.0):** package ID `storyengine-workshop-3.0.0`, released 28 November 2026 for Analyzing Trends students. Parent 3.0.0-beta.4.
 - **Structured lessons (3.0.0-beta.4):** package ID `storyengine-workshop-beta-3.0.0-beta.4`, parent 3.0.0-beta.3. Workshop Primer menu item, technique tables with Instructor summaries, short structured lessons, and the StoryEngine and Claude division of labor.

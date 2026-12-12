@@ -1,10 +1,9 @@
 {
   "name": "storyengine-workshop",
-  "version": "3.0.1",
-  "package_id": "storyengine-workshop-3.0.1",
-  "archive_name": "storyengine-workshop-3.0.1.zip",
-  "status": "release",
-  "released": "28 November 2026",
+  "version": "3.0.2",
+  "package_id": "storyengine-workshop-3.0.2",
+  "archive_name": "storyengine-workshop-3.0.2.zip",
+  "status": "approved",
   "hosts": [
     "claude"
   ],
@@ -35,6 +34,11 @@
   "gateway_url": "https://storyengine.scenariodna.com/",
   "interaction_default": "manual",
   "changes": [
+    "3.0.2-rc.2: send script checks the StoryEngine sign-in cookie and reports 'signed out' (a signed-out assistant page is blank); the learner is sent to the home page to sign in, with the built-in browser's hidden-pane step. Send script retries up to three times when the new chat page swaps its message box. Lesson widget is one heading and one style block with unused map rules dropped (about 7% smaller); the pack says to copy the command's output into the Visualizer call as printed. Lesson budget: four rows, three or four searches, about 600 words after the widget.",
+    "3.0.2-rc.1: speed. New references/lesson-pack.md holds everything the core loop needs (menu items with assistants, first techniques and addresses; the prompt shape; the run; the lesson parts, card slots, learning checks, example card and role card) so a lesson reads one reference instead of five or six. A step budget for the run and the lesson.",
+    "3.0.2-rc.1: running StoryEngine uses a send script and a wait script in the page (fixed selectors: textarea, button[aria-label=Submit], [role=log] .is-user and .is-assistant) in place of natural-language find, form fill, screenshots and spaced length checks. The form tool and Submit by element reference stay as the fallback.",
+    "3.0.2-rc.1: the summary card and the map go out as one widget from scripts/render_lesson_widget.py (card template unchanged, map from render_map_table.render_widget), with a test.",
+    "3.0.2-rc.1: lighter lesson evidence: three to five searches sent together, work from search results, at most one page opened; one image search for the example card, run directly after the widget so images never sit at the top of a reply.",
     "3.0.1: summary card at the top of every lesson and on request ('summarize what we found'): process strip with the current step marked, What everyone sees, What the structure revealed (structural result first), What to test next, and a role row (StoryEngine did, Claude did, You decide). Fixed inline-visual template in references/visual-templates.md with a markdown version; it replaces the text strip, What StoryEngine found, the Instructor summary's roles line and the one-line hypothesis.",
     "3.0.1: maps shown inline as colored widgets where the Visualizer is available (render_map_table.py --widget, about 2 KB), markdown tables elsewhere; a reading under each map; ● for sourced items and Open: targets allowed in filled cells; archetype tags on items ruled out; each map named in its corner cell.",
     "3.0.1: new reply shapes in paths.md: evidence for one row (Claim from the structure · Example and source · Role · Strength, with a defined strength scale), map view, and summary.",
@@ -64,7 +68,7 @@
     "ChatGPT GPTs are maintained separately; parity notes are in references/release-notes.md."
   ],
   "files": {
-    "SKILL.md": "7ad3fc4f3972a2b2c9184a5ffd3faaff30e457bf431f290e3c8b91c7d52ec12c",
+    "SKILL.md": "7cf81f2cf38a3c64cf8d299ff9cd027ff72b349a545b1ef8d85716b1af3f1b54",
     "assets/icon.svg": "e9301497fa98ef56aaca7ede0857b9a18dc06c34040f0679c609a6bf49b1d38b",
     "assets/one-sheet/futures-layout-reference.png": "224efc7f3759a97c359cbf6d185d28f636087b7bf3584e0a4876d96500af4256",
     "assets/one-sheet/gold-standard-one-sheet.png": "0ebd71851ad3009552304d0e43bcf3a8b58752ab0593a44b68506dd6512ba3bc",
@@ -82,11 +86,12 @@
     "evals/fixtures/project/plate-path-d-culture.json": "33fe4c8defe2223ef27952cfea710a6932bcc5444a3b38499a3225504577513b",
     "evals/fixtures/project/plate-path-d-johari.json": "0ff50627f8e142687349322672bf9062c95db6cf038e69dd6fd0b1be6811af1f",
     "evals/project-cases.md": "fd1b5c5b9bead42194554ee4d844b781acb175409209235f57113cd87e2f9802",
-    "evals/static_checks.py": "4e71fa0daf38e89aa65fe2d881177fc99fb38a163a5edac4e3af32866f987529",
+    "evals/static_checks.py": "2a5d2bfb81add4b8d38232a98c57d8879b78f4e7a273db33e8488734facdb96a",
     "evals/worked-example-path-b.md": "7e02bde153609732fe9a8f4c1cf25286740e4148dbbc9055de733a8d9886c9ae",
     "references/course-map.md": "c121beef52707c985e9772f79bf5f0337455ba41f547009b558138f3f23153fd",
-    "references/hosts-and-rendering.md": "6f4b071572a3c9ae3a7dc72fb9e1ddde5f275fd133faee75ffa975eff149befd",
+    "references/hosts-and-rendering.md": "dba860bc3ec84acba63be22c6dc9aeed09749c54485c42a37843bff4186e4220",
     "references/learning-checks.md": "8c152c179b8b73e515e8e952e085730f94e25e0a384840277652ea776946ca00",
+    "references/lesson-pack.md": "ff934f863b19ea131fb843839102582de961c40aa1008f1e1f637a4b0ffd00c1",
     "references/map-geometry-standards.md": "4b2877673d97e9c8590a5ebedd5d1a338f4f65fcfc8abc957d3a6e54f05de713",
     "references/one-sheet/exercise-standards.md": "ef696df6a04f58042309a555a2fb63fd62da80ed02b41a8eea606cd6793c296b",
     "references/one-sheet/johari-contrarian-layout.md": "9ab70f236da7f497ca71edcd54b92164f89ba673735cbf2b31cc7c8fa1f199d2",
@@ -97,7 +102,7 @@
     "references/one-sheet/revision-lock.md": "1691f0b744ff0eac32deb7764d35a6a7fb63aad99d6656ae4d530fcc9bd3a984",
     "references/one-sheet/visual-system.md": "1c4ba732e29984aa37c961cc11cb88f1e2eb94d5dfe93a9e61304116ebf528b4",
     "references/one-sheet/workshop-handoff.md": "3a86742820df2c3ff3e77450d15dad46bde7409995f75d487403ea7022992fb0",
-    "references/paths.md": "1c3bf02eb4805ba9c074d4fb04607b0f42eec28e0622f9513ac7a2b821a45e92",
+    "references/paths.md": "703ddc5102e59860fce6de0f1ea438fc2765cea5b2616ce615648a4eed426ddb",
     "references/plate-brief.md": "69bf2e8bd42915e667731baf360aab35dfbac5572ba8877db307bb0e61c8dad8",
     "references/project/analysis-discipline.md": "c47b152d9e40633849459704846479222cff12c2b974841480eb02b4d27ca32f",
     "references/project/coach.md": "0fdfc70dafab38cb5e4c2e9c7e5f9c2a6c54ac5fa0c41d9925d0e29356b80379",
@@ -109,19 +114,20 @@
     "references/project/source-documents/final-project-template-spring-2026.pdf": "138d18999ea04132077a48711756f2c0eb10892e366dfee7e8810e163431acf2",
     "references/project/stages.md": "5783d62cd21092f25f297d9b0cfb47cce30550835407fa4b66bd7f607e4bdc95",
     "references/project/storyengine-in-the-project.md": "6da432c2106d5b1f39558a2ef4d1dd0cf1f674b8283a2dc57254f243e3e2ba3c",
-    "references/provenance.md": "ef9163641dfc475909ba8957b730b26d8747eea9f021758d4f6f015f478b8a95",
+    "references/provenance.md": "ae2866bdb8f071cccdbd18aa249a29d118ccd51af6cad43a4bf9fb24394049e0",
     "references/quick-start.md": "ee536a0791ebd788d3f9a39e31796cd8b400c3ba9e7a4c5bab32697d0ab805ff",
-    "references/release-notes.md": "644b987007e40e3106ae138c3889c7fa5df46b46d9d2c7ee8f396625f053e844",
+    "references/release-notes.md": "949de07dc0564a79de350c779d2ec257951fded045d51e74cf9902ba5639afc9",
     "references/research-notebook.md": "5de6769e884a2ab6545c4d8b1726f5de55b58166c83bddb2577a77418ad3e274",
     "references/structural-pressure-test.md": "535b94046ccf79b5fc1ee3afab2b6bfb5458658f84d4efde2ec631150a72801b",
     "references/technique-learning-map.md": "9a1c6bfee7b8f10e3bed596b4397558b8c5d7904efb50e3f787de2c9a2fe0ca0",
     "references/technique-tables.md": "3b3cb04a5f395f77ca2b5782a0b7345daab3c4ed2db72c91aa425d1658776c5a",
-    "references/visual-templates.md": "d37166f79858dd5258d72a6ae1c7d87b6c1c950613b99f6a4a032a721991d76f",
-    "references/workshop-registry.md": "46b0b4d3ccd1ea8a6b6f0fb5d825770887c98f0b7f96ba22f8c7db4505e5bcfe",
+    "references/visual-templates.md": "4ea1e6a1e853f491e02e7aa3051bfe551373931842af9af2b7d9ae04e7fca211",
+    "references/workshop-registry.md": "184d942c256c9464aa4df1e68c0e56c3c0d14c2316a593bfea2ae85071045fad",
     "scripts/build_map_plate.py": "ddbe403e3349f52e8ea4c9ba799184a236a236f00e63276dc933004ff7bda160",
     "scripts/build_notebook_docx.py": "5749ff81c5564eede568c439625d6e84d73c204c071772f3c2b40f08ff3c7ea7",
     "scripts/check_plate.py": "71897c40cc388e4edab0988f4cf73056242e267956674971fc3ed3696aa05f0a",
     "scripts/one_sheet_validation.py": "38197d24622eb463977d9ec462187b489cd28139ca1deb260838330b3f3a6563",
+    "scripts/render_lesson_widget.py": "ef2fc25afde76e4864faed3c425a840d250fa3370fb53fc93817ddeca0517553",
     "scripts/render_map.py": "23791280e3105d182e55c0ed82c8595f5d0392dfb70b9b28846dcdedbfcaa1d0",
     "scripts/render_map_table.py": "fd1796fe1ac522e4ab72355252554b2245a7bfd56e7656048ed151a7e6411aac",
     "scripts/render_one_sheet.py": "a25ee19851c75487290a4b8f57378df41b051cda809af22423c42e3de72ea2a6",
@@ -129,6 +135,7 @@
     "scripts/run_regression_tests.py": "0c21638edfcd54268570db1cbac0fe21cf641c000345b912314050de09592836",
     "scripts/test_build_map_plate.py": "29dc5482ea8701f7aeabdebec021594630fb9e6028ae31f8f66b48758211a297",
     "scripts/test_build_notebook_docx.py": "c8a004d4b579081dc65b8829b99e53715336421661348ec9e9229d242f29bd8b",
+    "scripts/test_render_lesson_widget.py": "c0085e509df7f18fddc78147b7c8baec493968598044e3b10c0142618f844457",
     "scripts/test_render_map.py": "e71f98a1490fab5877ebfc0cc48a6dcd50d5c37bb1aa11d512350c921395c8c5",
     "scripts/test_render_map_table.py": "7875b1fc85608f786985c559f69ef0bffed9725d87b740ead5d35f7ebb29f54d",
     "scripts/test_render_plate.py": "2ddd6a05e6115029575a3683f5b7c589630a68a3580c2abf8192ede1554f46c7",
@@ -171,11 +178,11 @@
     "references/map-geometry-standards.md": "2.5.3 changed the empty-quadrant line; re-sync deliberately"
   },
   "tests": {
-    "code_and_static": "pass (static checks, map table with widget checks, render_map, plate, map plate, notebook, one-sheet regression)",
+    "code_and_static": "pass in 3.0.2-rc.1 (adds test_render_lesson_widget.py)",
     "widget_render_live_chat": "rendered without error",
-    "installed_claude_behavior": "V1-V6 not run in an installed copy"
+    "installed_claude_behavior": "3.0.2-rc.1: one live Primer rerun of the manosphere prompt, compared with the 3.0.1 run (reviews/2026-12-12-speed)"
   },
-  "prepared": "28 November 2026",
+  "prepared": "12 December 2026",
   "host_branch": "claude",
   "parent_version": "2.6.0-rc.2",
   "other_branches": {
@@ -207,5 +214,7 @@
     "E. Speculative Futures",
     "F. Help me develop my project idea"
   ],
-  "parent_release": "3.0.0"
+  "parent_release": "3.0.1",
+  "approved": "12 December 2026, by Tim Stock in chat",
+  "released": "12 December 2026"
 }

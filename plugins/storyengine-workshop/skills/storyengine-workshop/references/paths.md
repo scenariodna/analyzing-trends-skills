@@ -4,6 +4,8 @@ Read this file whenever StoryEngine output arrives or the learner asks for evide
 
 ## The lesson
 
+The lesson's parts, order, step budget and method are in `lesson-pack.md`, which is the only reference a lesson needs; the card and map go out as one widget there. This section is kept for Go deeper, which builds on the lesson, and as the longer statement of the method.
+
 Every new StoryEngine output, pasted or run, gets the lesson straight away. It is short on purpose: a learner new to intelligence work should see the research process, not a wall of analysis. Depth comes when the learner says "go deeper".
 
 ### Parts, in order

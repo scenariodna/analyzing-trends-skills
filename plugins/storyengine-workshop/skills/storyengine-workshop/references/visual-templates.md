@@ -8,6 +8,7 @@ Read this before showing a summary card or a map. It holds the fixed templates f
 - **It is not available** (Claude Code, some mobile views, a host without it): use the markdown version given under each template. Say nothing about the missing tool; the markdown carries the same content.
 - Fill the slots. Never redesign the layout, add sections, change colors or add prose inside a widget. All explanation stays in the reply text, outside the widget.
 - One summary card and each map at most once per reply. A widget is never repeated as markdown in the same reply.
+- In a lesson, the card and its map go out as one widget: `python3 scripts/render_lesson_widget.py lesson.json` (slots in `lesson-pack.md`). The map's key line goes in the reply text directly above that widget.
 - Write one short sentence before each widget that says what follows (the tool asks for this). Keys stay in the reply text, on the line directly above the widget they describe.
 
 Cost: a filled summary card is about 1.5 KB and a map about 2 KB, a few hundred output tokens each. Loading the Visualizer guidance is a one-time input cost per conversation. Never render a card or map as an image, an artifact or SVG to save the reply.

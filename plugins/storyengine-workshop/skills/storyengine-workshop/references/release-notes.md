@@ -2,6 +2,28 @@
 
 Package history for maintainers. Do not surface it in learner-facing output unless asked.
 
+## 3.0.2 (Claude, release, 12 December 2026)
+
+Approved by Tim Stock on 12 December 2026. Same content as 3.0.2-rc.2.
+
+## 3.0.2-rc.2 (Claude, test build, 12 December 2026)
+
+Parent: 3.0.2-rc.1. From live runs in Claude in Chrome and a check in the desktop app's built-in browser.
+
+- **Signed out.** A signed-out StoryEngine assistant page renders blank. The send script now reads the sign-in cookie and reports "signed out"; the learner is sent to the home page to sign in themselves, with the step to show the built-in browser's pane when it is hidden.
+- **Send retries.** The new chat page can swap its message box after opening; the send script tries up to three times and stops at the first confirmed user message.
+- **Smaller widget, shorter lesson.** One heading and one style block, unused map rules dropped; output copied into the Visualizer call as printed. Lessons keep four rows, three or four searches and about 600 words after the widget.
+
+## 3.0.2-rc.1 (Claude, test build, 12 December 2026)
+
+Parent: 3.0.1. Speed only; the method, menu, lesson parts and presentation are unchanged.
+
+- **Lesson pack.** `references/lesson-pack.md` carries the core loop for menu items A to E: menu items with assistants, first techniques and addresses; the prompt shape; the run; the lesson's parts, card slots, map content, learning checks, example card and role card. A lesson reads this one file plus the technique's own section of `technique-tables.md`, in place of `course-map.md`, `workshop-registry.md`, `paths.md`, `visual-templates.md` and `learning-checks.md` (about 60 KB). Those files stay for Go deeper, F, the notebook and on-request passes.
+- **Step budget.** About 6 tool calls for a run and about 8 for a lesson, stated in the pack and in the quality checks.
+- **Run scripts.** A send script and a wait script run inside the StoryEngine page with fixed selectors. They replace natural-language find (which returned the whole chat sidebar), the Begin chat greeting wait, form fill plus click, screenshots and spaced length checks. The form tool and Submit by element reference remain the fallback.
+- **One widget.** `scripts/render_lesson_widget.py` renders the summary card and the map together, so a lesson needs one Visualizer call and no extra message to keep the card and map in order.
+- **Lighter evidence and images.** Three to five searches sent together; work from search results; at most one page opened. One image search for the example card, run directly after the widget.
+
 ## 3.0.1 (Claude, released 28 November 2026)
 
 Parent: 3.0.0. Changes from reviewing a full Primer run in a live chat.

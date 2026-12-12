@@ -24,6 +24,8 @@ Where the Visualizer is available, the summary card and maps are shown inline fr
 5. In a combined reply, each path's images go under that path's own Summary.
 6. Where the host holds back text written before a tool call, send the title and Summary as their own message first, then run the searches, then send the rest.
 
+In a lesson, run the one image search directly after the summary card and map widget, so the image sits under the analysis.
+
 Never run an image search before the Summary, and never leave images at the top of a reply, cut off from the analysis they belong to.
 
 **No image tool, or no usable image:** replace the image lines with **Look for:** one line saying what to look at in the source. Never describe an image as though it were shown.

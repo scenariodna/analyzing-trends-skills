@@ -195,6 +195,13 @@ def main() -> None:
                  "carry each other's module numbers"):
         if must not in reg:
             fails.append(f"workshop-registry.md is missing: {must}")
+    pack = text("references/lesson-pack.md")
+    for must in ("## Step budget", "button[aria-label=\"Submit\"]", "[role=log]", ".is-user", ".is-assistant",
+                 "render_lesson_widget.py", "grep -A5", "Leads followed", "Your StoryEngine run is back"):
+        if must not in pack:
+            fails.append(f"lesson-pack.md is missing: {must}")
+    if "references/lesson-pack.md" not in skill:
+        fails.append("SKILL.md does not point the lesson to references/lesson-pack.md")
     if "open StoryEngine in Chrome" in skill:
         fails.append("SKILL.md still promises Chrome only")
 
