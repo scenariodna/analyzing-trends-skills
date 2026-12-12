@@ -2,6 +2,7 @@
 import argparse
 import json
 import math
+import os
 from functools import lru_cache
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont, ImageOps
@@ -52,7 +53,10 @@ MODE_LABELS = {
 
 @lru_cache(maxsize=16)
 def _resolve_font(candidates):
-    for candidate in tuple(candidates):
+    # Optional local font directory; keep the same approved families and size rules.
+    font_dir = os.environ.get("STORYENGINE_FONT_DIR")
+    resolved = tuple(str(Path(font_dir) / Path(c).name) for c in candidates) if font_dir else ()
+    for candidate in resolved + tuple(candidates):
         try:
             ImageFont.truetype(candidate, 12)
             return candidate

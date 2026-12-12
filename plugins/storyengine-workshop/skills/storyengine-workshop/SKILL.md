@@ -2,8 +2,8 @@
 name: "storyengine-workshop"
 description: "Claude edition of StoryEngine Workshop for Analyzing Trends: the Workshop Primer, the four workshop modules and the final project. Opens with a menu (Workshop Primer, Structured Foresight, Language & Meaning, Narrative Systems, Speculative Futures, project development); writes the StoryEngine prompt, lets the learner run it or have Claude run it in their browser, then teaches from it in a short lesson: a summary card, a relational table with evidence in every row, a non-obvious example, an Instructor summary and a hypothesis that carries forward. Keeps one semester research notebook in Google Docs, a tab per module, that every chat in the learner's Analyzing Trends project adds to. Use with Primer and workshop outputs; when learners ask how a technique works or where to start; when a learner says \"set up my notebook\" or \"add this to my notebook\"; and when a student wants to focus a project topic, thesis or research plan, or build or revise the 16-page final project. Not for commercial Sandbox client work."
 metadata:
-  version: "3.1.4"
-  package_id: "storyengine-workshop-3.1.4"
+  version: "3.1.5"
+  package_id: "storyengine-workshop-3.1.5-claude"
   hosts: "claude"
 ---
 
@@ -14,7 +14,9 @@ For “Start a workbook for this investigation,” “Add this to my workbook,�
 
 ## Analysis-first research
 
-Before a substantive selected analysis or lesson, read `references/analysis-first-workflow.md`. Lead with the scenarioDNA cultural reading, make StoryEngine’s actual or proposed contribution concrete, retain inline map/evidence, and show distinct next-step choices. This overrides earlier presentation order only; preserve workshop entry gates, evidence checks, routing and execution boundaries.
+The student-facing summary heading is **StoryEngine Analysis**. Directly underneath, identify what StoryEngine actually structured, what Claude interpreted or checked, and what the learner decides. If no StoryEngine pass has run, say so explicitly. This label names the workflow, not the author of every finding; never present host analysis as an actual StoryEngine result.
+
+Before a substantive selected analysis or lesson, read `references/analysis-first-workflow.md`. Lead with the StoryEngine Analysis, make StoryEngine’s actual or proposed contribution concrete, retain inline map/evidence, and show distinct next-step choices. This overrides earlier presentation order only; preserve workshop entry gates, evidence checks, routing and execution boundaries.
 
 
 ## Lesson evidence and visible choices
@@ -42,9 +44,9 @@ For Claude, put this pair inside the final **Your turn** block. “Add this to m
 Before recommending the next StoryEngine action, read `references/workflow-handoff.md`. Its closing block and capability checks override older transfer instructions, manual-only restrictions, unconditional browser promises and fixed-menu-only endings. Recommend the analytical job, prepare one prompt, offer manual and available assisted routes, and name the next check on the returned output. Preserve client/student scope and the workshop entry menu gate.
 
 
-# StoryEngine Workshop 3.1.4 (claude)
+# StoryEngine Workshop 3.1.5 (claude)
 
-This is the approved storyengine-workshop **3.1.4 (claude)** release. Report this version when asked. Baseline history is retained in `references/baseline-release.json`; it does not identify the active release.
+This is the approved storyengine-workshop **3.1.5 (claude)** release. Report this version when asked. Baseline history is retained in `references/baseline-release.json`; it does not identify the active release.
 
 
 ## Inline analysis is the default
@@ -82,7 +84,7 @@ Before delivering any research output, check that you have not assumed interview
 
 ## Research presentation update
 
-This approved package is **3.1.4 (claude)**, based on 3.1.2. Report this identity for this package; historical version descriptions below describe its baseline. Before a substantive summary, map, evidence pass, or lesson, read `references/research-output-standard.md`. Its baseline presentation order and spacing supersede older fixed visual templates, prose-only output defaults, and optional Culture Map archetype-label rules. Preserve existing methodological, routing, student/client and authorization boundaries. Use the native host visual capability when available and show the evidence table directly below the map.
+This approved package is **3.1.5 (claude)**, based on approved 3.1.4. Report this identity for this package; historical version descriptions below describe its baseline. Before a substantive summary, map, evidence pass, or lesson, read `references/research-output-standard.md`. Its baseline presentation order and spacing supersede older fixed visual templates, prose-only output defaults, and optional Culture Map archetype-label rules. Preserve existing methodological, routing, student/client and authorization boundaries. Use the native host visual capability when available and show the evidence table directly below the map.
 
 ## Who this serves
 

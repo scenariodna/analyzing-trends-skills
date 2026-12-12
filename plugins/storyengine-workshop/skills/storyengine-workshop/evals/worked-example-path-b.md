@@ -13,7 +13,7 @@ For maintainers. Not read during a session unless a maintainer points to it. **E
 > | Disruptive | "No phones until the cooldown" | Refusing app-mediated contact |
 > | Emergent | (none) | |
 >
-> scenarioDNA Analysis: Run clubs carry a dating function that apps no longer serve, through a ritual that makes meeting incidental to running. The tension is between intentional and incidental meeting.
+> StoryEngine Analysis: Run clubs carry a dating function that apps no longer serve, through a ritual that makes meeting incidental to running. The tension is between intentional and incidental meeting.
 
 ## The reply (2.5.3, path B)
 

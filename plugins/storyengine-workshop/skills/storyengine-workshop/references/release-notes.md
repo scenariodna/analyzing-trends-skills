@@ -1,3 +1,7 @@
+## 3.1.5 · approved release, 11 December 2026
+
+Based on 3.1.4. Audience searches required in client skills; workshop summaries use StoryEngine Analysis with actual-source attribution. Map exports reject overflow rather than omit content. Existing inline layouts retained. An optional STORYENGINE_FONT_DIR can locate the existing approved font families without changing layout rules. Approved for publication by Tim on 11 December 2026.
+
 # Release notes
 
 Package history for maintainers. Do not surface it in learner-facing output unless asked.

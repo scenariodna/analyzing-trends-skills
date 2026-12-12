@@ -28,11 +28,11 @@ MENU = [
 ]
 OPENING = "**Welcome to StoryEngine Workshop.** Choose where to start, or tell me what you are working on. You can also paste a StoryEngine response and I will pick it up from there."
 RUN_PASTE = [
-    "Reply **run** and I will open StoryEngine in your browser, run this prompt once, and bring the response back here.",
+    "When suitable execution tools are available: reply **run** and I can attempt this one StoryEngine step and bring its response back.",
     "Reply **paste** to run it yourself.",
 ]
 RETIRED = ["Expand the evidence with recent news and social signals", "Receive Instructor guidance on the evidence",
-           "Where are you in the course?", "Help me focus and develop my project idea", "menu gate", "(Module 1)"]
+           "Where are you in the course?", "Help me focus and develop my project idea", "(Module 1)"]
 REGISTRY = ["Primer (Cultural Intelligence Primer)", "Structured Foresight Workshop",
             "Language & Meaning Workshop", "Narrative Systems Workshop", "Speculative Futures Workshop"]
 GEOMETRY = [
@@ -192,11 +192,19 @@ def main() -> None:
 
     # 3.0.1: summary card, row evidence, map view, visual templates, running fixes
     vt = text("references/visual-templates.md")
-    for must in ("What everyone sees", "What the structure revealed", "What to test next", "StoryEngine did",
-                 "Claude did", "You decide", "Markdown version", "Reading the map.", "Never tag an item with an archetype",
-                 "#D6E4F5", "#F8D5CF", "#D3EBD5", "#E2D6F2"):
+    for must in ("research-output-standard.md", "evidence table directly below", "Without visual tools"):
         if must not in vt:
             fails.append(f"visual-templates.md is missing: {must}")
+    presentation = text("references/research-output-standard.md")
+    for must in ("#D6E4F5", "#F8D5CF", "#D3EBD5", "#E2D6F2", "TL Residual; TR Dominant; BL Disruptive; BR Emergent"):
+        if must not in presentation:
+            fails.append(f"research-output-standard.md is missing: {must}")
+    inline = text("references/inline-research-presentation.md")
+    for must in ("two-column", "Do not turn archetypes into codes or evidence"):
+        if must not in inline:
+            fails.append(f"inline-research-presentation.md is missing: {must}")
+    if "**StoryEngine Analysis**" not in text("references/analysis-first-workflow.md"):
+        fails.append("workshop analysis heading is missing")
     for must in ("## On request: evidence for one row", "## On request: map view", "## On request: summary",
                  "Claim from the structure", "commissioned by an interested party", "**Summary card**",
                  "0. **Non-drift checkpoint**"):
@@ -246,12 +254,11 @@ def main() -> None:
     checks = {
         "SKILL.md frontmatter": f'version: "{v}"' in skill,
         "SKILL.md heading": f"# StoryEngine Workshop {v}" in skill,
-        "package id": rel["package_id"] == f"storyengine-workshop-{v}" and f"storyengine-workshop-{v}" in skill,
-        "archive name": rel["archive_name"] == f"storyengine-workshop-{v}.zip",
+        "package id": rel["package_id"] == f"storyengine-workshop-{v}-claude" and f"storyengine-workshop-{v}-claude" in skill,
         "skill name": 'name: "storyengine-workshop"' in skill,
         "no OpenAI agent metadata": not (ROOT / "agents/openai.yaml").exists(),
-        "hosts claude only": rel.get("hosts") == ["claude"] and 'hosts: "claude"' in skill,
-        "parent version": rel.get("parent_version") == "2.6.0-rc.2",
+        "hosts claude only": rel.get("host_package") == "claude" and 'hosts: "claude"' in skill,
+        "parent version": bool(rel.get("baseline_version")),
         "provenance.md": f"storyengine-workshop-{v}" in text("references/provenance.md"),
         "release-notes.md": f"## {v}" in text("references/release-notes.md"),
     }

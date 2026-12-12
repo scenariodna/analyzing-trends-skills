@@ -6,7 +6,7 @@ Read for “Start a workbook for this investigation,” “Add this to my workbo
 
 Maintain the append-only schema in `scripts/research_workbook.py`. It is the same portable record used by Integration; Workshop uses it to preserve learning, not to route into commercial assistants. Every material addition or correction is a new dated event. Keep stable IDs, source links, original StoryEngine outputs, host interpretations, researcher reflections, uncertainty and reasons for corrections. Never fabricate empty sections. Missing verification means unverified. Never copy a demonstration case into a user's investigation.
 
-Keep the substantive scenarioDNA summary, relevant inline map, evidence and clear next steps in the conversation. The interactive workbook supplements that analysis. It does not replace it with an attachment link. StoryEngine supplies structure and analysis; the chat interprets and checks claims; the researcher retains judgment. A suggested pass is not a completed one.
+Keep the substantive StoryEngine Analysis, relevant inline map, evidence and clear next steps in the conversation. The interactive workbook supplements that analysis. It does not replace it with an attachment link. StoryEngine supplies structure and analysis; the chat interprets and checks claims; the researcher retains judgment. A suggested pass is not a completed one.
 
 ## Start, add, save
 

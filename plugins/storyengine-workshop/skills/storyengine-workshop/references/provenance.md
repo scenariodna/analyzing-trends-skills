@@ -1,3 +1,5 @@
+Approved package: `storyengine-workshop-3.1.5-claude`, based on approved 3.1.4. Historical provenance follows.
+
 # Methodology provenance
 
 - **Test build (3.1.0):** package ID `storyengine-workshop-3.1.0`, prepared 6 December 2026 for testing beside 3.0.1. Parent 3.0.1. One semester research notebook in Google Docs with a tab per module; method, menu, lessons and geometry unchanged.
