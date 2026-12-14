@@ -57,6 +57,13 @@ The course convention for the final project:
 
 Individual exercises use ranges around these (Scan-to-Horizons runs H1, H2, H3; an in-class exercise may say 2 and 20 years). Treat H1 as near-term and H3 as long-term, with H2 between. The teaching point is the same in every case: learners think in horizons, and evidence moves a claim between them. When a learner's thinking stays inside the next product cycle or campaign, name that and ask what the 20-year version of the question is. When evidence strengthens or weakens a claim, say which horizon it now belongs to and why.
 
+## StoryEngine menus (for Other directions)
+
+The Other directions list after a lesson (SKILL.md, Your turn) uses each assistant's own menu labels, because the menu is what StoryEngine reliably runs; the lecture names below can differ. A menu shown in the learner's latest output wins over this section.
+
+- **Structured Foresight Workshop** (live menu, checked 13 December 2026): Bayesian narrative model; Explicit vs Implicit codes; Semiotic mapping; Johari Window dynamics; PESTELE Analysis; Diagnostic techniques; Contrarian techniques.
+- **Language & Meaning, Narrative Systems and Speculative Futures Workshops:** live menus not yet checked. Use the technique names in their tables below.
+
 ## The assistants as taught
 
 Each lecture opens with the same instruction slide: input a question or query, then choose a technique. Each Workshop GPTs card describes the assistant's job in one line, quoted here.

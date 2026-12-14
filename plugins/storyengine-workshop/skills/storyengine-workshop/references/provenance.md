@@ -1,5 +1,7 @@
 # Methodology provenance
 
+- **Release (3.0.5):** package ID `storyengine-workshop-3.0.5`, approved by Tim Stock on 14 December 2026, 07:58; content of 3.0.5-rc.1.
+- **Test build (3.0.5-rc.1):** package ID `storyengine-workshop-3.0.5-rc.1`, prepared 14 December 2026. Parent 3.0.4. "Use StoryEngine" means run; Other directions list from the live menu.
 - **Release (3.0.4):** package ID `storyengine-workshop-3.0.4`, approved by Tim Stock on 13 December 2026, 21:11; content of 3.0.4-rc.2 plus the card drawn in the learner's conversation and the version line fix.
 - **Test build (3.0.4-rc.2):** package ID `storyengine-workshop-3.0.4-rc.2`, prepared 13 December 2026. Parent 3.0.4-rc.1. Lesson fallback points to the real markdown card; widget always drawn where available; `claude_did` slot wording.
 - **Test build (3.0.4-rc.1):** package ID `storyengine-workshop-3.0.4-rc.1`, prepared 13 December 2026. Parent 3.0.3. Evidence line replaces the count of StoryEngine's cited sources; role row and labels never grade StoryEngine.

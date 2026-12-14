@@ -77,7 +77,7 @@ Every prompt in **Your turn** comes with the choice to run it or paste it (SKILL
 
 **Before the pass.**
 
-- "run" approves the prompt shown in that Your turn block, for one pass to the assistant it names. Any other prompt needs its own Your turn block.
+- "run" approves the prompt shown in that Your turn block, for one pass to the assistant it names. Any other prompt needs its own Your turn block. A learner's own request to use a named assistant ("Use StoryEngine to do a PESTELE on…") approves one pass of the prompt Claude writes for it; show that prompt in the reply.
 - The learner signs in to https://storyengine.scenariodna.com/ themselves. If the page asks for a sign-in, stop and ask them to sign in; never type a password or handle credentials.
 - Submit only the learner's own material. Never submit another person's work, private notes, or anything the learner has not approved for this prompt.
 

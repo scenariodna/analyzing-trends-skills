@@ -188,9 +188,15 @@ def main() -> None:
             fails.append(f"paths.md is missing: {must}")
     for must in ("`references/visual-templates.md`", "working assumption to test", "Report the evidence work in one line",
                  "Types a topic, trend, phrase or image with no letter", "still stands",
-                 "Never tag an individual item with an archetype"):
+                 "Never tag an individual item with an archetype",
+                 "**\"Use StoryEngine\" means run.**", "**Other directions.**",
+                 "the unnumbered Other directions list after a lesson is the one exception"):
         if must not in skill:
             fails.append(f"SKILL.md is missing: {must}")
+    if "the Other directions list (SKILL.md)" not in text("references/lesson-pack.md"):
+        fails.append("lesson-pack.md step 11 is missing the Other directions list")
+    if "## StoryEngine menus (for Other directions)" not in text("references/course-map.md"):
+        fails.append("course-map.md is missing the StoryEngine menus section")
     for must in ("gpt5/cultural-intel-primer", "Begin chat", "Q&A chat bubble", "its element reference",
                  "carry each other's module numbers"):
         if must not in reg:

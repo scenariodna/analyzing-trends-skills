@@ -2,6 +2,20 @@
 
 Package history for maintainers. Do not surface it in learner-facing output unless asked.
 
+## 3.0.5 (Claude, release, 14 December 2026)
+
+Approved by Tim Stock on 14 December 2026, 07:58, after a live test on 3.0.5-rc.1: "Use StoryEngine to do a PESTELE on" the museums question ran without asking, drew the card and map, and ended with the suggested Bayes prompt plus Other directions covering the rest of the Structured Foresight menu; under two minutes. Content identical to 3.0.5-rc.1.
+
+### 3.0.5-rc.1 (test build)
+
+Parent 3.0.4. Two changes Tim approved (13 December 22:00 and 14 December 07:40), from his 3.0.4 tests:
+
+- **"Use StoryEngine" means run.** "Use StoryEngine to do a PESTELE on…" did not run on 3.0.4; Claude wrote the prompt and waited. A learner request that names StoryEngine or a workshop assistant now approves one run when browser tools are present; without them, the paste route. Wired into the pre-send checks and the registry's run rules (ported from the parked branch `workshop/3.0.4-rc.1-complete`).
+- **Other directions.** After a lesson, Your turn marks its prompt as the suggested next step, then lists every other item on the assistant's StoryEngine menu as branches, so students are not channeled to one technique. Labels follow the live menu (what StoryEngine reliably runs), not the lecture names. Two older lines (no other menu may appear; never reproduce a source's menu) now name the list as their exception.
+- **Course map.** New "StoryEngine menus" section with the live Structured Foresight menu. The other three workshop menus are to be checked once StoryEngine's menu display is fixed (it stopped appearing after Begin on 13 December).
+
+Rollback: 3.0.4 stays the published release; private tag `workshop-3.0.4-restore`.
+
 ## 3.0.4 (Claude, release, 13 December 2026)
 
 Content of 3.0.4-rc.2 plus two changes Tim approved at 21:11 after his project-chat test, where the lesson was written in a thread without the Visualizer and came back as a plain table; the same card drew in color when rendered in the main chat:

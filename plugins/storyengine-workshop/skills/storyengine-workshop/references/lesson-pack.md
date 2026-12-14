@@ -149,7 +149,7 @@ await (async () => {
 8. One line when a learning check fires (below); none otherwise.
 9. One example card, with its key line above.
 10. The Instructor summary: **What the technique is doing:** ... **In practice:** ..., naming rows of the table.
-11. Your turn: the next prompt, the run-or-paste line, the go-deeper line.
+11. Your turn: the next prompt (marked as the suggested next step), the run-or-paste line, the Other directions list (SKILL.md), the go-deeper line.
 
 Prose outside the widget, tables, card and Instructor summary stays under about 150 words, and the whole reply after the widget under about 600 words: the lesson's writing time is now the slowest part of the loop. No other headings.
 
