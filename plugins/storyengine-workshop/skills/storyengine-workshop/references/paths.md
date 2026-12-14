@@ -16,7 +16,7 @@ Every new StoryEngine output, pasted or run, gets the lesson straight away. It i
 2. **How StoryEngine and Claude work together**, the role card below, only in the first lesson of a conversation.
 3. **The map**, only when the technique is a map technique (the Culture Map for the Primer and story-space work, the Johari Window for Johari Window Dynamics), with each empty cell's status and the reading under it. When the output placed nothing on the map, say so in the reading and mark every placement as this session's.
 4. **The relational table** for the technique, from `technique-tables.md`, four to six rows. Each row follows one element from what StoryEngine structured to its evidence or its search target. Lead with a one-line key when the table uses markers.
-5. **Leads line**, one line under the table: how many of StoryEngine's cited sources were located, naming any that were not found under the title given.
+5. **Evidence line**, one line under the table: what this session searched and added, and which searches have placed nothing yet; never a count of StoryEngine's cited sources.
 6. **One example card**, testing one named row (Examples beyond the obvious, below). Its image goes directly above the card.
 7. **Instructor summary**, two lines from `technique-tables.md`, adapted to this topic and naming rows of the table:
    **What the technique is doing:** ... **In practice:** ...
@@ -39,9 +39,9 @@ Prose outside the tables, the card and the Instructor summary stays under about 
 5. Choose one example beyond the obvious for the row the evidence leaves most open.
 6. Write the Instructor summary from what the table shows.
 7. Say what the evidence changed in the structure in the card's What the structure revealed slot, starting with the result word: preserved, sharpened, split, localized, challenged or unchanged.
-8. Count the leads for the leads line.
+8. Note what was searched and added, for the evidence line.
 
-**Without live search.** Say so in one line. Every evidence cell becomes **Open:** with a search target, skip the example card and the leads line, and keep the rest. The card's result is "unchanged" until evidence is found.
+**Without live search.** Say so in one line. Every evidence cell becomes **Open:** with a search target, skip the example card and the evidence line, and keep the rest. The card's result is "unchanged" until evidence is found.
 
 ### Go deeper
 

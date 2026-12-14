@@ -8,4 +8,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Keep restored original release live
-        run: echo 'Publishing is paused. Claude Workshop 3.0.3 is live (released 12 December 2026); ChatGPT Workshop is withdrawn. Obtain approval before preparing a replacement release.'
+        run: echo 'Publishing is paused. Claude Workshop 3.0.4 is live (released 13 December 2026); ChatGPT Workshop is withdrawn. Obtain approval before preparing a replacement release.'

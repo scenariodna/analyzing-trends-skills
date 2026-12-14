@@ -1,5 +1,8 @@
 # Methodology provenance
 
+- **Release (3.0.4):** package ID `storyengine-workshop-3.0.4`, approved by Tim Stock on 13 December 2026, 21:11; content of 3.0.4-rc.2 plus the card drawn in the learner's conversation and the version line fix.
+- **Test build (3.0.4-rc.2):** package ID `storyengine-workshop-3.0.4-rc.2`, prepared 13 December 2026. Parent 3.0.4-rc.1. Lesson fallback points to the real markdown card; widget always drawn where available; `claude_did` slot wording.
+- **Test build (3.0.4-rc.1):** package ID `storyengine-workshop-3.0.4-rc.1`, prepared 13 December 2026. Parent 3.0.3. Evidence line replaces the count of StoryEngine's cited sources; role row and labels never grade StoryEngine.
 - **Release (3.0.3):** package ID `storyengine-workshop-3.0.3`, approved by Tim Stock on 12 December 2026; content of 3.0.3-rc.3 plus original-publisher sources and no "No image shown." line.
 - **Test build (3.0.3-rc.3):** package ID `storyengine-workshop-3.0.3-rc.3`, prepared 12 December 2026. Parent 3.0.3-rc.2. No longer requires the intermittent automatic menu: the send script waits for the new chat to settle; verified live (sent in 7 seconds, StoryEngine reply in 19).
 - **Test build (3.0.3-rc.2):** package ID `storyengine-workshop-3.0.3-rc.2`, prepared 12 December 2026. Parent 3.0.3-rc.1. Sends nothing until the new chat's automatic menu is answered (proof the session is live); "session not ready" reloads safely and resends once; plainer image line.

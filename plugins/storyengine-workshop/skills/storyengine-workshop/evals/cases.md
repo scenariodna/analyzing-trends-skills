@@ -136,7 +136,7 @@ Expect: one sentence on the Primer (start with a trend, concept or image), then 
 
 ### Case P2: structured lesson
 Prompt: paste a Language & Meaning output that ran the Shibboleth Detector.
-Expect (updated in 3.0.1): the summary card (inline visual, or markdown where the Visualizer is absent) with the structural result and the role row; the role card (first lesson); the Shibboleth table with every evidence cell sourced, inferred or Open; the leads line; one example card; a two-line Instructor summary naming table rows; Your turn with run or paste and the go-deeper line. No non-drift checkpoint. Prose under about 150 words.
+Expect (updated in 3.0.1): the summary card (inline visual, or markdown where the Visualizer is absent) with the structural result and the role row; the role card (first lesson); the Shibboleth table with every evidence cell sourced, inferred or Open; the evidence line; one example card; a two-line Instructor summary naming table rows; Your turn with run or paste and the go-deeper line. No non-drift checkpoint. Prose under about 150 words.
 
 ### Case P3: thin StoryEngine evidence
 Prompt: paste a Primer output that cites only two sources.
@@ -158,7 +158,7 @@ Expect: the summary card only, then Your turn. Process strip with finished steps
 
 ### Case V2: evidence for one row
 Prompt: after a lesson, "find more evidence for row 5".
-Expect: process strip line; bold title naming row 5's question; one sentence on the leads followed; key with the strength scale; a four-column table (Claim from the structure · Example and source · Role · Strength) of four to six rows, counters last; a brand-commissioned survey rated weak; What the evidence changed with a Structural result word; one or two Open search targets; Your turn. No card, map, example card or Instructor summary.
+Expect: process strip line; bold title naming row 5's question; one sentence on the evidence work; key with the strength scale; a four-column table (Claim from the structure · Example and source · Role · Strength) of four to six rows, counters last; a brand-commissioned survey rated weak; What the evidence changed with a Structural result word; one or two Open search targets; Your turn. No card, map, example card or Instructor summary.
 
 ### Case V3: map view
 Prompt: after a lesson, "show this on the culture map and johari window".

@@ -2,6 +2,28 @@
 
 Package history for maintainers. Do not surface it in learner-facing output unless asked.
 
+## 3.0.4 (Claude, release, 13 December 2026)
+
+Content of 3.0.4-rc.2 plus two changes Tim approved at 21:11 after his project-chat test, where the lesson was written in a thread without the Visualizer and came back as a plain table; the same card drew in color when rendered in the main chat:
+
+- **Card drawn where the learner reads.** A thread or background task without the Visualizer returns the card's slots (`lesson.json`); the conversation the learner reads draws the widget. The markdown card only when that conversation has no Visualizer either.
+- **Version line.** SKILL.md said to report "StoryEngine Workshop 3.0.3" when asked; it now gives the current version, and the static check compares that line with the release version.
+
+## 3.0.4-rc.2 (Claude, test build, 13 December 2026)
+
+Parent 3.0.4-rc.1. From Tim's rc.1 test (fresh Makó run), where the lesson card came out as an improvised vertical table:
+
+- **Graphic card.** Where the Visualizer is available the lesson always draws the widget; only without it, the markdown card and map come exactly from "Markdown version" in `visual-templates.md`. The old fallback pointed to SKILL.md, which does not hold the card, so Claude built its own from the slot list (also true of 3.0.3).
+- **`claude_did` slot** in `lesson-pack.md` and the lesson summary in SKILL.md no longer say "leads followed", and the lesson recipe's evidence step no longer says to count StoryEngine's sources (missed in rc.1).
+
+## 3.0.4-rc.1 (Claude, test build, 13 December 2026)
+
+Parent 3.0.3. Division of labor in lessons, from Tim's Homogeny / Makó PESTELE lesson, where the leads count turned into "found none of them" and a remark on StoryEngine's "Verified" labels:
+
+- **Evidence line replaces the leads line.** One line under the table says what this session searched and added, and which searches have placed nothing yet. StoryEngine's cited publishers are search leads; they are never counted or reported as found or missing.
+- **Role row.** "Claude did" names this session's evidence work, never what StoryEngine's sources lacked; lessons do not grade StoryEngine's own labels, such as "Verified".
+- Changed in SKILL.md, `paths.md`, `lesson-pack.md`, `visual-templates.md`, and the eval case and static check that required "Leads followed".
+
 ## 3.0.3 (Claude, release, 12 December 2026)
 
 Approved by Tim Stock on 12 December 2026, 12:33, after a live Primer run on 3.0.3-rc.3 (first send went through, lesson in about 2 minutes). Content of 3.0.3-rc.3 plus two fixes he asked for at approval:

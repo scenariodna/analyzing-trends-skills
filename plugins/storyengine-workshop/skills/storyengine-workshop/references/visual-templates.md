@@ -50,7 +50,7 @@ Shown at the top of every lesson, and alone (with Your turn) when the learner as
 | `{REVEALED}`, `{REVEALED_NOTE}` | The posterior narrative in one factual sentence, then the evidence fact that moved it. No punchline, no antithetical reversal, no metaphor standing in for the mechanism. |
 | `{TEST_1}`, `{TEST_2}` | Two things to test, each tied to a numbered row of the lesson's table or to the falsifier. |
 | `{SE_DID}` | One sentence from the technique's Roles line: what StoryEngine structured. |
-| `{CLAUDE_DID}` | One sentence: the leads followed, what was added, and any claim challenged. |
+| `{CLAUDE_DID}` | One sentence: what this session searched and added, and any claim challenged; never what StoryEngine's sources lacked. |
 | `{YOU_DECIDE}` | The decision itself, stated, never as a question. The only question in a reply stays in Your turn. |
 
 Keep every slot short enough that the card fits without scrolling on a laptop. The card replaces the lesson's text process strip, the old "What StoryEngine found" sentences, the Instructor summary's roles line and the one-line hypothesis; none of them is repeated in text.

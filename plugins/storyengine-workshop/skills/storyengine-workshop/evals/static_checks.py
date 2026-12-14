@@ -186,7 +186,7 @@ def main() -> None:
                  "0. **Non-drift checkpoint**"):
         if must not in paths_text:
             fails.append(f"paths.md is missing: {must}")
-    for must in ("`references/visual-templates.md`", "working assumption to test", "Report the leads in one line",
+    for must in ("`references/visual-templates.md`", "working assumption to test", "Report the evidence work in one line",
                  "Types a topic, trend, phrase or image with no letter", "still stands",
                  "Never tag an individual item with an archetype"):
         if must not in skill:
@@ -197,7 +197,7 @@ def main() -> None:
             fails.append(f"workshop-registry.md is missing: {must}")
     pack = text("references/lesson-pack.md")
     for must in ("## Step budget", "button[aria-label=\"Submit\"]", "[role=log]", ".is-user", ".is-assistant",
-                 "render_lesson_widget.py", "grep -A5", "Leads followed", "Your StoryEngine run is back"):
+                 "render_lesson_widget.py", "grep -A5", "The evidence line", "Your StoryEngine run is back"):
         if must not in pack:
             fails.append(f"lesson-pack.md is missing: {must}")
     if "references/lesson-pack.md" not in skill:
@@ -245,6 +245,7 @@ def main() -> None:
         "parent version": rel.get("parent_version") == "2.6.0-rc.2",
         "provenance.md": f"storyengine-workshop-{v}" in text("references/provenance.md"),
         "release-notes.md": f"## {v}" in text("references/release-notes.md"),
+        "SKILL.md version line": f'give "StoryEngine Workshop {v}"' in text("SKILL.md"),
     }
     for where, ok in checks.items():
         if not ok:
