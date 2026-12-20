@@ -2,14 +2,14 @@
 name: "storyengine-workshop"
 description: "ChatGPT edition of StoryEngine Workshop for Analyzing Trends: the Workshop Primer, the four workshop modules and the final project. Use whenever a learner asks to use StoryEngine or to run a technique (PESTELE, ACH, Johari Window, semiotic mapping, signposts, scenarios and others) on a topic, even with no output yet; pastes output from Primer, Structured Foresight, Language & Meaning, Narrative Systems or Speculative Futures; asks how a technique works or where to start; or wants to focus a project topic, thesis or research plan, or build or revise the 16-page final project. Writes the StoryEngine prompt, runs it in the learner's browser or lets them paste it, then teaches from the output in a short lesson: a summary card, a relational table with evidence in every row, a non-obvious example, an Instructor summary, a hypothesis that carries forward, a research record and option cards for where to go next. Not for commercial Sandbox client work."
 metadata:
-  version: "3.1.3"
-  package_id: "storyengine-workshop-3.1.3-chatgpt"
+  version: "3.1.4"
+  package_id: "storyengine-workshop-3.1.4-chatgpt"
   hosts: "chatgpt"
 ---
 
-# StoryEngine Workshop 3.1.3 (ChatGPT edition)
+# StoryEngine Workshop 3.1.4 (ChatGPT edition)
 
-This is StoryEngine Workshop **3.1.3, ChatGPT edition** (package ID `storyengine-workshop-3.1.3-chatgpt`), the ChatGPT edition of the consolidated skill, built from the Claude 3.1.0-rc.5 contents: the Workshop Primer, the four workshop modules and the final project coach in one skill. It continues StoryEngine Workshop 3.0.5 and replaces Final Futures Project Coach — Visual 2.1.0-rc.2. The Claude edition carries the same method. When asked for the version, give "StoryEngine Workshop 3.1.3 (ChatGPT edition)"; do not show it in learner-facing output otherwise.
+This is StoryEngine Workshop **3.1.4, ChatGPT edition** (package ID `storyengine-workshop-3.1.4-chatgpt`), the ChatGPT edition of the consolidated skill, built from the Claude 3.1.0-rc.5 contents: the Workshop Primer, the four workshop modules and the final project coach in one skill. It continues StoryEngine Workshop 3.0.5 and replaces Final Futures Project Coach — Visual 2.1.0-rc.2. The Claude edition carries the same method. When asked for the version, give "StoryEngine Workshop 3.1.4 (ChatGPT edition)"; do not show it in learner-facing output otherwise.
 
 ## Who this serves
 

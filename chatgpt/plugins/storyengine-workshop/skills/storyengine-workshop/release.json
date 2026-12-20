@@ -1,8 +1,8 @@
 {
   "name": "storyengine-workshop",
-  "version": "3.1.3",
-  "package_id": "storyengine-workshop-3.1.3-chatgpt",
-  "archive_name": "storyengine-workshop-3.1.3-chatgpt.zip",
+  "version": "3.1.4",
+  "package_id": "storyengine-workshop-3.1.4-chatgpt",
+  "archive_name": "storyengine-workshop-3.1.4-chatgpt.zip",
   "status": "released 20 December 2026",
   "hosts": [
     "chatgpt"
@@ -34,6 +34,7 @@
   "gateway_url": "https://storyengine.scenariodna.com/",
   "interaction_default": "manual",
   "changes": [
+    "3.1.4 ChatGPT edition (20 December 2026): Johari Window geometry corrected in the shared render_record.py and research-record.md (TL Arena, TR Blind spot, BL Facade, BR Unknown, with axis labels); self is the subject of inquiry. New scripts/test_render_record.py.",
     "3.1.3 ChatGPT edition (20 December 2026): SKILL.md tells shell-reading hosts such as Codex to read lesson-pack.md and paths.md whole, use the lesson's own headings and table shapes, and never let style preferences or memories drop or reshape a part (after Integration 1.5.2 drifted in Codex). Method unchanged.",
     "3.1.2 ChatGPT edition (20 December 2026): label fix only. release.json status read \"test build 14 December 2026\"; it now reads released 20 December 2026. Instructions unchanged from 3.1.1.",
     "3.1.1 ChatGPT edition (20 December 2026): a four-point check before sending each lesson, from the 19 December live test of the ChatGPT build: the learner's prior is the first row of the competing hypotheses; the notebook question follows the first lesson; the Your turn prompt block holds only the prompt (the /menu tip goes outside it, also in workshop-registry.md); utm tracking tags are removed from links and the In practice line stays on the learner's question. Lessons, techniques and speed unchanged.",
@@ -82,8 +83,8 @@
     "ChatGPT GPTs are maintained separately; parity notes are in references/release-notes.md."
   ],
   "files": {
-    "SKILL.md": "6b4b7ac41b3526158be0f6b20ea362e6dcbdbe4157ec533ac0e318b9fa662759",
-    "agents/openai.yaml": "979eeab55a96dca5e954390034ce588a474a8d5b863087498d1f1008c90650fe",
+    "SKILL.md": "f35ed1ed77aa7092c7e0e01c0a683d04f3e5bbf3f66099c553893d9e075015a8",
+    "agents/openai.yaml": "e4386cfce219855c24bc2ad49b654b0f94539c95d8617d26a6f85e1deb66ee25",
     "assets/icon.svg": "e9301497fa98ef56aaca7ede0857b9a18dc06c34040f0679c609a6bf49b1d38b",
     "assets/one-sheet/futures-layout-reference.png": "224efc7f3759a97c359cbf6d185d28f636087b7bf3584e0a4876d96500af4256",
     "assets/one-sheet/gold-standard-one-sheet.png": "0ebd71851ad3009552304d0e43bcf3a8b58752ab0593a44b68506dd6512ba3bc",
@@ -129,11 +130,11 @@
     "references/project/source-documents/final-project-template-spring-2026.pdf": "138d18999ea04132077a48711756f2c0eb10892e366dfee7e8810e163431acf2",
     "references/project/stages.md": "5783d62cd21092f25f297d9b0cfb47cce30550835407fa4b66bd7f607e4bdc95",
     "references/project/storyengine-in-the-project.md": "6da432c2106d5b1f39558a2ef4d1dd0cf1f674b8283a2dc57254f243e3e2ba3c",
-    "references/provenance.md": "e489c7707408bb6efadd35f092baa5fc0c9cf50e8535a060062aba56800c156b",
+    "references/provenance.md": "c5a64f66af578edfaa622b86c10f8062fe90a0fd9fc9f19fd0404e04a4d02942",
     "references/quick-start.md": "7860229b086515b2faad90953df854c7ae84f39d0d2c905b82ca893717ae7850",
-    "references/release-notes.md": "6e79f23db550bf7ddc0500a9ea4dcc7a24f38ff7f2dd894d55385fe49e79c7dd",
+    "references/release-notes.md": "bb1f6fe10aa21089e7ae03b3851f683db3c9ce01562d8f05b6b6be56d8407f47",
     "references/research-notebook.md": "5de6769e884a2ab6545c4d8b1726f5de55b58166c83bddb2577a77418ad3e274",
-    "references/research-record.md": "ff03069bc9b21cc76d2bf743cb58e9c580872db5ca3659192201e9ea745e5212",
+    "references/research-record.md": "67cbc1a1aba13bdd773ab2c244a9faba5ff73149c4df2a6f1685d306418f18c3",
     "references/storyengine-browser-run.md": "3ef9b9ca3c6b8d10a15ee629a9ddecd5cae395969bdda9a985c928ce329e93f3",
     "references/structural-pressure-test.md": "535b94046ccf79b5fc1ee3afab2b6bfb5458658f84d4efde2ec631150a72801b",
     "references/technique-learning-map.md": "9a1c6bfee7b8f10e3bed596b4397558b8c5d7904efb50e3f787de2c9a2fe0ca0",
@@ -150,7 +151,7 @@
     "scripts/render_one_sheet.py": "a25ee19851c75487290a4b8f57378df41b051cda809af22423c42e3de72ea2a6",
     "scripts/render_options.py": "fe8d7c956a33ac0a4c2b74f048810270999d004acb90980923a5a3bc37106336",
     "scripts/render_plate.py": "aecdd5382b1a6df959dd6ce1f96bb4045d7f5bf966bb6aaebd74d216ab08cda0",
-    "scripts/render_record.py": "d5b5949f7659039bc92d3d7d83327f3b492a92944950a406434028c9de6ca6b5",
+    "scripts/render_record.py": "c8d1bff2a6c8258bd6e41bf9503171622eccc07382ded4bf7fcab023a3712c35",
     "scripts/run_regression_tests.py": "0c21638edfcd54268570db1cbac0fe21cf641c000345b912314050de09592836",
     "scripts/test_build_map_plate.py": "29dc5482ea8701f7aeabdebec021594630fb9e6028ae31f8f66b48758211a297",
     "scripts/test_build_notebook_docx.py": "c8a004d4b579081dc65b8829b99e53715336421661348ec9e9229d242f29bd8b",
@@ -164,7 +165,8 @@
     "scripts/validate_content.py": "bde686fda755c3b5aade2f2ecce575c29d469fa9089e7dce69baed01198e4152",
     "scripts/validate_johari_visual.py": "d0d21fcad8038387d9694ddea85fd6c0c1d4eb2fabff2f2b1730d702361c6cc7",
     "scripts/validate_visual_lock.py": "a661f055829f13e148ff5f0aa19f11dd6d24d8a72436fe9b75ef7ea87565920f",
-    "scripts/verify_metadata_only_edit.py": "bdeb09d8060619199031d80bac87df901f396e685e0e8e4b1243609895237128"
+    "scripts/verify_metadata_only_edit.py": "bdeb09d8060619199031d80bac87df901f396e685e0e8e4b1243609895237128",
+    "scripts/test_render_record.py": "291be6d373365583940990a84a33ae04b0188c6bec18b998422f937538bfdff8"
   },
   "course_map": {
     "file": "references/course-map.md",
@@ -235,7 +237,7 @@
     "F. Help me develop my project idea"
   ],
   "parent_release": "3.0.1",
-  "approved": "Tim Stock, 20 December 2026, 10:22 a.m. ET (\"fix everything\")",
+  "approved": "Tim Stock, 20 December 2026, 11:06 a.m. ET (\"yes\")",
   "released": "2026-12-20",
   "host_package": "chatgpt"
 }
