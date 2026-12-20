@@ -1,0 +1,20 @@
+{
+  "name": "analyzing-trends-chatgpt",
+  "interface": {
+    "displayName": "Analyzing Trends for ChatGPT (scenarioDNA)"
+  },
+  "plugins": [
+    {
+      "name": "storyengine-workshop",
+      "source": {
+        "source": "local",
+        "path": "./plugins/storyengine-workshop"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Education"
+    }
+  ]
+}

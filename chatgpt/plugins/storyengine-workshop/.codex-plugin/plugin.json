@@ -1,0 +1,14 @@
+{
+  "name": "storyengine-workshop",
+  "version": "3.1.1",
+  "description": "Analyzing Trends lessons from StoryEngine runs: Primer, four modules and the final project",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "StoryEngine Workshop",
+    "shortDescription": "Analyzing Trends lessons from StoryEngine runs: Primer, four modules and the final project",
+    "developerName": "scenarioDNA",
+    "category": "Education",
+    "websiteURL": "https://www.scenariodna.com",
+    "logo": "./assets/icon.svg"
+  }
+}

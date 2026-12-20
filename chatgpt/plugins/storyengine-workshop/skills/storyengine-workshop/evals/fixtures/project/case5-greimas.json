@@ -1,0 +1,24 @@
+{
+  "map": "greimas",
+  "title": "Provisional square: institutional permission (case 5)",
+  "storyengine_material": false,
+  "key": "Key: Student: your proposed terms. Lower positions are logical forms only, not yet named.",
+  "cells": {
+    "s1": [
+      "Student: institutional permission (read as an explicit grant)"
+    ],
+    "s2": [
+      "Student: institutional prohibition (an explicit ban)"
+    ]
+  },
+  "status": {
+    "not_s2": {
+      "status": "open",
+      "question": "Name the term for 'not explicitly prohibited' in your setting"
+    },
+    "not_s1": {
+      "status": "open",
+      "question": "Name the term for 'not explicitly permitted' in your setting"
+    }
+  }
+}

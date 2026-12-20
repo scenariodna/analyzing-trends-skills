@@ -1,0 +1,190 @@
+# Lesson pack: the core loop in one read
+
+Read this file, and only this file, for the core loop of menu items A to E: writing the StoryEngine prompt, running it, and teaching the lesson from the output. SKILL.md is already loaded and still governs. The longer references stay for the moves they own: Go deeper, Example check and on-request passes (`paths.md`), the project (`project/`), the notebook, plates and the one-sheet, and `course-map.md` when a reply needs the lecture pairings, the template pages or the full Bayes vocabulary.
+
+## Step budget
+
+Students run this on the Pro plan, so every tool call costs time and allowance. Aim for these and no more:
+
+| Stage | Tool calls |
+| --- | --- |
+| Write the prompt | None beyond this read |
+| Run StoryEngine | Agent mode: open the assistant, Begin, paste, submit, wait until done (never reload while StoryEngine writes), read once |
+| Lesson | About 8: one grep for the technique's table row, one batch of three or four searches sent together, at most one page opened (for the example card), one image search, the markdown card and map from `visual-templates.md` |
+
+No screenshots unless a script reports a state it cannot read. No natural-language find on StoryEngine pages: the sidebar lists every past chat and floods the result.
+
+## 1. Menu items, assistants and first techniques
+
+| Menu | Assistant and address | First technique to run | Module floor |
+| --- | --- | --- | --- |
+| A | Primer: https://storyengine.scenariodna.com/gpt5/cultural-intel-primer | Its core analysis ("Run your core analysis"); "Expand the analysis" deepens one detail | None |
+| B | Structured Foresight Workshop: https://storyengine.scenariodna.com/gpt5/module-one-structured-foresight | PESTELE Analysis; Bayes Theorem for a stated hunch; Johari Window Dynamics or Diagnostic Techniques for a group or institution | 1 |
+| C | Language & Meaning Workshop: https://storyengine.scenariodna.com/gpt5/module-two-language-meaning | Semiotic Pattern Scan; Visual Codes Lab for an image; Shibboleth Detector for insider words | 2 |
+| D | Narrative Systems Workshop: https://storyengine.scenariodna.com/gpt5/module-four-narrative-systems | Context Scan; a story-space Narrative Deep Dive once the spaces are known | 3 |
+| E | Speculative Futures Workshop: https://storyengine.scenariodna.com/gpt5/module-three-speculative-futures | Scan-to-Horizons; Futures Cone Builder | 4 |
+
+The D and E addresses carry each other's module numbers; match by the assistant's name on the page. Horizons: near-term about 5 years, long-term 20 years or more. Recommendations stay inside the learner's module and earlier ones.
+
+## 2. The prompt
+
+```
+Technique: [technique, as the lecture names it; leave out for the Primer]
+Run this technique now on the topic below. Do not show the menu or ask setup questions first.
+Topic: [topic] in the context of [force]
+Force status: [only when ChatGPT proposed the force: a working assumption to test, with the one-line alternative]
+What I have noticed: [the learner's observation, in their words]
+My current hypothesis: [the learner's prior, if they have one]
+Structural question: [a tension or placement to work on, phrased as a question]
+To test, not to adopt: [at most three sourced facts from this session, each dated]
+Bring back: [what the technique produces], and anything you would place or read differently from the material above, with the words that place it
+```
+
+Leave out empty lines. The learner's lines hold only the learner's words; this session's facts go on the To test line and its interpretations go in the Structural question as questions. Status after a handoff is "waiting for your run". Never write a stand-in for the assistant's output.
+
+## 3. Running StoryEngine (the learner replied "run")
+
+**In ChatGPT agent mode, do these steps by hand; the numbered script steps below are the Claude edition's and are kept only as a record of what each step must achieve.** Open the assistant's address (`workshop-registry.md`, Assistant addresses). On a new chat, click Begin and wait for the automatic "menu" message and its finished answer before pasting. Paste the approved prompt once and submit. Wait without reloading or leaving the page until the reply has stopped growing and shows its Copy or Retry controls; the reply usually finishes in under 30 seconds as of 19 December 2026. Read it once. If no reply has started after about 80 seconds, check sign-in, then send once more in a new chat; a second empty reply means stop and give the paste route. Before any resend, check the conversation for the prompt: never send it twice. If the page asks for a sign-in, hand control to the learner for that step.
+
+"run" approves the prompt in that Your turn block, once, to the assistant it names. The learner signs in themselves; if the page asks for a sign-in, stop and ask them to. Run one pass only: never pick an assistant menu option, never send a follow-up, never switch assistants.
+
+1. Load the browser tools in one search: tab context, navigate, javascript, page text.
+2. Get the tab context, then open the assistant's address in this session's tab.
+3. Run the send script with the approved prompt pasted between the backticks (escape any backtick or `${` in the prompt; send the prompt text only, with no code-fence label). It clicks Begin, waits until the new chat has settled (its first seconds can flash a message that then disappears), and if StoryEngine sent a "menu" message it waits for that answer too (a prompt sent while that answer is being written can get no reply at all). Then it clicks Submit once and confirms that StoryEngine took the message. If the prompt is already the last message in the conversation, it sends nothing and reports "already sent". It never sends twice:
+
+```js
+await (async () => {
+  const PROMPT = `PASTE THE APPROVED PROMPT HERE`;
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  if (document.querySelector('input[type=password]')) return { ok: false, step: 'sign-in page' };
+  if (/(^|; )__client_uat=0(;|$)/.test(document.cookie)) return { ok: false, step: 'signed out' };
+  const begin = [...document.querySelectorAll('button')].find(b => /^\s*begin( chat)?\s*$/i.test(b.textContent || b.getAttribute('aria-label') || ''));
+  if (begin) begin.click();
+  for (let i = 0; i < 40 && !location.pathname.includes('/chat/'); i++) await sleep(250);
+  await sleep(1500);
+  for (let i = 0; i < 40 && /Generating response|Composing answer/i.test(document.querySelector('[role=log]')?.innerText || ''); i++) await sleep(500);
+  const isMenuOnly = () => { const l = document.querySelector('[role=log]'); const u = l ? [...l.querySelectorAll('.is-user')] : []; return u.length > 0 && u.every(e => /^\s*menu\s*$/i.test(e.innerText)); };
+  // Let a new chat settle: the message box is there and the conversation has stopped changing for 3 seconds.
+  // Some StoryEngine versions also send "menu" by themselves; if one appears, wait for its answer so it is not read as the reply to the prompt.
+  const counts = () => { const l = document.querySelector('[role=log]'); return l ? l.querySelectorAll('.is-user').length + ':' + l.querySelectorAll('.is-assistant').length : 'none'; };
+  let prev = counts(), still = 0;
+  for (let i = 0; i < 40 && still < 6; i++) { await sleep(500); const c = counts(); still = (c === prev && document.querySelector('textarea')) ? still + 1 : 0; prev = c; }
+  if (!document.querySelector('textarea')) return { ok: false, step: 'session not ready' };
+  if (isMenuOnly()) {
+    const done = () => { const a = [...(document.querySelector('[role=log]')?.querySelectorAll('.is-assistant') || [])].pop(); return a && [...a.querySelectorAll('button')].some(b => /copy|retry/i.test(b.textContent + (b.getAttribute('aria-label') || ''))) && !/Generating response|Composing answer/i.test(document.querySelector('[role=log]')?.innerText || ''); };
+    for (let i = 0; i < 120 && !done(); i++) await sleep(500);
+    if (!done()) return { ok: false, step: 'assistant not responding' };
+    await sleep(1000);
+  }
+  const log = () => document.querySelector('[role=log]');
+  const users = () => log()?.querySelectorAll('.is-user').length || 0;
+  const norm = t => (t || '').replace(/\s+/g, ' ').trim();
+  const lastUser = [...(log()?.querySelectorAll('.is-user') || [])].pop();
+  if (lastUser && norm(lastUser.innerText) === norm(PROMPT)) {
+    const after = [...(log()?.querySelectorAll('.is-user,.is-assistant') || [])].slice(-1)[0];
+    window.__seRun = { assistants0: (log()?.querySelectorAll('.is-assistant').length || 0) - (after && after.classList.contains('is-assistant') ? 1 : 0) };
+    return { ok: true, sent: false, step: 'already sent; wait for or read the reply instead' };
+  }
+  const users0 = users();
+  window.__seRun = { assistants0: document.querySelector('[role=log]')?.querySelectorAll('.is-assistant').length || 0 };
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    const ta = document.querySelector('textarea');
+    if (!ta) { await sleep(1500); continue; }
+    Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set.call(ta, PROMPT);
+    ta.dispatchEvent(new Event('input', { bubbles: true }));
+    await sleep(400);
+    document.querySelector('button[aria-label="Submit"]')?.click();
+    // Confirm by any sign that StoryEngine took the message: a new user message, the box cleared, or a reply starting.
+    const took = () => users() > users0 || !(document.querySelector('textarea')?.value || '').trim() || /Generating response|Composing answer/i.test(log()?.innerText || '') || (log()?.querySelectorAll('.is-assistant').length || 0) > window.__seRun.assistants0;
+    for (let i = 0; i < 40; i++) { await sleep(250); if (took()) return { ok: true, sent: true, attempt }; }
+    return { ok: false, step: 'prompt not confirmed in the conversation' };
+  }
+  return { ok: false, step: 'prompt not confirmed in the conversation' };
+})()
+```
+
+4. Run the wait script. It checks the page every 2 seconds for up to 40 seconds and returns `done: true` once the newest reply has stopped growing and shows its Copy or Retry controls. When it returns `done: false`, run it again, up to eight times, with one short line to the learner after each ("StoryEngine is still writing, about 2,400 characters so far."). Since StoryEngine moved to GPT-6.2 a reply often starts only after about two minutes of silence: after the first minute, tell the learner once that StoryEngine takes about three minutes per run, and keep waiting. **Never reload, leave or close the StoryEngine tab while it is writing:** StoryEngine saves a new chat only when its first reply finishes, so a reload loses the run.
+
+```js
+await (async () => {
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const run = window.__seRun || { assistants0: 0 };
+  const end = Date.now() + 40000;
+  let last = -1, same = 0;
+  while (Date.now() < end) {
+    const l = document.querySelector('[role=log]');
+    const msgs = l ? l.querySelectorAll('.is-assistant') : [];
+    const busy = l && /Generating response|Composing answer/i.test(l.innerText);
+    if (msgs.length > run.assistants0 && !busy) {
+      const m = msgs[msgs.length - 1];
+      const len = m.innerText.length;
+      const controls = [...m.querySelectorAll('button')].some(b => /copy|retry/i.test(b.textContent + (b.getAttribute('aria-label') || '')));
+      same = (len === last && controls) ? same + 1 : 0;
+      last = len;
+      if (same >= 2) return { done: true, chars: len };
+    }
+    await sleep(2000);
+  }
+  const l2 = document.querySelector('[role=log]');
+  const m2 = l2 ? [...l2.querySelectorAll('.is-assistant')] : [];
+  const writing = m2.length > run.assistants0 ? m2[m2.length - 1].innerText.length : 0;
+  const busy2 = l2 && /Generating response|Composing answer/i.test(l2.innerText);
+  return { done: false, chars: writing, writing: writing > 0, busy: !!busy2, signedOut: /(^|; )__client_uat=0(;|$)/.test(document.cookie) };
+})()
+```
+
+5. Read the reply once with the page-text tool. Do not reprint it; it stays in the learner's tab. Leave the tab open.
+
+**When a script reports a problem.** Read `references/storyengine-browser-run.md` (shared with StoryEngine Integration) for the full handling. In short: "session not ready": the message box never appeared and nothing was sent, so reload the assistant page once and send again. "already sent": wait, then read. "prompt not confirmed": read the conversation first; if the prompt is not there, send once more, then stop. No reply started after six waits (about four minutes) with nothing generating: check sign-in, then send once more in a new chat; a second empty reply means stop. "signed out" or "sign-in page": a signed-out assistant page is blank, so open https://storyengine.scenariodna.com/ in the same browser and ask the learner to sign in there themselves, then reply **run** again. The built-in browser keeps its own sign-ins, separate from Chrome, so a learner's first run there usually needs this once. Before asking, check the browser's tab context: when the built-in browser's pane is hidden, ask the learner to bring it back in the Claude desktop app (Cmd+Shift+B on Mac, Ctrl+Shift+B on Windows) first. Never type a password or code. When a run cannot finish, the reply is **I could not finish this run.** [One line on why.] Your work is not lost. Then Your turn with the same prompt and the paste sentence only.
+
+## 4. The lesson
+
+**Parts, in order.**
+
+1. After a run, the receipt: **Your StoryEngine run is back.** I ran the [assistant] with [technique]. The full response is in your StoryEngine tab.
+2. In ChatGPT: one sentence saying the card and map follow, the map's key line, then the markdown card, map, research record and option cards exactly as written under "Markdown version" in `references/visual-templates.md` and in `references/research-record.md`. (Claude edition, kept for reference:) **one widget** holding the summary card, the map, the research record and the option cards: write `lesson.json` with the `card`, `map`, `record` and `options` slots (slot shapes: the docstrings of `scripts/render_record.py` and `scripts/render_options.py`; content rules: `references/research-record.md`) and run `python3 scripts/render_lesson_widget.py lesson.json`, passing the output to the Visualizer unchanged. Copy the command's printed output into the Visualizer call exactly as printed: never retype or edit the drawing by hand, and never print it to a file and read it back. A technique without a map gets the card alone. Where the Visualizer is available, always draw this widget. Only without it, use the markdown card and map exactly as written under "Markdown version" in `references/visual-templates.md`; never build a card of your own from the slot list. When the StoryEngine run or the lesson is done in a thread or other background task without the Visualizer, that task returns the card's slots (`lesson.json`), and the conversation the learner reads draws the widget; the markdown card is used only when that conversation has no Visualizer either.
+3. One image search for the example card (three to six words naming the example and the object), straight after the widget so the image sits under the analysis, never at the top.
+4. The role card, first lesson of a conversation only (text below).
+5. **Reading the map.** Two or three sentences: what StoryEngine placed, what this session added, any possible movement and what it still needs (the meaning at an earlier and a later state).
+6. The relational table, its key on the line directly above.
+7. The evidence line: what this session searched and added, and which searches have placed nothing yet; never a count of StoryEngine's cited sources.
+8. One line when a learning check fires (below); none otherwise.
+9. One example card, with its key line above.
+10. The Instructor summary: **What the technique is doing:** ... **In practice:** ..., naming rows of the table.
+11. The research record and the option cards are in the widget: never write them again as prose, tables or lists. First lesson of a conversation only, one line before Your turn: *Professional foresight work keeps three running records: competing hypotheses, the Johari Window and the Culture Map. Each lesson updates them.*
+12. Your turn: the Suggested card's technique prompt, the run-or-paste line, then *Reply with a technique name from the cards and I will write that prompt instead. Techniques from earlier modules work too.*, then the go-deeper line. First lesson of a conversation only, Your turn's one question is: *Keep this record as a notebook you can add to and share? Reply yes.*
+
+Prose outside the widget, tables, card and Instructor summary stays under about 150 words, and the whole reply after the widget under about 600 words, not counting the research record's tables or the option cards: the lesson's writing time is now the slowest part of the loop. No other headings.
+
+**The technique's table.** Get only its section: `grep -A5 "### [Technique]" references/technique-tables.md`. It gives the columns, the Doing line and the In practice line. Four rows in a lesson (Go deeper may add more), the strongest relationship first and the most open last. Keep each evidence cell to one or two sentences with one or two sources. Link the original publisher, never a syndicated or aggregator copy (Yahoo, MSN, AOL, or a wire story reprinted on another site): search for the original and cite it; if only a copy can be reached, name the original publisher and say it is a reprint. Every evidence cell holds a sourced item with linked source and date, an inference with the words that support it, or **Open:** a precise search target. The Primer often places nothing on the map; then head the space column **Culture Map space (inference)** and say in the reading that every placement is this session's.
+
+**Evidence, lighter.** Write the row questions from the structure first. Send three or four searches together in one batch, then work from the search results. Open a full page only for the example card, or when a row's claim depends on a detail the results do not show. StoryEngine's scan sources are leads: follow what they point to, and never count them or report them as found or missing. Where StoryEngine cites few sources, that row is a search target for this session, never a fault in the output; StoryEngine is the structure tool and this session brings the evidence.
+
+**Summary card slots** (`lesson.json` → `card`): `question`; `step` (2 for a lesson: Evidence current); `see`, `see_note` (the headline reading and where it circulates); `result` (Preserved, Sharpened, Split, Localized, Challenged or Unchanged); `revealed`, `revealed_note` (the posterior narrative in one factual sentence, then the evidence fact that moved it); `test_1`, `test_2` (each tied to a numbered row or the falsifier); `se_did`; `claude_did` (what this session searched and added, any claim challenged; never what StoryEngine's sources lacked); `you_decide` (the decision stated, never a question). Keep each slot to one short sentence.
+
+**Map content** (`lesson.json` → `map`, the same shape `render_map_table.py` takes): `"map": "culture"` or `"johari"`, `"title"`, `"cells"` keyed `residual`, `dominant`, `disruptive`, `emergent` (or the Johari cells). Items start with **StoryEngine:** (and set `"storyengine_material": true`), ◐ with the words that place them, ● with source and date, or **Open:** a search target. An empty cell gets a `"status"` entry. No archetype tags on items.
+
+**Learning checks.** Give one line only when one fires: the output answered a broader question than the learner's; it changed a fact the learner supplied; it presents something as observed that nobody supplied or sourced; it repeats this session's prompt (the echo: only additions and disagreements count as its own work); it stopped at its own menu (carry the right option into the next prompt).
+
+**Example card.** Test one named row. Replace any candidate that appears in the output, is the first case anyone would name, or would fit any topic in the category; favor an institution, public space, policy, subculture, regional case or failed launch.
+
+```
+### 1. Name of the example, month and year
+
+*Images: what they show, in one plain line.* When they do not show the example, add **Look for:** what would show it, in one line, instead of saying what is missing.
+
+**Source:** [Publisher, title](link), date · **Domain:** institution / public space / subculture / ...
+
+Two or three sentences in your own words: what it is and what a person can observe.
+
+**Tests:** the row. **Evidence role:** 🟢 confirms · 🟡 complicates · 🔴 counters, with one line on how.
+**Why it is not the obvious case:** one line. **Limit:** what it cannot show.
+```
+
+Skip the image line for a minor, a private person, a film or series, licensed sports, fashion-magazine photography, an artwork reproduction or graphic content, and when no usable image comes back: leave the line out entirely and write nothing about the missing image.
+
+**The role card** (first lesson only, as written):
+
+> **How StoryEngine and ChatGPT work together.** StoryEngine is the structure. It organizes signals into patterns, tensions and a first hypothesis, using a quick initial scan of sources. ChatGPT takes that structure as the plan for research: it follows the sources up, finds new evidence for each relationship, and shows where the evidence supports, complicates or counters the pattern. You decide what holds. Where StoryEngine cites few sources is where your research starts.
+
+**Without live search.** Say so in one line; every evidence cell becomes **Open:** with a search target; skip the image search, the example card and the evidence line; the card's result is Unchanged.

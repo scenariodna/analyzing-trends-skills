@@ -1,0 +1,239 @@
+{
+  "name": "storyengine-workshop",
+  "version": "3.1.1",
+  "package_id": "storyengine-workshop-3.1.1-chatgpt",
+  "archive_name": "storyengine-workshop-3.1.1-chatgpt.zip",
+  "status": "test build 14 December 2026",
+  "hosts": [
+    "chatgpt"
+  ],
+  "methodology_baseline": "SE-EDU-2026.10.24",
+  "replaces": [
+    {
+      "name": "storyengine-workshop",
+      "version": "2.6.0-rc.2",
+      "host": "claude"
+    },
+    {
+      "name": "develop-final-futures-project-visual",
+      "version": "2.1.0-rc.2",
+      "host": "claude"
+    }
+  ],
+  "separate_skills": {
+    "storyengine-integration": "commercial Sandbox clients",
+    "storyengine-inputs": "commercial Sandbox clients"
+  },
+  "workshop_registry": [
+    "Primer",
+    "Structured Foresight Workshop",
+    "Language & Meaning Workshop",
+    "Narrative Systems Workshop",
+    "Speculative Futures Workshop"
+  ],
+  "gateway_url": "https://storyengine.scenariodna.com/",
+  "interaction_default": "manual",
+  "changes": [
+    "3.1.1 ChatGPT edition (20 December 2026): a four-point check before sending each lesson, from the 19 December live test of the ChatGPT build: the learner's prior is the first row of the competing hypotheses; the notebook question follows the first lesson; the Your turn prompt block holds only the prompt (the /menu tip goes outside it, also in workshop-registry.md); utm tracking tags are removed from links and the In practice line stays on the learner's question. Lessons, techniques and speed unchanged.",
+    "3.1.0 ChatGPT edition: approved student release (19 December 2026, Tim Stock) of the tested 3.1.0-rc.5 ChatGPT test build, contents unchanged apart from the version. Live test 19 December: full Workshop Primer lesson in under 2 minutes. Known limitations for the next update: the learner's prior can be missing from the hypotheses table; the notebook question can be missing; the suggested prompt can end with a stray /menu line.",
+    "3.1.0-rc.5 ChatGPT test build (19 December 2026): the Claude 3.1.0-rc.5 contents with ChatGPT host changes only: agent-mode runs by hand, markdown card, map, record and option cards (no Visualizer), and ChatGPT named in the role row and role card. Method, lessons and techniques unchanged. Replaces the withdrawn ChatGPT 2.2 branch (its source stays in git history).",
+    "3.1.0-rc.5: rc.5 (14 December 2026): the skill description now names run requests (\"use StoryEngine\", or a technique such as PESTELE on a topic, with no output yet). In Tim's rc.4 test the skill never loaded for \"Use StoryEngine to do a PESTELE on…\" and Claude improvised a client-style Sandbox run.",
+    "3.1.0-rc.5: rc.4 (14 December 2026): the first-pass record question now asks to keep the record, since it is already drawn above the question: \"Keep this record as a notebook you can add to and share? Reply yes.\" (research-record.md; Workshop lesson-pack.md). Tim's rc.3 test had asked to start a record that was already on screen.",
+    "3.1.0-rc.5: rc.3 (14 December 2026): StoryEngine moved to GPT-6.2 today; a reply now starts after about two minutes of silence and takes about three minutes in all. The stall rule waited only about 80 seconds and resent the prompt; it now waits about four minutes before treating a pass as unanswered, allows eight waits, and tells the user once that a pass takes about three minutes (storyengine-browser-run.md; Workshop lesson-pack.md).",
+    "3.1.0-rc.5: rc.2 (14 December 2026): after Tim's rc.1 test (6 minutes, no widget, record and cards reduced to prose), the record and option cards are drawn by code inside the one card widget from short slots (new shared scripts/render_record.py; render_lesson_widget.py and render_pass_widget.py take record and options). The skill never writes the record or cards as prose.",
+    "3.1.0-rc.5: research record and option cards (approved by Tim Stock on 14 December 2026). New shared references/research-record.md: competing hypotheses with the learner's prior as the first row, Johari Window with the subject of inquiry as self, the lesson map as the cumulative Culture Map; asked for once, then added to the research notebook with a visible line; a two-sentence explainer the first time. Other directions become option cards (Test your hunch, Read what it means, See the forces and blind spots), one suggested with its reason, drawn by scripts/render_options.py. Johari rule: self is the subject of inquiry. Course map: card groupings for all four workshops.",
+    "3.0.5: \"Use StoryEngine\" means run (a learner request naming StoryEngine or a workshop assistant approves one run; never a stand-in); Other directions after a lesson lists every other item on the assistant's StoryEngine menu as branches, with the lesson's prompt as the suggested next step and no prompt for a branch until picked; course map carries the live Structured Foresight menu labels. Approved by Tim 13-14 December 2026.",
+    "3.0.4: Division of labor in lessons (evidence line replaces the count of StoryEngine's cited sources; the role row and labels never grade StoryEngine); lesson card fallback points to the real markdown card; the card is drawn in the conversation the learner reads when the work runs in a thread without the Visualizer; the version line reports the current version and is checked.",
+    "3.0.4-rc.2: lesson card fallback now points to the markdown card in visual-templates.md (the old pointer to SKILL.md made Claude improvise a card); widget always drawn where the Visualizer is available; claude_did slot wording no longer says leads followed.",
+    "3.0.4-rc.1: Division of labor in lessons. The leads line (a count of StoryEngine's cited sources located) is replaced by an evidence line: what this session searched and added, and which searches have placed nothing yet. StoryEngine's cited publishers are search leads, never counted or reported as found or missing; the role row's \"Claude did\" names this session's evidence work, never what StoryEngine's sources lacked; lessons do not grade StoryEngine's own labels such as \"Verified\". From Tim's Homogeny / Makó PESTELE lesson on 3.0.3.",
+    "3.0.2-rc.2: send script checks the StoryEngine sign-in cookie and reports 'signed out' (a signed-out assistant page is blank); the learner is sent to the home page to sign in, with the built-in browser's hidden-pane step. Send script retries up to three times when the new chat page swaps its message box. Lesson widget is one heading and one style block with unused map rules dropped (about 7% smaller); the pack says to copy the command's output into the Visualizer call as printed. Lesson budget: four rows, three or four searches, about 600 words after the widget.",
+    "3.0.2-rc.1: speed. New references/lesson-pack.md holds everything the core loop needs (menu items with assistants, first techniques and addresses; the prompt shape; the run; the lesson parts, card slots, learning checks, example card and role card) so a lesson reads one reference instead of five or six. A step budget for the run and the lesson.",
+    "3.0.2-rc.1: running StoryEngine uses a send script and a wait script in the page (fixed selectors: textarea, button[aria-label=Submit], [role=log] .is-user and .is-assistant) in place of natural-language find, form fill, screenshots and spaced length checks. The form tool and Submit by element reference stay as the fallback.",
+    "3.0.2-rc.1: the summary card and the map go out as one widget from scripts/render_lesson_widget.py (card template unchanged, map from render_map_table.render_widget), with a test.",
+    "3.0.2-rc.1: lighter lesson evidence: three to five searches sent together, work from search results, at most one page opened; one image search for the example card, run directly after the widget so images never sit at the top of a reply.",
+    "3.0.1: summary card at the top of every lesson and on request ('summarize what we found'): process strip with the current step marked, What everyone sees, What the structure revealed (structural result first), What to test next, and a role row (StoryEngine did, Claude did, You decide). Fixed inline-visual template in references/visual-templates.md with a markdown version; it replaces the text strip, What StoryEngine found, the Instructor summary's roles line and the one-line hypothesis.",
+    "3.0.1: maps shown inline as colored widgets where the Visualizer is available (render_map_table.py --widget, about 2 KB), markdown tables elsewhere; a reading under each map; ● for sourced items and Open: targets allowed in filled cells; archetype tags on items ruled out; each map named in its corner cell.",
+    "3.0.1: new reply shapes in paths.md: evidence for one row (Claim from the structure · Example and source · Role · Strength, with a defined strength scale), map view, and summary.",
+    "3.0.1: running StoryEngine: direct assistant addresses, Begin chat handled, Submit found by element reference past the Q&A bubble, prompt confirmed before waiting, completion checked by text length, the learner's preferred browser named as 'your browser'.",
+    "3.0.1: a bare topic routes to the Workshop Primer; a force Claude proposes is marked in the prompt as a working assumption with a one-line alternative; an unchanged, unrun prompt is said to still stand instead of being reprinted; a one-line leads count in every lesson; the non-drift checkpoint moves from the lesson to Go deeper; Instructor summary is two lines.",
+    "3.0.0: consolidated Claude Workshop skill released for Analyzing Trends students; same content as the last test build (Primer menu item, structured lessons, technique tables, division of labor), named storyengine-workshop. Two usability fixes: the run-or-paste sentences shorten to one line after the first prompt in a conversation, and Your turn sits under a rule with a ▶ marker.",
+    "3.0.0-beta.4: Workshop Primer added as menu item A, open at any point; modules become B-E by name only; project moves to F.",
+    "3.0.0-beta.4: short structured lesson: process strip with roles, what StoryEngine found, map, a relational table per technique (references/technique-tables.md, 25 techniques) with evidence in every row, one example, a three-line Instructor summary with professional use, one-line hypothesis, Your turn; Go deeper carries the rest.",
+    "3.0.0-beta.4: division of labor in SKILL.md: StoryEngine is the structure, its Perplexity scan sources are leads, Claude develops evidence every lesson, thin StoryEngine evidence is never a roadblock; role card in the first lesson; empty cells print Open search targets (render_map_table.py gains status 'target').",
+    "3.0.0-beta.4: reply shapes matched to learner questions; Key data moves to on-request passes.",
+    "3.0.0-beta.3: lesson examples become Examples beyond the obvious: two cards, each testing a named relationship, passing an obviousness test, carrying an evidence role, at least one outside consumer brands; a Where to look next table turns the structure into the learner's own search targets; a new example check tests examples the learner brings and files them in the project Evidence base.",
+    "3.0.0-beta.2: opening menu is the four modules plus the project; the course-position question, the menu gate and the A-F learning menu are retired.",
+    "3.0.0-beta.2: every reply ends with one Your turn block, the only place that asks for input; StoryEngine prompts carry a run-or-paste choice.",
+    "3.0.0-beta.2: new output gets the lesson straight away: instructor guidance and two or three design, brand and social examples together; evidence, futures and notebook run on request.",
+    "3.0.0-beta.2: project stages 3-6 (PESTELE, Johari, Culture Map, futures, contrarian) become recommended module runs; the lesson adds a For your project section when a record exists.",
+    "3.0.0-beta.2: automated runs are not reprinted; one-line receipt; failure hands back the paste route.",
+    "3.0.0-beta.1: one skill for the workshop and the final project. Menu F carries the Final Futures Project Coach (Visual 2.1.0-rc.2) as seven internal stages; coach references live in references/project/ and load only when F runs.",
+    "3.0.0-beta.1: Stage 1 ends with a Research plan table that maps the thesis to module techniques and template pages; every F stage ends with a Take it into the modules block (one Back in StoryEngine prompt plus one desk-research line).",
+    "3.0.0-beta.1: the project record feeds paths A-D; their Prior comes from the record's general hypothesis when the topic matches.",
+    "3.0.0-beta.1: Claude in Chrome replaces Codex as the browser option; one confirmed pass, page text over screenshots, a fixed three-line receipt before the menu, and a fixed fallback with the manual handoff.",
+    "3.0.0-beta.1: references/quick-start.md for learners; build_map_plate.py and its test from the coach.",
+    "3.0.0-beta.1: presentation system unchanged from 2.6.0-rc.2: five-column tables, Key data, colored canonical maps, keys directly above marker tables, card images after the Summary, no SVG in paths."
+  ],
+  "known_limits": [
+    "Summary card and map widgets rendered without error in a live Claude chat on desktop; how they look on a phone has not been checked.",
+    "Loading the Visualizer guidance is a one-time input cost per conversation.",
+    "ChatGPT GPTs are maintained separately; parity notes are in references/release-notes.md."
+  ],
+  "files": {
+    "SKILL.md": "5d00447c4435f0bba52bbd3ef3dfbfca4c428175a43442ead49a7dd903c549fb",
+    "agents/openai.yaml": "cf1166ff2fa5e639162004b28fb64971278f09e75bb95a1a980ebe52c8ed84ad",
+    "assets/icon.svg": "e9301497fa98ef56aaca7ede0857b9a18dc06c34040f0679c609a6bf49b1d38b",
+    "assets/one-sheet/futures-layout-reference.png": "224efc7f3759a97c359cbf6d185d28f636087b7bf3584e0a4876d96500af4256",
+    "assets/one-sheet/gold-standard-one-sheet.png": "0ebd71851ad3009552304d0e43bcf3a8b58752ab0593a44b68506dd6512ba3bc",
+    "assets/one-sheet/johari-contrarian-gold-standard.png": "6466b605fb4d57433524cb8094f7383cf8b65088573b0564d1d51fec8769ab6d",
+    "assets/one-sheet/language-layout-reference.png": "e3359616ad025a6cdd102d0981e23971049074591e371b37aa052c02f440a2ed",
+    "evals/README.md": "9173d0cc31e6d25b5f58360a38aa8e99a6575e547718cd48859fb8d3fdaddd44",
+    "evals/cases.md": "c046747153c76e90d01570b79c7f845ed2dbb9e56190bc9a1763fda43bb5cb96",
+    "evals/fixtures/notebook-workshop-sample.json": "a05f73a63950b7305d09c39de96600d671a952c60250eb79e35cd5acf3f32f67",
+    "evals/fixtures/project/case4-corrected-culture.json": "45c3df25a1cae7cbb571e407f60a4c231f93d389fe179d1ed95942b28351c962",
+    "evals/fixtures/project/case5-greimas.json": "142673cae9462cac3587291c17d279ce1714fb45062946544ad0f600f9bf5e6b",
+    "evals/fixtures/project/notebook-coach-sample.json": "e61c1c4e1638abe500fdf7deadf2fd78de2d6ff6ae0919b57d560a71be8b8d33",
+    "evals/fixtures/project/path-d-culture.json": "2bc82f0e81c5bc38b18b1d8e9c7cc0a6dadcbda2d660fdb3a2c89cae6e197b60",
+    "evals/fixtures/project/path-d-johari.json": "4698f424942fb55c09f114d9adf43118285c4fb40c7b03fe21d1f817ea50fe32",
+    "evals/fixtures/project/plate-case4-culture.json": "2b4e9591c25f509b926445d114a044190d7bec61fbfad4d84874917ee2727cbe",
+    "evals/fixtures/project/plate-path-d-culture.json": "33fe4c8defe2223ef27952cfea710a6932bcc5444a3b38499a3225504577513b",
+    "evals/fixtures/project/plate-path-d-johari.json": "0ff50627f8e142687349322672bf9062c95db6cf038e69dd6fd0b1be6811af1f",
+    "evals/project-cases.md": "fd1b5c5b9bead42194554ee4d844b781acb175409209235f57113cd87e2f9802",
+    "evals/static_checks.py": "3602c2c0b0ddf7968c8651e328fd85636922ce0216731c549432442c6048ee86",
+    "evals/worked-example-path-b.md": "7e02bde153609732fe9a8f4c1cf25286740e4148dbbc9055de733a8d9886c9ae",
+    "references/course-map.md": "ceb686032d50e7dbd846c1280d9a7506ff25bb865f1d4c5cbf27f93c39db5584",
+    "references/hosts-and-rendering.md": "ec79aeaf2eeb39aa9a4d17c3abb7448d64a8b5299abedfdb6f2232598d2f07d5",
+    "references/learning-checks.md": "8c152c179b8b73e515e8e952e085730f94e25e0a384840277652ea776946ca00",
+    "references/lesson-pack.md": "be645d4f5e37c512ff8542c6675c0191568f9af0722481094bdb7d5da7810e95",
+    "references/map-geometry-standards.md": "4b2877673d97e9c8590a5ebedd5d1a338f4f65fcfc8abc957d3a6e54f05de713",
+    "references/one-sheet/exercise-standards.md": "ef696df6a04f58042309a555a2fb63fd62da80ed02b41a8eea606cd6793c296b",
+    "references/one-sheet/johari-contrarian-layout.md": "9ab70f236da7f497ca71edcd54b92164f89ba673735cbf2b31cc7c8fa1f199d2",
+    "references/one-sheet/layout-lock.md": "98cd2c3ac7c015816e0a738fb8025bc1ca3f19ffefa53f2307f951c1ab79f9bb",
+    "references/one-sheet/pedagogical-guardrails.md": "3516b61e4687c2897900bec5fb68b1d82aa693cfe50c7d56ccebf42a809eb053",
+    "references/one-sheet/production.md": "5bed5f6e882ed4b1037fa6da59eadcc13558ecf9d4f618c497c4c60b2785e9a6",
+    "references/one-sheet/render-schema.md": "5075959908344ad37013abe79a635c027e5c7f4e82e207d2b621ec2d219fc673",
+    "references/one-sheet/revision-lock.md": "1691f0b744ff0eac32deb7764d35a6a7fb63aad99d6656ae4d530fcc9bd3a984",
+    "references/one-sheet/visual-system.md": "1c4ba732e29984aa37c961cc11cb88f1e2eb94d5dfe93a9e61304116ebf528b4",
+    "references/one-sheet/workshop-handoff.md": "3a86742820df2c3ff3e77450d15dad46bde7409995f75d487403ea7022992fb0",
+    "references/paths.md": "74cffc1c95c6f2257e85193ccd3926ccc7d3925cf900f556debbd4418618fb45",
+    "references/plate-brief.md": "69bf2e8bd42915e667731baf360aab35dfbac5572ba8877db307bb0e61c8dad8",
+    "references/project/analysis-discipline.md": "c47b152d9e40633849459704846479222cff12c2b974841480eb02b4d27ca32f",
+    "references/project/coach.md": "0fdfc70dafab38cb5e4c2e9c7e5f9c2a6c54ac5fa0c41d9925d0e29356b80379",
+    "references/project/course-brief-and-template.md": "a5f1980139ddd6f966de3c766d0eae4e11ff050e8b7f09d82f360083938d804e",
+    "references/project/methods-and-assessment.md": "2ec3e319c6f75f8da1401ac7202712f4e3b446f470c043ea941fd9318234ceea",
+    "references/project/presentation.md": "48f14f9c72814013a9422dc9d0c5f145cae5b0984e5aa3c62a29dc4752f65b05",
+    "references/project/project-notebook.md": "b068d23b4650856478ea6a890274a8f439e2b00a6bec2b5cd2014701339e0f80",
+    "references/project/source-documents/final-project-briefs-analyzing-trends-fall-2026.pdf": "fcfc2ca5b037b3e9b595859b1c847fa9f3f3ea70f85bae11237b9d65d479c8b5",
+    "references/project/source-documents/final-project-template-spring-2026.pdf": "138d18999ea04132077a48711756f2c0eb10892e366dfee7e8810e163431acf2",
+    "references/project/stages.md": "5783d62cd21092f25f297d9b0cfb47cce30550835407fa4b66bd7f607e4bdc95",
+    "references/project/storyengine-in-the-project.md": "6da432c2106d5b1f39558a2ef4d1dd0cf1f674b8283a2dc57254f243e3e2ba3c",
+    "references/provenance.md": "2fe900123982ba99879e9aae92ef5bd8d4f1c1c3bb15f3222c5f24c1d9b22c2b",
+    "references/quick-start.md": "7860229b086515b2faad90953df854c7ae84f39d0d2c905b82ca893717ae7850",
+    "references/release-notes.md": "3aec2c83057b27428a5d42f5b83acbe9e6a3d60b5b6a17430fb8d79067dca8a4",
+    "references/research-notebook.md": "5de6769e884a2ab6545c4d8b1726f5de55b58166c83bddb2577a77418ad3e274",
+    "references/research-record.md": "ff03069bc9b21cc76d2bf743cb58e9c580872db5ca3659192201e9ea745e5212",
+    "references/storyengine-browser-run.md": "3ef9b9ca3c6b8d10a15ee629a9ddecd5cae395969bdda9a985c928ce329e93f3",
+    "references/structural-pressure-test.md": "535b94046ccf79b5fc1ee3afab2b6bfb5458658f84d4efde2ec631150a72801b",
+    "references/technique-learning-map.md": "9a1c6bfee7b8f10e3bed596b4397558b8c5d7904efb50e3f787de2c9a2fe0ca0",
+    "references/technique-tables.md": "6e8a36e7d4fb2114a842e54176a6bd6f750a44bd4e4982bb1530a8f482dadf2b",
+    "references/visual-templates.md": "f16dd8632d5bc535ed5ab9b39986d2f6fdf418d3b7f77ff623117d380bf87b34",
+    "references/workshop-registry.md": "1586f76f3fcb3a0df4bcf43ae93aaa1f3960f5338fcfb155acf045785e2b74ff",
+    "scripts/build_map_plate.py": "ddbe403e3349f52e8ea4c9ba799184a236a236f00e63276dc933004ff7bda160",
+    "scripts/build_notebook_docx.py": "5749ff81c5564eede568c439625d6e84d73c204c071772f3c2b40f08ff3c7ea7",
+    "scripts/check_plate.py": "71897c40cc388e4edab0988f4cf73056242e267956674971fc3ed3696aa05f0a",
+    "scripts/one_sheet_validation.py": "38197d24622eb463977d9ec462187b489cd28139ca1deb260838330b3f3a6563",
+    "scripts/render_lesson_widget.py": "e4e1d84b98a571f72d820772d3945ab5d5f6f51b4d5a20d12f26571dff3ce2ef",
+    "scripts/render_map.py": "23791280e3105d182e55c0ed82c8595f5d0392dfb70b9b28846dcdedbfcaa1d0",
+    "scripts/render_map_table.py": "fd1796fe1ac522e4ab72355252554b2245a7bfd56e7656048ed151a7e6411aac",
+    "scripts/render_one_sheet.py": "a25ee19851c75487290a4b8f57378df41b051cda809af22423c42e3de72ea2a6",
+    "scripts/render_options.py": "fe8d7c956a33ac0a4c2b74f048810270999d004acb90980923a5a3bc37106336",
+    "scripts/render_plate.py": "aecdd5382b1a6df959dd6ce1f96bb4045d7f5bf966bb6aaebd74d216ab08cda0",
+    "scripts/render_record.py": "d5b5949f7659039bc92d3d7d83327f3b492a92944950a406434028c9de6ca6b5",
+    "scripts/run_regression_tests.py": "0c21638edfcd54268570db1cbac0fe21cf641c000345b912314050de09592836",
+    "scripts/test_build_map_plate.py": "29dc5482ea8701f7aeabdebec021594630fb9e6028ae31f8f66b48758211a297",
+    "scripts/test_build_notebook_docx.py": "c8a004d4b579081dc65b8829b99e53715336421661348ec9e9229d242f29bd8b",
+    "scripts/test_render_lesson_widget.py": "74aee482673eb84d232209eb25dd1cbf206e360239f7387c371cdf36adee9e8e",
+    "scripts/test_render_map.py": "e71f98a1490fab5877ebfc0cc48a6dcd50d5c37bb1aa11d512350c921395c8c5",
+    "scripts/test_render_map_table.py": "7875b1fc85608f786985c559f69ef0bffed9725d87b740ead5d35f7ebb29f54d",
+    "scripts/test_render_options.py": "a61bb82bf536da9db75b424fb4e2f84e1ddfe8aecb0fe69931389b3587ad3a4f",
+    "scripts/test_render_plate.py": "2ddd6a05e6115029575a3683f5b7c589630a68a3580c2abf8192ede1554f46c7",
+    "scripts/update_manifest.py": "91250dd8b923de5cc8c9655b483dd1a8f49f527cb237770f2f8ff0460de80b54",
+    "scripts/update_metadata.py": "d32ababe0a821f7e23b8a40368bc81701c9da3a72c6c86f3b88b48788a957a68",
+    "scripts/validate_content.py": "bde686fda755c3b5aade2f2ecce575c29d469fa9089e7dce69baed01198e4152",
+    "scripts/validate_johari_visual.py": "d0d21fcad8038387d9694ddea85fd6c0c1d4eb2fabff2f2b1730d702361c6cc7",
+    "scripts/validate_visual_lock.py": "a661f055829f13e148ff5f0aa19f11dd6d24d8a72436fe9b75ef7ea87565920f",
+    "scripts/verify_metadata_only_edit.py": "bdeb09d8060619199031d80bac87df901f396e685e0e8e4b1243609895237128"
+  },
+  "course_map": {
+    "file": "references/course-map.md",
+    "current_as_of": "Fall 2026",
+    "sources": [
+      "[FA26] Structured Foresight",
+      "[FA26] Language & Meaning",
+      "[SU26] Narrative Systems",
+      "[SU26] Speculative Futures",
+      "Workshop GPTs",
+      "Final Project Template Spring 2026 (Analyzing Trends Fall 2026)"
+    ],
+    "refresh": "each term; method files unchanged"
+  },
+  "horizons": {
+    "near_term": "about 5 years",
+    "long_term": "20 years or more"
+  },
+  "module_order": [
+    "Structured Foresight (Primer + Structured Foresight Workshop)",
+    "Language & Meaning",
+    "Narrative Systems",
+    "Speculative Futures"
+  ],
+  "shared_with_storyengine_integration_1.3.4": [
+    "references/structural-pressure-test.md",
+    "scripts/render_map.py",
+    "scripts/test_render_map.py"
+  ],
+  "diverged_from_storyengine_integration_1.3.4": {
+    "references/map-geometry-standards.md": "2.5.3 changed the empty-quadrant line; re-sync deliberately"
+  },
+  "tests": {
+    "code_and_static": "pass in 3.0.2-rc.1 (adds test_render_lesson_widget.py)",
+    "widget_render_live_chat": "rendered without error",
+    "installed_claude_behavior": "3.0.2-rc.1: one live Primer rerun of the manosphere prompt, compared with the 3.0.1 run (reviews/2026-12-12-speed)"
+  },
+  "prepared": "12 December 2026",
+  "host_branch": "claude",
+  "parent_version": "2.6.0-rc.2",
+  "other_branches": {
+    "chatgpt": {
+      "version": "2.2.3",
+      "note": "maintained separately; not a target of this release"
+    }
+  },
+  "shared_files": {
+    "references/course-map.md": "byte-identical to develop-final-futures-project-visual 2.1.0-rc.2",
+    "scripts/render_map_table.py": "diverged in 3.0.1 (adds --widget); the Final Futures Project Coach it was shared with is retired",
+    "scripts/test_render_map_table.py": "diverged in 3.0.1 (widget checks)",
+    "scripts/build_notebook_docx.py": "byte-identical to develop-final-futures-project-visual 2.1.0-rc.2",
+    "scripts/test_build_notebook_docx.py": "byte-identical to develop-final-futures-project-visual 2.1.0-rc.2",
+    "scripts/render_map.py": "byte-identical to storyengine-integration 1.3.4"
+  },
+  "removed": {
+    "agents/openai.yaml": "OpenAI/Codex agent metadata; not used by the Claude branch"
+  },
+  "parents": {
+    "storyengine-workshop": "2.6.0-rc.2",
+    "develop-final-futures-project-visual": "2.1.0-rc.2"
+  },
+  "menu": [
+    "A. Workshop Primer",
+    "B. Structured Foresight",
+    "C. Language & Meaning",
+    "D. Narrative Systems",
+    "E. Speculative Futures",
+    "F. Help me develop my project idea"
+  ],
+  "parent_release": "3.0.1",
+  "approved": "Tim Stock, 13 December 2026, 21:25, after a live project-chat lesson on 3.0.4 (card drawn in the main chat, division of labor correct, speed ok)",
+  "released": "2026-12-20",
+  "host_package": "chatgpt"
+}
