@@ -2,6 +2,10 @@
 
 Package history for maintainers. Do not surface it in learner-facing output unless asked.
 
+## 3.1.2 (ChatGPT edition, 20 December 2026)
+
+Label fix only. release.json still read "test build 14 December 2026"; it now reads as a released package. Instructions unchanged from 3.1.1.
+
 ## 3.1.1 (ChatGPT edition, 20 December 2026)
 
 Parent 3.1.0 (ChatGPT edition, the 3.1.0-rc.5 contents with ChatGPT host changes). From the 19 December live test in ChatGPT: a four-point check before sending each lesson (SKILL.md): the learner's prior opens the competing hypotheses, the notebook question follows the first lesson, the Your turn prompt block holds only the prompt (the /menu tip moves outside it, also in workshop-registry.md), and links lose their utm tracking tags while the In practice line stays on the learner's question.
