@@ -1,4 +1,4 @@
-name: Workshop publishing paused after rollback
+name: Workshop publishing (manual releases)
 on:
   workflow_dispatch:
 permissions:
@@ -8,4 +8,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Keep restored original release live
-        run: echo 'Publishing is paused. Claude Workshop 3.0.5 is live (released 14 December 2026); ChatGPT Workshop is withdrawn. Obtain approval before preparing a replacement release.'
+        run: echo 'Releases are made by hand after approval. Live: Claude Workshop 3.0.5 (14 December 2026) and ChatGPT Workshop 3.1.1 (20 December 2026).'
