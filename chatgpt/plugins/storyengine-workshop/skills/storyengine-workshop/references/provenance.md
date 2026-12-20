@@ -1,5 +1,6 @@
 # Methodology provenance
 
+- **ChatGPT edition (3.1.3):** package ID `storyengine-workshop-3.1.3-chatgpt`, released 20 December 2026. SKILL.md tells shell-reading hosts such as Codex to read lesson-pack.md and paths.md whole and says style preferences never drop or reshape a lesson part, after Integration drifted in Codex.
 - **ChatGPT edition (3.1.2):** package ID `storyengine-workshop-3.1.2-chatgpt`, released 20 December 2026. Label fix only: release.json status and version labels corrected from a stale test-build line. Instructions unchanged from 3.1.1.
 - **ChatGPT edition (3.1.1):** package ID `storyengine-workshop-3.1.1-chatgpt`, prepared 20 December 2026. Parent 3.1.0 (ChatGPT edition), built from 3.1.0-rc.5. Adds a four-point check before each lesson is sent.
 - **Test build (3.1.0-rc.5):** package ID `storyengine-workshop-3.1.0-rc.5`, prepared 14 December 2026. Parent 3.1.0-rc.4. The description covers run requests so the skill loads.

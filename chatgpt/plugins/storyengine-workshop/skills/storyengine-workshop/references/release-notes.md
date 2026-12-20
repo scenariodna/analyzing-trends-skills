@@ -2,6 +2,10 @@
 
 Package history for maintainers. Do not surface it in learner-facing output unless asked.
 
+## 3.1.3 (ChatGPT edition, 20 December 2026)
+
+From the Codex test of Integration 1.5.2, which skimmed its reference files with head and grep and wrote its own layout: SKILL.md now tells shell-reading hosts to read lesson-pack.md and paths.md whole, use the lesson's own headings and tables, and never let style preferences or memories drop or reshape a part. Method unchanged.
+
 ## 3.1.2 (ChatGPT edition, 20 December 2026)
 
 Label fix only. release.json still read "test build 14 December 2026"; it now reads as a released package. Instructions unchanged from 3.1.1.

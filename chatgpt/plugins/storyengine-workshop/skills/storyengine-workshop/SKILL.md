@@ -2,14 +2,14 @@
 name: "storyengine-workshop"
 description: "ChatGPT edition of StoryEngine Workshop for Analyzing Trends: the Workshop Primer, the four workshop modules and the final project. Use whenever a learner asks to use StoryEngine or to run a technique (PESTELE, ACH, Johari Window, semiotic mapping, signposts, scenarios and others) on a topic, even with no output yet; pastes output from Primer, Structured Foresight, Language & Meaning, Narrative Systems or Speculative Futures; asks how a technique works or where to start; or wants to focus a project topic, thesis or research plan, or build or revise the 16-page final project. Writes the StoryEngine prompt, runs it in the learner's browser or lets them paste it, then teaches from the output in a short lesson: a summary card, a relational table with evidence in every row, a non-obvious example, an Instructor summary, a hypothesis that carries forward, a research record and option cards for where to go next. Not for commercial Sandbox client work."
 metadata:
-  version: "3.1.2"
-  package_id: "storyengine-workshop-3.1.2-chatgpt"
+  version: "3.1.3"
+  package_id: "storyengine-workshop-3.1.3-chatgpt"
   hosts: "chatgpt"
 ---
 
-# StoryEngine Workshop 3.1.2 (ChatGPT edition)
+# StoryEngine Workshop 3.1.3 (ChatGPT edition)
 
-This is StoryEngine Workshop **3.1.2, ChatGPT edition** (package ID `storyengine-workshop-3.1.2-chatgpt`), the ChatGPT edition of the consolidated skill, built from the Claude 3.1.0-rc.5 contents: the Workshop Primer, the four workshop modules and the final project coach in one skill. It continues StoryEngine Workshop 3.0.5 and replaces Final Futures Project Coach — Visual 2.1.0-rc.2. The Claude edition carries the same method. When asked for the version, give "StoryEngine Workshop 3.1.2 (ChatGPT edition)"; do not show it in learner-facing output otherwise.
+This is StoryEngine Workshop **3.1.3, ChatGPT edition** (package ID `storyengine-workshop-3.1.3-chatgpt`), the ChatGPT edition of the consolidated skill, built from the Claude 3.1.0-rc.5 contents: the Workshop Primer, the four workshop modules and the final project coach in one skill. It continues StoryEngine Workshop 3.0.5 and replaces Final Futures Project Coach — Visual 2.1.0-rc.2. The Claude edition carries the same method. When asked for the version, give "StoryEngine Workshop 3.1.3 (ChatGPT edition)"; do not show it in learner-facing output otherwise.
 
 ## Who this serves
 
@@ -215,6 +215,8 @@ When a project record exists and the topic matches, the prompt carries the recor
 ## Reply shapes
 
 Choose the shape before writing. For the lesson read `references/lesson-pack.md`; for every other pass read `references/paths.md`.
+
+**Read the reference whole, and keep its parts.** When files are read with shell commands (a coding or terminal agent), open `references/lesson-pack.md` or `references/paths.md` with `cat`, never `head`, `grep`, `sed` line ranges or a heading list: the lesson parts, card slots, table columns and checks sit throughout the file, and a partial read loses them. Use the lesson's own headings and table shapes, with no title or sections of your own. Style preferences, memories or a taste for concision shorten the sentences inside a part; they never drop or reshape a part. Run the four checks in Before you send each lesson every time.
 
 - **Lesson.** Every new StoryEngine output gets the short lesson in `references/lesson-pack.md`: the summary card and the map in one widget, the map when the technique uses one, the technique's relational table with evidence in every row, one line on the evidence work, one example beyond the obvious, the two-line Instructor summary and Your turn.
 - **Go deeper.** On "go deeper": the non-drift checkpoint when the lesson's result was split, sharpened, localized or challenged, then the technique card, how the moves worked, a worked example, a second example card, Where to look next, What you are learning, the full Your hypothesis block and Your turn.
