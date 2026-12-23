@@ -2,6 +2,43 @@
 
 Package history for maintainers. Do not surface it in learner-facing output unless asked.
 
+## 3.2.0 (Claude, released 23 December 2026)
+
+Approved student release of 3.2.0-rc.2, contents unchanged apart from the version. Live test: Primer lesson with the widget drawn at 2:10.
+
+## 3.2.0-rc.2 (Claude, test build, 23 December 2026)
+
+Parent 3.2.0-rc.1. From Tim's rc.1 run (2:36, all four lesson checks passed): links go to the original publisher's own article address; a copy that cannot be traced is replaced or the row becomes Open.
+
+## 3.2.0-rc.1 (Claude, test build, 23 December 2026)
+
+Parent 3.1.0-rc.5. Brings the Claude edition level with ChatGPT 3.1.4 and the Claude Integration 1.6.0-rc.5 baseline. The four checks before each lesson (learner's prior first, notebook question, prompt block holds only the prompt, clean original-publisher links), read the reference whole, /menu tips outside the prompt block, and the Johari render test. An order of work in lesson-pack.md: one parallel round before sending, the technique row, Visualizer guidance and searches sent with the first wait, one wait at a time, one widget render, a page-load wait in the send script, and a timing line on request. Method, lessons and techniques unchanged.
+
+## 3.1.0-rc.5 (Claude, test build, 14 December 2026)
+
+Parent 3.1.0-rc.4. The skill did not load for "Use StoryEngine to do a PESTELE on…" with no output pasted. The description now names run requests and techniques.
+
+## 3.1.0-rc.4 (Claude, test build, 14 December 2026)
+
+Parent 3.1.0-rc.3. The record is drawn on the first lesson, so the one question now asks to keep it as a notebook rather than to start it.
+
+## 3.1.0-rc.3 (Claude, test build, 14 December 2026)
+
+Parent 3.1.0-rc.2. StoryEngine moved to GPT-6.2 today: a reply starts after about two minutes of silence and takes about three minutes in all. The run now waits about four minutes before treating a pass as unanswered (it waited about 80 seconds and resent), allows eight waits, and tells the learner once that a run takes about three minutes.
+
+## 3.1.0-rc.2 (Claude, test build, 14 December 2026)
+
+Parent 3.1.0-rc.1. The rc.1 live test took 6 minutes, drew no widget and reduced the record and cards to prose. The record and option cards are now drawn by code inside the lesson widget from short slots (`scripts/render_record.py`, `scripts/render_options.py`, `render_lesson_widget.py`). The lesson never writes them as prose, so it writes less than 3.0.5 rather than more.
+
+## 3.1.0-rc.1 (Claude, test build, 14 December 2026)
+
+Parent 3.0.5. Approved by Tim Stock on 14 December 2026 (wording at 09:56, option cards at 15:08), built for testing:
+
+- **Research record** (`references/research-record.md`, shared with Integration). Competing hypotheses with the learner's prior as H1; Johari Window with the subject of inquiry as self (Façade: what it hides; Blind spot: what others see that it misses); the lesson map kept as the cumulative Culture Map. Asked for once ("Start a research record for this topic?"), then added to the research notebook with an "Added to your record" line. A two-sentence explainer the first time; afterwards only the structure that changed is redrawn.
+- **Option cards.** Other directions become cards from the assistant's menu, grouped as Test your hunch, Read what it means, and See the forces and blind spots, each naming the record it grows. One card is suggested with a reason; only its technique gets a prompt. Drawn by `scripts/render_options.py` at Your turn, as a markdown table where there is no Visualizer.
+- **Johari rule.** Self is the subject of inquiry, never the learner.
+- **Course map.** Card groupings for all four workshops; Language & Meaning, Narrative Systems and Speculative Futures still use lecture names until their live menus are checked.
+
 ## 3.0.5 (Claude, release, 14 December 2026)
 
 Approved by Tim Stock on 14 December 2026, 07:58, after a live test on 3.0.5-rc.1: "Use StoryEngine to do a PESTELE on" the museums question ran without asking, drew the card and map, and ended with the suggested Bayes prompt plus Other directions covering the rest of the Structured Foresight menu; under two minutes. Content identical to 3.0.5-rc.1.

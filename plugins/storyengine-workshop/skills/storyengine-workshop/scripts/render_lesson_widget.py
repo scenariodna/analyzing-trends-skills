@@ -15,7 +15,9 @@ lesson.json:
       "test_1": "...", "test_2": "...",
       "se_did": "...", "claude_did": "...", "you_decide": "..."
     },
-    "map": { ... the same content as render_map_table.py takes ... }   # optional
+    "map": { ... the same content as render_map_table.py takes ... },  # optional
+    "record": { ... see render_record.py ... },                       # optional: the research record
+    "options": { ... see render_options.py ... }                       # optional: the option cards
   }
 
 The card follows the fixed template in references/visual-templates.md; the map comes
@@ -33,6 +35,8 @@ import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import render_map_table as maps  # noqa: E402
+import render_options  # noqa: E402
+import render_record  # noqa: E402
 
 STEPS = [("Signal", "you"), ("Structure", "StoryEngine"), ("Evidence", "Claude and you"),
          ("Meaning", "you, with Claude"), ("Next run", "")]
@@ -126,11 +130,25 @@ def render(spec: dict) -> str:
     smaller than the card and map rendered separately, which is fewer tokens to write
     into the Visualizer call."""
     card = render_card(spec["card"])
-    if not spec.get("map"):
-        return card
-    map_body, map_css = compact_map(spec["map"])
-    card = card.replace(f"<style>{CARD_CSS}</style>", f"<style>{CARD_CSS}{map_css}</style>", 1)
-    return card + "\n" + map_body
+    css = CARD_CSS
+    parts = [card]
+    if spec.get("map"):
+        map_body, map_css = compact_map(spec["map"])
+        css += map_css
+        parts.append(map_body)
+    if spec.get("record"):
+        css += render_record.CSS
+        parts.append(render_record.render(spec["record"]))
+    if spec.get("options"):
+        css += render_options.CSS
+        opts = render_options.render(spec["options"])
+        body = "\n".join(line for line in opts.splitlines() if not line.startswith("<style>"))
+        heading = render_options.esc(spec["options"].get("heading") or "Where you can go next")
+        body = body.replace(f'<h2 class="sr-only">{heading}</h2>',
+                            f'<p class="k" style="margin:16px 0 8px;font-size:14px;font-weight:500;color:var(--text-primary,currentColor)">{heading}</p>', 1)
+        parts.append(body)
+    out = "\n".join(parts)
+    return out.replace(f"<style>{CARD_CSS}</style>", f"<style>{css}</style>", 1)
 
 
 def main() -> None:

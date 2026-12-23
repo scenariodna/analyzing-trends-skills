@@ -190,11 +190,20 @@ def main() -> None:
                  "Types a topic, trend, phrase or image with no letter", "still stands",
                  "Never tag an individual item with an archetype",
                  "**\"Use StoryEngine\" means run.**", "**Other directions.**",
-                 "the unnumbered Other directions list after a lesson is the one exception"):
+                 "the Other directions cards after a lesson are the one exception",
+                 "\"Self\" is the subject of inquiry, never the learner"):
         if must not in skill:
             fails.append(f"SKILL.md is missing: {must}")
-    if "the Other directions list (SKILL.md)" not in text("references/lesson-pack.md"):
-        fails.append("lesson-pack.md step 11 is missing the Other directions list")
+    lp = text("references/lesson-pack.md")
+    for must in ("`card`, `map`, `record` and `options` slots", "never write them again as prose", "Reply with a technique name from the cards"):
+        if must not in lp:
+            fails.append(f"lesson-pack.md is missing: {must}")
+    rr = text("references/research-record.md")
+    for must in ("The first row is always the user's own prior", "\"Self\" is the subject of inquiry", "Do not draw a second map for the record", "render_options.py", "Fill the `record` slot"):
+        if must not in rr:
+            fails.append(f"research-record.md is missing: {must}")
+    if "| Workshop | Test your hunch" not in text("references/course-map.md"):
+        fails.append("course-map.md is missing the option-card groupings")
     if "## StoryEngine menus (for Other directions)" not in text("references/course-map.md"):
         fails.append("course-map.md is missing the StoryEngine menus section")
     for must in ("gpt5/cultural-intel-primer", "Begin chat", "Q&A chat bubble", "its element reference",

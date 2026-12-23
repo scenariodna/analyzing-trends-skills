@@ -1,5 +1,10 @@
 # Methodology provenance
 
+- **Release (3.2.0):** package ID `storyengine-workshop-3.2.0`, approved by Tim Stock 23 December 2026. Contents of the tested 3.2.0-rc.2 build.
+- **Test build (3.1.0-rc.4):** package ID `storyengine-workshop-3.1.0-rc.4`, prepared 14 December 2026. Parent 3.1.0-rc.3. The record question asks to keep the record, not to start it.
+- **Test build (3.1.0-rc.3):** package ID `storyengine-workshop-3.1.0-rc.3`, prepared 14 December 2026. Parent 3.1.0-rc.2. Waits out GPT-6.2's silent start.
+- **Test build (3.1.0-rc.2):** package ID `storyengine-workshop-3.1.0-rc.2`, prepared 14 December 2026. Parent 3.1.0-rc.1. Record and option cards drawn by code inside the lesson widget.
+- **Test build (3.1.0-rc.1):** package ID `storyengine-workshop-3.1.0-rc.1`, prepared 14 December 2026. Parent 3.0.5. Research record and option cards, drawn by code inside the lesson widget (rc.2).
 - **Release (3.0.5):** package ID `storyengine-workshop-3.0.5`, approved by Tim Stock on 14 December 2026, 07:58; content of 3.0.5-rc.1.
 - **Test build (3.0.5-rc.1):** package ID `storyengine-workshop-3.0.5-rc.1`, prepared 14 December 2026. Parent 3.0.4. "Use StoryEngine" means run; Other directions list from the live menu.
 - **Release (3.0.4):** package ID `storyengine-workshop-3.0.4`, approved by Tim Stock on 13 December 2026, 21:11; content of 3.0.4-rc.2 plus the card drawn in the learner's conversation and the version line fix.

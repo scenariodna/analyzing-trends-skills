@@ -59,10 +59,19 @@ Individual exercises use ranges around these (Scan-to-Horizons runs H1, H2, H3; 
 
 ## StoryEngine menus (for Other directions)
 
-The Other directions list after a lesson (SKILL.md, Your turn) uses each assistant's own menu labels, because the menu is what StoryEngine reliably runs; the lecture names below can differ. A menu shown in the learner's latest output wins over this section.
+The Other directions cards after a lesson (SKILL.md, Your turn) use each assistant's own menu labels, because the menu is what StoryEngine reliably runs; the lecture names below can differ. A menu shown in the learner's latest output wins over this section.
 
 - **Structured Foresight Workshop** (live menu, checked 13 December 2026): Bayesian narrative model; Explicit vs Implicit codes; Semiotic mapping; Johari Window dynamics; PESTELE Analysis; Diagnostic techniques; Contrarian techniques.
 - **Language & Meaning, Narrative Systems and Speculative Futures Workshops:** live menus not yet checked. Use the technique names in their tables below.
+
+The cards group each workshop's techniques by what the learner gets from them. The other three groupings use the lecture names until their live menus are checked.
+
+| Workshop | Test your hunch (grows competing hypotheses) | Read what it means (grows the Culture Map) | See the forces and blind spots (grows the Johari Window) |
+| --- | --- | --- | --- |
+| Structured Foresight | Bayesian narrative model; Diagnostic techniques; Contrarian techniques | Explicit vs Implicit codes; Semiotic mapping | PESTELE Analysis; Johari Window dynamics |
+| Language & Meaning | Beetle in a Box Test; Assimilation / Accommodation Analysis | Semiotic Pattern Scan; Visual Codes Lab; Notness Campaign Generator | Shibboleth Detector; Regional Translation Model |
+| Narrative Systems | Context Scan | Hero's Journey; Disruptive / Emergent / Dominant / Residual Narrative Deep Dive | Simulated archetypes |
+| Speculative Futures | Scan-to-Horizons; Futures Cone Builder | Science Fiction Scan; Design Fiction / Speculative Prototyping | Utopia vs. Dystopia Mapping; Speculative Histories |
 
 ## The assistants as taught
 
