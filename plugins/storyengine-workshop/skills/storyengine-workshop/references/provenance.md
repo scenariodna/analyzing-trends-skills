@@ -1,5 +1,6 @@
 # Methodology provenance
 
+- **Reliability patch (3.2.1):** package ID `storyengine-workshop-3.2.1`, 24 December 2026. Parent 3.2.0. Send, wait and retry rule: no automatic resend once Submit may have been pressed; a Copy button alone is not a finished reply; bounded wait, then the learner chooses; rule held as code in scripts/run_state.py. Nothing else changed.
 - **Release (3.2.0):** package ID `storyengine-workshop-3.2.0`, approved by Tim Stock 23 December 2026. Contents of the tested 3.2.0-rc.2 build.
 - **Test build (3.1.0-rc.4):** package ID `storyengine-workshop-3.1.0-rc.4`, prepared 14 December 2026. Parent 3.1.0-rc.3. The record question asks to keep the record, not to start it.
 - **Test build (3.1.0-rc.3):** package ID `storyengine-workshop-3.1.0-rc.3`, prepared 14 December 2026. Parent 3.1.0-rc.2. Waits out GPT-6.2's silent start.

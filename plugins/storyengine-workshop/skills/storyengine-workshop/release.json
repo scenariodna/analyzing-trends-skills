@@ -1,9 +1,9 @@
 {
   "name": "storyengine-workshop",
-  "version": "3.2.0",
-  "package_id": "storyengine-workshop-3.2.0",
-  "archive_name": "storyengine-workshop-3.2.0.zip",
-  "status": "released 23 December 2026",
+  "version": "3.2.1",
+  "package_id": "storyengine-workshop-3.2.1",
+  "archive_name": "storyengine-workshop-3.2.1.zip",
+  "status": "reliability patch 3.2.1 (24 December 2026)",
   "hosts": [
     "claude"
   ],
@@ -34,6 +34,7 @@
   "gateway_url": "https://storyengine.scenariodna.com/",
   "interaction_default": "manual",
   "changes": [
+    "3.2.1 Claude edition (24 December 2026), reliability patch on 3.2.0, no change to the reply, lesson, maps or method: (1) Send, wait and retry rule, one copy in every package (tools/sync_run_rule.py): once Submit may have been pressed there is no automatic resend, because silence, an empty chat after a reload, a sign-out, an error line or a missing prompt do not prove StoryEngine did not run it; a resend happens only when the send script reports dispatched: false or when the person chooses it after being told it may start a second run. The wait script reports a state (complete, partial, pending, no_text, short, error, signed_out) and a Copy or Retry button alone is no longer read as a finished reply. Waiting is bounded at eight waits (about five minutes), then the chat and its link are kept and the person chooses: wait, resend once in a new chat, or paste. New scripts/run_state.py holds the rule as code, with scripts/test_run_state.py.",
     "3.2.0 Claude edition (23 December 2026): approved student release (Tim Stock, 23 December 2026) of the tested 3.2.0-rc.2 build, contents unchanged apart from the version and status. Live test 23 December: full Workshop Primer lesson, widget drawn at 2:10, all links to original publishers. Known items for the next update: the run receipt line can be missing; the image note can sit above the widget.",
     "3.2.0-rc.2 Claude test build (23 December 2026): one fix from Tim's rc.1 timed run (2:36 to the drawn widget, all four lesson checks passed): an AOL reprint and an InsideHook ?p= address were linked. Links now go to the original publisher's own article address; a copy that cannot be traced to its original is replaced or the row becomes Open. Nothing else changed.",
     "3.2.0-rc.1 Claude test build (23 December 2026): brings the Claude edition level with ChatGPT 3.1.4 and the Claude Integration 1.6.0-rc.5 baseline. From ChatGPT 3.1.1-3.1.4: the four checks before each lesson (learner's prior first, notebook question, prompt block holds only the prompt, clean original-publisher links), read the reference whole, /menu tips outside the prompt block, scripts/test_render_record.py for the corrected Johari geometry. From Integration rc.4-rc.5: an order of work with one parallel round before sending, the technique row, Visualizer guidance and evidence searches sent alongside the first wait, one wait at a time, one widget render, a page-load wait in the send script, and a nine-mark timing line on request. Method, lessons and techniques unchanged.",
@@ -80,7 +81,7 @@
     "ChatGPT GPTs are maintained separately; parity notes are in references/release-notes.md."
   ],
   "files": {
-    "SKILL.md": "5931a2e614252cdaa3e5fad2026f555f8fb58d6fb028b8a02b1d6182b53aeea5",
+    "SKILL.md": "5cb4f82b0646ac28d6fe82228759698c92ff6345a41cfa56d55a453bdcd91ad5",
     "assets/icon.svg": "e9301497fa98ef56aaca7ede0857b9a18dc06c34040f0679c609a6bf49b1d38b",
     "assets/one-sheet/futures-layout-reference.png": "224efc7f3759a97c359cbf6d185d28f636087b7bf3584e0a4876d96500af4256",
     "assets/one-sheet/gold-standard-one-sheet.png": "0ebd71851ad3009552304d0e43bcf3a8b58752ab0593a44b68506dd6512ba3bc",
@@ -98,12 +99,12 @@
     "evals/fixtures/project/plate-path-d-culture.json": "33fe4c8defe2223ef27952cfea710a6932bcc5444a3b38499a3225504577513b",
     "evals/fixtures/project/plate-path-d-johari.json": "0ff50627f8e142687349322672bf9062c95db6cf038e69dd6fd0b1be6811af1f",
     "evals/project-cases.md": "fd1b5c5b9bead42194554ee4d844b781acb175409209235f57113cd87e2f9802",
-    "evals/static_checks.py": "c2ff59bb02737d92046d1560b4e96a1629c84fe7fcbedba74c5d90eb3f9e02c6",
+    "evals/static_checks.py": "60ff3dc65215b95fcd390d402c32e184659e80588453bcfce83a974c25366e16",
     "evals/worked-example-path-b.md": "7e02bde153609732fe9a8f4c1cf25286740e4148dbbc9055de733a8d9886c9ae",
     "references/course-map.md": "ceb686032d50e7dbd846c1280d9a7506ff25bb865f1d4c5cbf27f93c39db5584",
     "references/hosts-and-rendering.md": "17f0e8baff89d84bc67335ac5473482650640a65ca66226189ece229adf5ef94",
     "references/learning-checks.md": "8c152c179b8b73e515e8e952e085730f94e25e0a384840277652ea776946ca00",
-    "references/lesson-pack.md": "291766598517e1f6cbc71407d96e7444996e25a865c9316f93a4aaedc3f5cb21",
+    "references/lesson-pack.md": "d584985d3d5d12258af1e6469393f8d09766cd079b464bbeaed1fc2ae745434a",
     "references/map-geometry-standards.md": "4b2877673d97e9c8590a5ebedd5d1a338f4f65fcfc8abc957d3a6e54f05de713",
     "references/one-sheet/exercise-standards.md": "ef696df6a04f58042309a555a2fb63fd62da80ed02b41a8eea606cd6793c296b",
     "references/one-sheet/johari-contrarian-layout.md": "9ab70f236da7f497ca71edcd54b92164f89ba673735cbf2b31cc7c8fa1f199d2",
@@ -126,17 +127,17 @@
     "references/project/source-documents/final-project-template-spring-2026.pdf": "138d18999ea04132077a48711756f2c0eb10892e366dfee7e8810e163431acf2",
     "references/project/stages.md": "5783d62cd21092f25f297d9b0cfb47cce30550835407fa4b66bd7f607e4bdc95",
     "references/project/storyengine-in-the-project.md": "6da432c2106d5b1f39558a2ef4d1dd0cf1f674b8283a2dc57254f243e3e2ba3c",
-    "references/provenance.md": "6fc2f675623913be7184c307ef5d5e1da5818c4f4bf7f6170079b814f456bc4e",
+    "references/provenance.md": "2ca2ed3af0bc98138b54aad89fa674b3368af62e45728e6deaad8b1718bebbe3",
     "references/quick-start.md": "ee536a0791ebd788d3f9a39e31796cd8b400c3ba9e7a4c5bab32697d0ab805ff",
-    "references/release-notes.md": "403ca3876cadef4c4f9a3add563124f0a4a546440c48ec5c27b1c1b891119188",
+    "references/release-notes.md": "d96a82a2e91a6f8451651e51f929182695de9da1ed9579bf7ed447ea59c53452",
     "references/research-notebook.md": "5de6769e884a2ab6545c4d8b1726f5de55b58166c83bddb2577a77418ad3e274",
     "references/research-record.md": "67cbc1a1aba13bdd773ab2c244a9faba5ff73149c4df2a6f1685d306418f18c3",
-    "references/storyengine-browser-run.md": "93a83876f62d2b366e5500cc84839cebcb756ad0004d2a281edf91b199103ae6",
+    "references/storyengine-browser-run.md": "eb1aa7daa099d4b21c67ee68fa12ef19261df1af57e5359769b7a16d6e6b2fc7",
     "references/structural-pressure-test.md": "535b94046ccf79b5fc1ee3afab2b6bfb5458658f84d4efde2ec631150a72801b",
     "references/technique-learning-map.md": "9a1c6bfee7b8f10e3bed596b4397558b8c5d7904efb50e3f787de2c9a2fe0ca0",
     "references/technique-tables.md": "3b3cb04a5f395f77ca2b5782a0b7345daab3c4ed2db72c91aa425d1658776c5a",
     "references/visual-templates.md": "c456c9ec6d7437e083ac1f308956548e31fbf93c354c0e53b2376b0be9a52c94",
-    "references/workshop-registry.md": "b38a1c1ae7915146883b30b617acf09e8f07ceb54424137a0a997b943b8a9edf",
+    "references/workshop-registry.md": "c7cb6b61b280c07b36ef0221bdbb1fcaac47537392154bba1535a76c30a4198e",
     "scripts/build_map_plate.py": "ddbe403e3349f52e8ea4c9ba799184a236a236f00e63276dc933004ff7bda160",
     "scripts/build_notebook_docx.py": "5749ff81c5564eede568c439625d6e84d73c204c071772f3c2b40f08ff3c7ea7",
     "scripts/check_plate.py": "71897c40cc388e4edab0988f4cf73056242e267956674971fc3ed3696aa05f0a",
@@ -149,6 +150,7 @@
     "scripts/render_plate.py": "aecdd5382b1a6df959dd6ce1f96bb4045d7f5bf966bb6aaebd74d216ab08cda0",
     "scripts/render_record.py": "c8d1bff2a6c8258bd6e41bf9503171622eccc07382ded4bf7fcab023a3712c35",
     "scripts/run_regression_tests.py": "0c21638edfcd54268570db1cbac0fe21cf641c000345b912314050de09592836",
+    "scripts/run_state.py": "fdb084b4324e458ba358f76143c7a6dbbd62e1c63c7afec63ec8e1481d973ac6",
     "scripts/test_build_map_plate.py": "29dc5482ea8701f7aeabdebec021594630fb9e6028ae31f8f66b48758211a297",
     "scripts/test_build_notebook_docx.py": "c8a004d4b579081dc65b8829b99e53715336421661348ec9e9229d242f29bd8b",
     "scripts/test_render_lesson_widget.py": "74aee482673eb84d232209eb25dd1cbf206e360239f7387c371cdf36adee9e8e",
@@ -157,6 +159,7 @@
     "scripts/test_render_options.py": "a61bb82bf536da9db75b424fb4e2f84e1ddfe8aecb0fe69931389b3587ad3a4f",
     "scripts/test_render_plate.py": "2ddd6a05e6115029575a3683f5b7c589630a68a3580c2abf8192ede1554f46c7",
     "scripts/test_render_record.py": "291be6d373365583940990a84a33ae04b0188c6bec18b998422f937538bfdff8",
+    "scripts/test_run_state.py": "404e2445e3e307dadec21a0b5a916459a0716c035102692acb13573069c5247d",
     "scripts/update_manifest.py": "91250dd8b923de5cc8c9655b483dd1a8f49f527cb237770f2f8ff0460de80b54",
     "scripts/update_metadata.py": "d32ababe0a821f7e23b8a40368bc81701c9da3a72c6c86f3b88b48788a957a68",
     "scripts/validate_content.py": "bde686fda755c3b5aade2f2ecce575c29d469fa9089e7dce69baed01198e4152",
@@ -233,6 +236,6 @@
     "F. Help me develop my project idea"
   ],
   "parent_release": "3.0.1",
-  "approved": "Tim Stock, 13 December 2026, 21:25, after a live project-chat lesson on 3.0.4 (card drawn in the main chat, division of labor correct, speed ok)",
-  "released": "2026-12-13"
+  "approved": null,
+  "released": "2026-12-24"
 }

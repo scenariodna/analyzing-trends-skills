@@ -2,6 +2,10 @@
 
 Package history for maintainers. Do not surface it in learner-facing output unless asked.
 
+## 3.1.5 (ChatGPT edition, reliability patch, 24 December 2026)
+
+Parent 3.1.4. Send, wait and retry rule only. Once Submit may have been pressed there is no automatic resend: silence, an empty chat after a reload, a sign-out, an error line or a missing prompt do not prove the run did not happen. A Copy button alone is no longer read as a finished reply. After eight waits (about five minutes) the chat stays open and the learner chooses to wait, resend once in a new chat, or paste. The rule is code in scripts/run_state.py. Lessons, maps, cards and method are unchanged.
+
 ## 3.1.4 (ChatGPT edition, 20 December 2026)
 
 The research record drew the Johari Window with Facade top right and Blind spot bottom left, and the markdown template had its axes swapped. Both now follow the canonical geometry, with axis labels: Arena top left, Blind spot top right, Facade bottom left, Unknown bottom right. Self is the subject of inquiry. New test_render_record.py.

@@ -83,9 +83,9 @@ Every prompt in **Your turn** comes with the choice to run it or paste it (SKILL
 
 **During the pass.**
 
-- Open the assistant's own page (addresses below) instead of going through the dashboard, then follow the agent-mode steps in `lesson-pack.md` (section 3): click Begin on a new chat, wait for the automatic "menu" message and its finished answer, paste the prompt once and submit, wait without reloading or leaving the page until the reply has stopped growing and shows its Copy or Retry controls, then read it once.
+- Open the assistant's own page (addresses below) instead of going through the dashboard, then follow the agent-mode steps in `lesson-pack.md` (section 3): click Begin on a new chat, wait for the automatic "menu" message and its finished answer, paste the prompt once and submit, wait without reloading or leaving the page until the reply has stopped growing, shows its Copy or Retry controls and runs to at least 200 characters (a Copy or Retry button on an empty, short or error message is not a finished reply), then read it once.
 - Do not search the page in natural language: the sidebar lists every past chat and floods the result. Take a screenshot only when a script reports a state it cannot read.
-- If the prompt does not appear as a new message, check the conversation before pasting again; never send it twice.
+- If the prompt does not appear as a new message after Submit, do not paste or submit it again (never send it twice): follow "After you press send" in `storyengine-browser-run.md` and `scripts/run_state.py`.
 - Read the complete reply, including tables, as the workshop output. Do not reprint it in the conversation; it stays in the learner's StoryEngine tab.
 - Run one pass only. Never choose one of the assistant's own menu options, never send a follow-up inside StoryEngine, never chain passes and never switch assistants without a new **run**.
 

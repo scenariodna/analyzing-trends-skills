@@ -63,10 +63,10 @@ Leave out empty lines. The learner's lines hold only the learner's words; this s
 await (async () => {
   const PROMPT = `PASTE THE APPROVED PROMPT HERE`;
   const sleep = ms => new Promise(r => setTimeout(r, ms));
-  if (document.querySelector('input[type=password]')) return { ok: false, step: 'sign-in page' };
-  if (/(^|; )__client_uat=0(;|$)/.test(document.cookie)) return { ok: false, step: 'signed out' };
   // Wait up to 10 seconds for the page to finish loading (a message box or a Begin chat button).
   for (let i = 0; i < 40 && !document.querySelector('textarea') && ![...document.querySelectorAll('button')].some(b => /^\s*begin( chat)?\s*$/i.test(b.textContent || '')); i++) await sleep(250);
+  if (document.querySelector('input[type=password]')) return { ok: false, dispatched: false, step: 'sign-in page' };
+  if (/(^|; )__client_uat=0(;|$)/.test(document.cookie)) return { ok: false, dispatched: false, step: 'signed out' };
   const begin = [...document.querySelectorAll('button')].find(b => /^\s*begin( chat)?\s*$/i.test(b.textContent || b.getAttribute('aria-label') || ''));
   if (begin) begin.click();
   for (let i = 0; i < 40 && !location.pathname.includes('/chat/'); i++) await sleep(250);
@@ -78,11 +78,11 @@ await (async () => {
   const counts = () => { const l = document.querySelector('[role=log]'); return l ? l.querySelectorAll('.is-user').length + ':' + l.querySelectorAll('.is-assistant').length : 'none'; };
   let prev = counts(), still = 0;
   for (let i = 0; i < 40 && still < 6; i++) { await sleep(500); const c = counts(); still = (c === prev && document.querySelector('textarea')) ? still + 1 : 0; prev = c; }
-  if (!document.querySelector('textarea')) return { ok: false, step: 'session not ready' };
+  if (!document.querySelector('textarea')) return { ok: false, dispatched: false, step: 'session not ready' };
   if (isMenuOnly()) {
     const done = () => { const a = [...(document.querySelector('[role=log]')?.querySelectorAll('.is-assistant') || [])].pop(); return a && [...a.querySelectorAll('button')].some(b => /copy|retry/i.test(b.textContent + (b.getAttribute('aria-label') || ''))) && !/Generating response|Composing answer/i.test(document.querySelector('[role=log]')?.innerText || ''); };
     for (let i = 0; i < 120 && !done(); i++) await sleep(500);
-    if (!done()) return { ok: false, step: 'assistant not responding' };
+    if (!done()) return { ok: false, dispatched: false, step: 'assistant not responding' };
     await sleep(1000);
   }
   const log = () => document.querySelector('[role=log]');
@@ -91,60 +91,80 @@ await (async () => {
   const lastUser = [...(log()?.querySelectorAll('.is-user') || [])].pop();
   if (lastUser && norm(lastUser.innerText) === norm(PROMPT)) {
     const after = [...(log()?.querySelectorAll('.is-user,.is-assistant') || [])].slice(-1)[0];
-    window.__seRun = { assistants0: (log()?.querySelectorAll('.is-assistant').length || 0) - (after && after.classList.contains('is-assistant') ? 1 : 0) };
-    return { ok: true, sent: false, step: 'already sent; wait for or read the reply instead' };
+    window.__seRun = { assistants0: (log()?.querySelectorAll('.is-assistant').length || 0) - (after && after.classList.contains('is-assistant') ? 1 : 0), waits: 0 };
+    return { ok: true, sent: false, dispatched: false, step: 'already sent; wait for or read the reply instead' };
   }
   const users0 = users();
-  window.__seRun = { assistants0: document.querySelector('[role=log]')?.querySelectorAll('.is-assistant').length || 0 };
+  let dispatched = false;
+  window.__seRun = { assistants0: document.querySelector('[role=log]')?.querySelectorAll('.is-assistant').length || 0, waits: 0 };
   for (let attempt = 1; attempt <= 3; attempt++) {
     const ta = document.querySelector('textarea');
     if (!ta) { await sleep(1500); continue; }
+    if (dispatched) break;
     Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set.call(ta, PROMPT);
     ta.dispatchEvent(new Event('input', { bubbles: true }));
     await sleep(400);
-    document.querySelector('button[aria-label="Submit"]')?.click();
+    const submit = document.querySelector('button[aria-label="Submit"]');
+    if (!submit) return { ok: false, dispatched: false, step: 'no Submit button; nothing was sent' };
+    dispatched = true;
+    submit.click();
     // Confirm by any sign that StoryEngine took the message: a new user message, the box cleared, or a reply starting.
     const took = () => users() > users0 || !(document.querySelector('textarea')?.value || '').trim() || /Generating response|Composing answer/i.test(log()?.innerText || '') || (log()?.querySelectorAll('.is-assistant').length || 0) > window.__seRun.assistants0;
-    for (let i = 0; i < 40; i++) { await sleep(250); if (took()) return { ok: true, sent: true, attempt }; }
-    return { ok: false, step: 'prompt not confirmed in the conversation' };
+    for (let i = 0; i < 40; i++) { await sleep(250); if (took()) return { ok: true, sent: true, dispatched: true, confirmed: true, attempt }; }
+    return { ok: false, dispatched: true, confirmed: false, step: 'prompt not confirmed: read the chat, do not send again' };
   }
-  return { ok: false, step: 'prompt not confirmed in the conversation' };
+  return { ok: false, dispatched, confirmed: false, step: dispatched ? 'prompt not confirmed: read the chat, do not send again' : 'session not ready' };
 })()
 ```
 
-4. Run the wait script. It checks the page every 2 seconds for up to 40 seconds and returns `done: true` once the newest reply has stopped growing and shows its Copy or Retry controls. When it returns `done: false`, run it again, up to eight times, with one short line to the learner after each ("StoryEngine is still writing, about 2,400 characters so far."). Since StoryEngine moved to GPT-6.2 a reply often starts only after about two minutes of silence: after the first minute, tell the learner once that StoryEngine takes about three minutes per run, and keep waiting. **Never reload, leave or close the StoryEngine tab while it is writing:** StoryEngine saves a new chat only when its first reply finishes, so a reload loses the run.
+4. Run the wait script. It checks the page every 2 seconds for up to 40 seconds and returns `state: complete` only once the newest reply has stopped growing, shows its Copy or Retry controls and has at least 200 characters (a Copy button on an empty or error message is not a finished reply). Otherwise run it again, up to eight times, with one short line to the learner after each ("StoryEngine is still writing, about 2,400 characters so far."). Since StoryEngine moved to GPT-6.2 a reply often starts only after about two minutes of silence: after the first minute, tell the learner once that StoryEngine takes about three minutes per run, and keep waiting. **Never reload, leave or close the StoryEngine tab while it is writing:** StoryEngine saves a new chat only when its first reply finishes, so a reload loses the run.
 
 ```js
 await (async () => {
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   const run = window.__seRun || { assistants0: 0 };
-  const end = Date.now() + 40000;
-  let last = -1, same = 0;
-  while (Date.now() < end) {
+  // A real reply runs to thousands of characters. Copy and Retry buttons also appear on empty, short and error
+  // messages, so they never prove a finished reply on their own.
+  const MIN_REPLY = 200;
+  const ERROR = /something went wrong|an error occurred|error generating|failed to (generate|respond|load|fetch)|network error|request failed|try again later/i;
+  const look = () => {
     const l = document.querySelector('[role=log]');
-    const msgs = l ? l.querySelectorAll('.is-assistant') : [];
-    const busy = l && /Generating response|Composing answer/i.test(l.innerText);
-    if (msgs.length > run.assistants0 && !busy) {
-      const m = msgs[msgs.length - 1];
-      const len = m.innerText.length;
-      const controls = [...m.querySelectorAll('button')].some(b => /copy|retry/i.test(b.textContent + (b.getAttribute('aria-label') || '')));
-      same = (len === last && controls) ? same + 1 : 0;
-      last = len;
-      if (same >= 2) return { done: true, chars: len };
-    }
+    const msgs = l ? [...l.querySelectorAll('.is-assistant')] : [];
+    const m = msgs.length > run.assistants0 ? msgs[msgs.length - 1] : null;
+    const text = m ? (m.innerText || '').trim() : '';
+    return {
+      busy: !!(l && /Generating response|Composing answer/i.test(l.innerText || '')),
+      chars: text.length,
+      controls: !!m && [...m.querySelectorAll('button')].some(b => /copy|retry/i.test((b.textContent || '') + (b.getAttribute('aria-label') || ''))),
+      error: text.length < 2000 && ERROR.test(text),
+      signedOut: /(^|; )__client_uat=0(;|$)/.test(document.cookie)
+    };
+  };
+  const end = Date.now() + 40000;
+  let last = -1, same = 0, o = look();
+  while (Date.now() < end) {
+    o = look();
+    same = (o.chars === last && !o.busy && o.controls) ? same + 1 : 0;
+    last = o.chars;
+    // A settled message under MIN_REPLY may be a placeholder: keep watching for the full 40 seconds.
+    if ((same >= 2 && o.chars >= MIN_REPLY) || o.signedOut || (o.error && !o.busy)) break;
     await sleep(2000);
   }
-  const l2 = document.querySelector('[role=log]');
-  const m2 = l2 ? [...l2.querySelectorAll('.is-assistant')] : [];
-  const writing = m2.length > run.assistants0 ? m2[m2.length - 1].innerText.length : 0;
-  const busy2 = l2 && /Generating response|Composing answer/i.test(l2.innerText);
-  return { done: false, chars: writing, writing: writing > 0, busy: !!busy2, signedOut: /(^|; )__client_uat=0(;|$)/.test(document.cookie) };
+  const settled = same >= 2;
+  const state = o.signedOut ? 'signed_out'
+    : (o.error && !o.busy) ? 'error'
+    : o.busy ? (o.chars ? 'partial' : 'pending')
+    : !settled ? (o.chars ? 'partial' : 'no_text')
+    : o.chars < MIN_REPLY ? 'short'
+    : 'complete';
+  run.waits = (run.waits || 0) + 1; window.__seRun = run;
+  return { state, done: state === 'complete', waits: run.waits, chars: o.chars, writing: o.chars > 0, busy: o.busy, signedOut: o.signedOut };
 })()
 ```
 
 5. Read the reply once with the page-text tool. Do not reprint it; it stays in the learner's tab. Leave the tab open.
 
-**When a script reports a problem.** Read `references/storyengine-browser-run.md` (shared with StoryEngine Integration) for the full handling. In short: "session not ready": the message box never appeared and nothing was sent, so reload the assistant page once and send again. "already sent": wait, then read. "prompt not confirmed": read the conversation first; if the prompt is not there, send once more, then stop. No reply started after six waits (about four minutes) with nothing generating: check sign-in, then send once more in a new chat; a second empty reply means stop. "signed out" or "sign-in page": a signed-out assistant page is blank, so open https://storyengine.scenariodna.com/ in the same browser and ask the learner to sign in there themselves, then reply **run** again. The built-in browser keeps its own sign-ins, separate from Chrome, so a learner's first run there usually needs this once. Before asking, check the browser's tab context: when the built-in browser's pane is hidden, ask the learner to bring it back in the Claude desktop app (Cmd+Shift+B on Mac, Ctrl+Shift+B on Windows) first. Never type a password or code. When a run cannot finish, the reply is **I could not finish this run.** [One line on why.] Your work is not lost. Then Your turn with the same prompt and the paste sentence only.
+**When a script reports a problem.** Read `references/storyengine-browser-run.md` (shared with StoryEngine Integration) for the full handling. In short: nothing was sent when the send script reports `dispatched: false` (session not ready: reload the assistant page once and send once; signed out: see below; assistant not responding: keep the prompt and offer to try later). After an attempted send, follow "After you press send" in `storyengine-browser-run.md` and `scripts/run_state.py`: no automatic resend once Submit may have been pressed (silence, an empty chat after a reload, a sign-out, an error line or a Copy button prove nothing); wait at most eight times (about five minutes); then keep the chat and its link and let the person choose to wait, resend once in a new chat, or paste it themselves. "signed out" or "sign-in page": a signed-out assistant page is blank, so open https://storyengine.scenariodna.com/ in the same browser and ask the learner to sign in there themselves, then reply **run** again. The built-in browser keeps its own sign-ins, separate from Chrome, so a learner's first run there usually needs this once. Before asking, check the browser's tab context: when the built-in browser's pane is hidden, ask the learner to bring it back in the Claude desktop app (Cmd+Shift+B on Mac, Ctrl+Shift+B on Windows) first. Never type a password or code. When a run cannot finish, the reply is **I could not finish this run.** [One line on why.] Your work is not lost. Then Your turn with the same prompt and the paste sentence only.
 
 ## 4. The lesson
 

@@ -206,10 +206,13 @@ def main() -> None:
         fails.append("course-map.md is missing the option-card groupings")
     if "## StoryEngine menus (for Other directions)" not in text("references/course-map.md"):
         fails.append("course-map.md is missing the StoryEngine menus section")
-    for must in ("gpt5/cultural-intel-primer", "Begin chat", "Q&A chat bubble", "its element reference",
+    for must in ("gpt5/cultural-intel-primer", "Begin chat", "Q&A chat bubble", "do not enter or submit the prompt again by any means",
                  "carry each other's module numbers"):
         if must not in reg:
             fails.append(f"workshop-registry.md is missing: {must}")
+    for never in ("fall back once to the form tool", "found by its element reference"):  # a second Submit after an unconfirmed send
+        if never in reg:
+            fails.append(f"workshop-registry.md still allows a second send: {never}")
     pack = text("references/lesson-pack.md")
     for must in ("## Step budget", "button[aria-label=\"Submit\"]", "[role=log]", ".is-user", ".is-assistant",
                  "render_lesson_widget.py", "grep -A5", "The evidence line", "Your StoryEngine run is back"):

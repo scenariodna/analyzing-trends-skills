@@ -1,6 +1,6 @@
 interface:
   display_name: "StoryEngine Workshop"
-  short_description: "StoryEngine Workshop 3.1.4 (ChatGPT edition): Analyzing Trends lessons from StoryEngine runs"
+  short_description: "StoryEngine Workshop 3.1.5 (ChatGPT edition): Analyzing Trends lessons from StoryEngine runs"
   icon_small: "./assets/icon.svg"
   icon_large: "./assets/icon.svg"
 policy:

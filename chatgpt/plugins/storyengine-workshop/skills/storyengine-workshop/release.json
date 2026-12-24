@@ -1,9 +1,9 @@
 {
   "name": "storyengine-workshop",
-  "version": "3.1.4",
-  "package_id": "storyengine-workshop-3.1.4-chatgpt",
-  "archive_name": "storyengine-workshop-3.1.4-chatgpt.zip",
-  "status": "released 20 December 2026",
+  "version": "3.1.5",
+  "package_id": "storyengine-workshop-3.1.5-chatgpt",
+  "archive_name": "storyengine-workshop-3.1.5-chatgpt.zip",
+  "status": "reliability patch 3.1.5 (24 December 2026)",
   "hosts": [
     "chatgpt"
   ],
@@ -34,6 +34,7 @@
   "gateway_url": "https://storyengine.scenariodna.com/",
   "interaction_default": "manual",
   "changes": [
+    "3.1.5 ChatGPT edition (24 December 2026), reliability patch on 3.1.4, no change to the reply, lesson, maps or method: (1) Send, wait and retry rule, one copy in every package (tools/sync_run_rule.py): once Submit may have been pressed there is no automatic resend, because silence, an empty chat after a reload, a sign-out, an error line or a missing prompt do not prove StoryEngine did not run it; a resend happens only when the send script reports dispatched: false or when the person chooses it after being told it may start a second run. The wait script reports a state (complete, partial, pending, no_text, short, error, signed_out) and a Copy or Retry button alone is no longer read as a finished reply. Waiting is bounded at eight waits (about five minutes), then the chat and its link are kept and the person chooses: wait, resend once in a new chat, or paste. New scripts/run_state.py holds the rule as code, with scripts/test_run_state.py.",
     "3.1.4 ChatGPT edition (20 December 2026): Johari Window geometry corrected in the shared render_record.py and research-record.md (TL Arena, TR Blind spot, BL Facade, BR Unknown, with axis labels); self is the subject of inquiry. New scripts/test_render_record.py.",
     "3.1.3 ChatGPT edition (20 December 2026): SKILL.md tells shell-reading hosts such as Codex to read lesson-pack.md and paths.md whole, use the lesson's own headings and table shapes, and never let style preferences or memories drop or reshape a part (after Integration 1.5.2 drifted in Codex). Method unchanged.",
     "3.1.2 ChatGPT edition (20 December 2026): label fix only. release.json status read \"test build 14 December 2026\"; it now reads released 20 December 2026. Instructions unchanged from 3.1.1.",
@@ -83,8 +84,8 @@
     "ChatGPT GPTs are maintained separately; parity notes are in references/release-notes.md."
   ],
   "files": {
-    "SKILL.md": "f35ed1ed77aa7092c7e0e01c0a683d04f3e5bbf3f66099c553893d9e075015a8",
-    "agents/openai.yaml": "e4386cfce219855c24bc2ad49b654b0f94539c95d8617d26a6f85e1deb66ee25",
+    "SKILL.md": "cdb47ebe8d6835cba8b888662c0b0a3ab73deb10c95fe99140539f24cfd405a6",
+    "agents/openai.yaml": "192f8fc821845b7f524971fcca08234545cc69667f5049206dd7bb5bd9ec118b",
     "assets/icon.svg": "e9301497fa98ef56aaca7ede0857b9a18dc06c34040f0679c609a6bf49b1d38b",
     "assets/one-sheet/futures-layout-reference.png": "224efc7f3759a97c359cbf6d185d28f636087b7bf3584e0a4876d96500af4256",
     "assets/one-sheet/gold-standard-one-sheet.png": "0ebd71851ad3009552304d0e43bcf3a8b58752ab0593a44b68506dd6512ba3bc",
@@ -107,7 +108,7 @@
     "references/course-map.md": "ceb686032d50e7dbd846c1280d9a7506ff25bb865f1d4c5cbf27f93c39db5584",
     "references/hosts-and-rendering.md": "ec79aeaf2eeb39aa9a4d17c3abb7448d64a8b5299abedfdb6f2232598d2f07d5",
     "references/learning-checks.md": "8c152c179b8b73e515e8e952e085730f94e25e0a384840277652ea776946ca00",
-    "references/lesson-pack.md": "be645d4f5e37c512ff8542c6675c0191568f9af0722481094bdb7d5da7810e95",
+    "references/lesson-pack.md": "6d598f2e1e4d05ea1f93f019922bfa6015a88dbdd8384864b4c93132e3dfec12",
     "references/map-geometry-standards.md": "4b2877673d97e9c8590a5ebedd5d1a338f4f65fcfc8abc957d3a6e54f05de713",
     "references/one-sheet/exercise-standards.md": "ef696df6a04f58042309a555a2fb63fd62da80ed02b41a8eea606cd6793c296b",
     "references/one-sheet/johari-contrarian-layout.md": "9ab70f236da7f497ca71edcd54b92164f89ba673735cbf2b31cc7c8fa1f199d2",
@@ -130,17 +131,17 @@
     "references/project/source-documents/final-project-template-spring-2026.pdf": "138d18999ea04132077a48711756f2c0eb10892e366dfee7e8810e163431acf2",
     "references/project/stages.md": "5783d62cd21092f25f297d9b0cfb47cce30550835407fa4b66bd7f607e4bdc95",
     "references/project/storyengine-in-the-project.md": "6da432c2106d5b1f39558a2ef4d1dd0cf1f674b8283a2dc57254f243e3e2ba3c",
-    "references/provenance.md": "c5a64f66af578edfaa622b86c10f8062fe90a0fd9fc9f19fd0404e04a4d02942",
+    "references/provenance.md": "48d1a701aa3087b146c972572a0cd592c7e05c671ccfcd1fc6b321d9ee5ad371",
     "references/quick-start.md": "7860229b086515b2faad90953df854c7ae84f39d0d2c905b82ca893717ae7850",
-    "references/release-notes.md": "bb1f6fe10aa21089e7ae03b3851f683db3c9ce01562d8f05b6b6be56d8407f47",
+    "references/release-notes.md": "f6b8c62f6f027c3acee1f3d01212a6bb893deecdfea6699cf1efb727889efd71",
     "references/research-notebook.md": "5de6769e884a2ab6545c4d8b1726f5de55b58166c83bddb2577a77418ad3e274",
     "references/research-record.md": "67cbc1a1aba13bdd773ab2c244a9faba5ff73149c4df2a6f1685d306418f18c3",
-    "references/storyengine-browser-run.md": "3ef9b9ca3c6b8d10a15ee629a9ddecd5cae395969bdda9a985c928ce329e93f3",
+    "references/storyengine-browser-run.md": "eb1aa7daa099d4b21c67ee68fa12ef19261df1af57e5359769b7a16d6e6b2fc7",
     "references/structural-pressure-test.md": "535b94046ccf79b5fc1ee3afab2b6bfb5458658f84d4efde2ec631150a72801b",
     "references/technique-learning-map.md": "9a1c6bfee7b8f10e3bed596b4397558b8c5d7904efb50e3f787de2c9a2fe0ca0",
     "references/technique-tables.md": "6e8a36e7d4fb2114a842e54176a6bd6f750a44bd4e4982bb1530a8f482dadf2b",
     "references/visual-templates.md": "f16dd8632d5bc535ed5ab9b39986d2f6fdf418d3b7f77ff623117d380bf87b34",
-    "references/workshop-registry.md": "1586f76f3fcb3a0df4bcf43ae93aaa1f3960f5338fcfb155acf045785e2b74ff",
+    "references/workshop-registry.md": "62e7dd88934640f88fb922313989083e66c73a672738e643464a5f60ece40188",
     "scripts/build_map_plate.py": "ddbe403e3349f52e8ea4c9ba799184a236a236f00e63276dc933004ff7bda160",
     "scripts/build_notebook_docx.py": "5749ff81c5564eede568c439625d6e84d73c204c071772f3c2b40f08ff3c7ea7",
     "scripts/check_plate.py": "71897c40cc388e4edab0988f4cf73056242e267956674971fc3ed3696aa05f0a",
@@ -153,6 +154,7 @@
     "scripts/render_plate.py": "aecdd5382b1a6df959dd6ce1f96bb4045d7f5bf966bb6aaebd74d216ab08cda0",
     "scripts/render_record.py": "c8d1bff2a6c8258bd6e41bf9503171622eccc07382ded4bf7fcab023a3712c35",
     "scripts/run_regression_tests.py": "0c21638edfcd54268570db1cbac0fe21cf641c000345b912314050de09592836",
+    "scripts/run_state.py": "fdb084b4324e458ba358f76143c7a6dbbd62e1c63c7afec63ec8e1481d973ac6",
     "scripts/test_build_map_plate.py": "29dc5482ea8701f7aeabdebec021594630fb9e6028ae31f8f66b48758211a297",
     "scripts/test_build_notebook_docx.py": "c8a004d4b579081dc65b8829b99e53715336421661348ec9e9229d242f29bd8b",
     "scripts/test_render_lesson_widget.py": "74aee482673eb84d232209eb25dd1cbf206e360239f7387c371cdf36adee9e8e",
@@ -160,13 +162,14 @@
     "scripts/test_render_map_table.py": "7875b1fc85608f786985c559f69ef0bffed9725d87b740ead5d35f7ebb29f54d",
     "scripts/test_render_options.py": "a61bb82bf536da9db75b424fb4e2f84e1ddfe8aecb0fe69931389b3587ad3a4f",
     "scripts/test_render_plate.py": "2ddd6a05e6115029575a3683f5b7c589630a68a3580c2abf8192ede1554f46c7",
+    "scripts/test_render_record.py": "291be6d373365583940990a84a33ae04b0188c6bec18b998422f937538bfdff8",
+    "scripts/test_run_state.py": "404e2445e3e307dadec21a0b5a916459a0716c035102692acb13573069c5247d",
     "scripts/update_manifest.py": "91250dd8b923de5cc8c9655b483dd1a8f49f527cb237770f2f8ff0460de80b54",
     "scripts/update_metadata.py": "d32ababe0a821f7e23b8a40368bc81701c9da3a72c6c86f3b88b48788a957a68",
     "scripts/validate_content.py": "bde686fda755c3b5aade2f2ecce575c29d469fa9089e7dce69baed01198e4152",
     "scripts/validate_johari_visual.py": "d0d21fcad8038387d9694ddea85fd6c0c1d4eb2fabff2f2b1730d702361c6cc7",
     "scripts/validate_visual_lock.py": "a661f055829f13e148ff5f0aa19f11dd6d24d8a72436fe9b75ef7ea87565920f",
-    "scripts/verify_metadata_only_edit.py": "bdeb09d8060619199031d80bac87df901f396e685e0e8e4b1243609895237128",
-    "scripts/test_render_record.py": "291be6d373365583940990a84a33ae04b0188c6bec18b998422f937538bfdff8"
+    "scripts/verify_metadata_only_edit.py": "bdeb09d8060619199031d80bac87df901f396e685e0e8e4b1243609895237128"
   },
   "course_map": {
     "file": "references/course-map.md",
@@ -237,7 +240,7 @@
     "F. Help me develop my project idea"
   ],
   "parent_release": "3.0.1",
-  "approved": "Tim Stock, 20 December 2026, 11:06 a.m. ET (\"yes\")",
-  "released": "2026-12-20",
+  "approved": null,
+  "released": "2026-12-24",
   "host_package": "chatgpt"
 }
