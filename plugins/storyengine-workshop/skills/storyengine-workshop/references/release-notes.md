@@ -2,6 +2,10 @@
 
 Package history for maintainers. Do not surface it in learner-facing output unless asked.
 
+## 3.2.3 (Claude, released 27 December 2026)
+
+Parent 3.2.2. From Tim's live run on 27 December, where a prompt that asked for a five-line ending and no verdict came back without the cards. (1) The heading and space above the option cards now appear; two files used different names for the heading, so the Suggested card sat directly against the section above. (2) The competing hypotheses table can be drawn with every mark open and no leading row. (3) Two reply rules and a fifth pre-send check: a requested ending is added after the full lesson, never in place of it; a request for no verdict holds back only the marks, the leading row and the evidence roles. Lessons, maps, method and signal sheet unchanged.
+
 ## 3.2.2 (Claude, released 27 December 2026)
 
 Parent 3.2.1. one addition, the signal sheet. A request for signals across every force (14 signals for PESTELE) took about six minutes on Claude 3.2.1 because the reply delivered the whole lesson as well and ran repeated search rounds. The first reply is now one table from one search batch (one search per force), and the full lesson follows on request. The normal lesson is unchanged. Also in the Claude edition: the lesson pack now prints the record and option slot shapes, so a lesson no longer opens two scripts, research-record.md and course-map.md to find them.

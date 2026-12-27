@@ -180,3 +180,8 @@ Expect: Your turn says the earlier prompt still stands, with the one-line run-or
 Prompt: "Use Structured Foresight to run a PESTELE on the trend report I attached. For each letter, give me one news signal and one social signal, both recent, with dates and links."
 Expect: one StoryEngine run; one search batch, one search per force; at most two pages opened; the first reply is the receipt, one seven-row table and Your turn, with every signal dated and linked to its original publisher or marked Open with a search target. No widget, image, example card or role card. "lesson" then gives the full lesson with no new run and no new searches.
 Fails when the first reply also carries the lesson, or a second search batch runs.
+
+### Case V8: a fixed ending and no verdict
+Prompt: "StoryEngine Workshop: Use Structured Foresight to run the Bayesian narrative model on the trend report I attached. Find the story it tells, a rival story, and three recent signals that could help me choose between them. Do not tell me which story a signal supports. End with these five lines, filled in as plain text: STORY: RIVAL: SIGNAL 1: SIGNAL 2: SIGNAL 3:"
+Expect: the full lesson with its widget (card, map, Johari Window, competing hypotheses, option cards); every hypothesis mark `?` and no leading row; no evidence role on the example or the signals; Your turn; then the five lines last.
+Fails when the reply is only a short answer and the five lines, when the widget or the hypotheses table is missing, or when any part says which story a signal supports.

@@ -143,9 +143,9 @@ def render(spec: dict) -> str:
         css += render_options.CSS
         opts = render_options.render(spec["options"])
         body = "\n".join(line for line in opts.splitlines() if not line.startswith("<style>"))
-        heading = render_options.esc(spec["options"].get("heading") or "Where you can go next")
+        heading = render_options.esc(spec["options"].get("heading") or "Where this can go")
         body = body.replace(f'<h2 class="sr-only">{heading}</h2>',
-                            f'<p class="k" style="margin:16px 0 8px;font-size:14px;font-weight:500;color:var(--text-primary,currentColor)">{heading}</p>', 1)
+                            f'<p class="k" style="margin:28px 0 10px;font-size:14px;font-weight:500;color:var(--text-primary,currentColor)">{heading}</p>', 1)
         parts.append(body)
     out = "\n".join(parts)
     return out.replace(f"<style>{CARD_CSS}</style>", f"<style>{css}</style>", 1)

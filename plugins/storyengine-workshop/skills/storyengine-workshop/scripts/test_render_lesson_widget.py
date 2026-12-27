@@ -61,6 +61,11 @@ def main() -> None:
     allw = w.render({"card": CARD, "record": rec, "options": opts})
     assert allw.count("<style>") == 1, "record and cards share the one style block"
     assert allw.index("Your research record") < allw.index("Suggested"), "record before the cards"
+    for spec, head in ((opts, "Where this can go"), ({**opts, "heading": "Next steps"}, "Next steps")):
+        shown = w.render({"card": CARD, "record": rec, "options": spec})
+        assert f'margin:28px 0 10px;font-size:14px;font-weight:500;color:var(--text-primary,currentColor)">{head}</p>' in shown, \
+            "the option cards need their visible heading and the space above it"
+        assert f'<h2 class="sr-only">{head}</h2>' not in shown, "the hidden heading is replaced, not kept"
     assert "(your prior)" in allw and "Self: museums" in allw and "Grows: Culture Map" in allw
     bad = dict(rec); bad["hypotheses"] = [dict(rec["hypotheses"][1]), dict(rec["hypotheses"][0])]
     try:

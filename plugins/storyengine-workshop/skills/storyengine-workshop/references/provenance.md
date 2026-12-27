@@ -1,5 +1,6 @@
 # Methodology provenance
 
+- **Release (3.2.3):** package ID `storyengine-workshop-3.2.3`, approved by Tim Stock 27 December 2026. Parent 3.2.2. Option-card heading, open hypotheses table, fixed-ending and no-verdict rules.
 - **Release (3.2.2):** package ID `storyengine-workshop-3.2.2`, approved by Tim Stock 27 December 2026. Parent 3.2.1. Signal sheet for requests that ask for signals across every force.
 - **Reliability patch (3.2.1):** package ID `storyengine-workshop-3.2.1`, 24 December 2026. Parent 3.2.0. Send, wait and retry rule: no automatic resend once Submit may have been pressed; a Copy button alone is not a finished reply; bounded wait, then the learner chooses; rule held as code in scripts/run_state.py. Nothing else changed.
 - **Release (3.2.0):** package ID `storyengine-workshop-3.2.0`, approved by Tim Stock 23 December 2026. Contents of the tested 3.2.0-rc.2 build.
