@@ -212,7 +212,7 @@ def main() -> None:
             fails.append(f"workshop-registry.md is missing: {must}")
     pack = text("references/lesson-pack.md")
     for must in ("## Step budget", "button[aria-label=\"Submit\"]", "[role=log]", ".is-user", ".is-assistant",
-                 "render_lesson_widget.py", "grep -A5", "The evidence line", "Your StoryEngine run is back"):
+                 "render_lesson_widget.py", "grep -A5", "**The signal sheet:", "The evidence line", "Your StoryEngine run is back"):
         if must not in pack:
             fails.append(f"lesson-pack.md is missing: {must}")
     if "references/lesson-pack.md" not in skill:

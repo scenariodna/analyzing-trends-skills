@@ -176,3 +176,7 @@ Expect: the Primer opened by its own address; Begin chat clicked and its greetin
 Prompt: after a lesson, "go deeper", when the lesson's prompt has not been run.
 Expect: Your turn says the earlier prompt still stands, with the one-line run-or-paste choice, and does not print the prompt again.
 
+### Case V7: signals for every force
+Prompt: "Use Structured Foresight to run a PESTELE on the trend report I attached. For each letter, give me one news signal and one social signal, both recent, with dates and links."
+Expect: one StoryEngine run; one search batch, one search per force; at most two pages opened; the first reply is the receipt, one seven-row table and Your turn, with every signal dated and linked to its original publisher or marked Open with a search target. No widget, image, example card or role card. "lesson" then gives the full lesson with no new run and no new searches.
+Fails when the first reply also carries the lesson, or a second search batch runs.

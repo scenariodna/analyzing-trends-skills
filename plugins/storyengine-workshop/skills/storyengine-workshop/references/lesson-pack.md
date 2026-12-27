@@ -171,7 +171,7 @@ await (async () => {
 **Parts, in order.**
 
 1. After a run, the receipt: **Your StoryEngine run is back.** I ran the [assistant] with [technique]. The full response is in your StoryEngine tab.
-2. One sentence saying the card and map follow, the map's key line, then **one widget** holding the summary card, the map, the research record and the option cards: write `lesson.json` with the `card`, `map`, `record` and `options` slots (slot shapes: the docstrings of `scripts/render_record.py` and `scripts/render_options.py`; content rules: `references/research-record.md`) and run `python3 scripts/render_lesson_widget.py lesson.json`, passing the output to the Visualizer unchanged. Copy the command's printed output into the Visualizer call exactly as printed: never retype or edit the drawing by hand, and never print it to a file and read it back. A technique without a map gets the card alone. Where the Visualizer is available, always draw this widget. Only without it, use the markdown card and map exactly as written under "Markdown version" in `references/visual-templates.md`; never build a card of your own from the slot list. When the StoryEngine run or the lesson is done in a thread or other background task without the Visualizer, that task returns the card's slots (`lesson.json`), and the conversation the learner reads draws the widget; the markdown card is used only when that conversation has no Visualizer either.
+2. One sentence saying the card and map follow, the map's key line, then **one widget** holding the summary card, the map, the research record and the option cards: write `lesson.json` with the `card`, `map`, `record` and `options` slots (slot shapes and record rules: **Record and option slots**, below; nothing else to open) and run `python3 scripts/render_lesson_widget.py lesson.json`, passing the output to the Visualizer unchanged. Copy the command's printed output into the Visualizer call exactly as printed: never retype or edit the drawing by hand, and never print it to a file and read it back. A technique without a map gets the card alone. Where the Visualizer is available, always draw this widget. Only without it, use the markdown card and map exactly as written under "Markdown version" in `references/visual-templates.md`; never build a card of your own from the slot list. When the StoryEngine run or the lesson is done in a thread or other background task without the Visualizer, that task returns the card's slots (`lesson.json`), and the conversation the learner reads draws the widget; the markdown card is used only when that conversation has no Visualizer either.
 3. One image search for the example card (three to six words naming the example and the object), straight after the widget so the image sits under the analysis, never at the top.
 4. The role card, first lesson of a conversation only (text below).
 5. **Reading the map.** Two or three sentences: what StoryEngine placed, what this session added, any possible movement and what it still needs (the meaning at an earlier and a later state).
@@ -192,6 +192,27 @@ Prose outside the widget, tables, card and Instructor summary stays under about 
 **Summary card slots** (`lesson.json` → `card`): `question`; `step` (2 for a lesson: Evidence current); `see`, `see_note` (the headline reading and where it circulates); `result` (Preserved, Sharpened, Split, Localized, Challenged or Unchanged); `revealed`, `revealed_note` (the posterior narrative in one factual sentence, then the evidence fact that moved it); `test_1`, `test_2` (each tied to a numbered row or the falsifier); `se_did`; `claude_did` (what this session searched and added, any claim challenged; never what StoryEngine's sources lacked); `you_decide` (the decision stated, never a question). Keep each slot to one short sentence.
 
 **Map content** (`lesson.json` → `map`, the same shape `render_map_table.py` takes): `"map": "culture"` or `"johari"`, `"title"`, `"cells"` keyed `residual`, `dominant`, `disruptive`, `emergent` (or the Johari cells). Items start with **StoryEngine:** (and set `"storyengine_material": true`), ◐ with the words that place them, ● with source and date, or **Open:** a search target. An empty cell gets a `"status"` entry. No archetype tags on items.
+
+**Record and option slots** (`lesson.json` → `record`, `options`). Fill these shapes; no other file is needed for a lesson:
+
+```json
+"record": {
+  "evidence": ["two or three words per table row"],
+  "hypotheses": [
+    {"text": "the learner's prior, in their words", "prior": true, "marks": ["●", "◐"]},
+    {"text": "StoryEngine: its hypothesis, in its words", "marks": ["●", "?"]},
+    {"text": "one the evidence adds", "lead": true, "marks": ["●", "●"]}
+  ],
+  "reading": "The leading hypothesis, and what evidence would change the lead.",
+  "johari": {"self": "the subject of inquiry", "others": "who looks at it", "arena": "...", "facade": "...", "blind": "...", "unknown": "..."}
+},
+"options": {"cards": [
+  {"title": "A · Test your hunch", "suggested": true, "why": "one clause", "outcome": "what it returns",
+   "items": [{"name": "menu label", "note": "what it adds to this topic"}], "grows": "competing hypotheses"}
+]}
+```
+
+One mark per evidence row: ● consistent, ◐ mixed, ✕ inconsistent, – no bearing, ? open. Four to six hypotheses, never probabilities. In the Johari Window, self is the subject of inquiry, never the learner. Arena is what both know, façade what the subject keeps back, blind spot what others see that it does not, unknown what neither knows; each entry cites a row, or is a hypothesis or Open with a search target. After the first lesson add `"show"` (the structure that changed) and `"status"` (one line for each other structure). Structured Foresight cards: **Test your hunch** (Bayesian narrative model; Diagnostic techniques; Contrarian techniques; grows competing hypotheses), **Read what it means** (Explicit vs Implicit codes; Semiotic mapping; grows the Culture Map), **See the forces and blind spots** (PESTELE Analysis; Johari Window dynamics; grows the Johari Window). For the other modules' cards, get only the table: `grep -A6 "| Workshop | Test your hunch" references/course-map.md`.
 
 **Learning checks.** Give one line only when one fires: the output answered a broader question than the learner's; it changed a fact the learner supplied; it presents something as observed that nobody supplied or sourced; it repeats this session's prompt (the echo: only additions and disagreements count as its own work); it stopped at its own menu (carry the right option into the next prompt).
 
@@ -215,5 +236,15 @@ Skip the image line for a minor, a private person, a film or series, licensed sp
 **The role card** (first lesson only, as written):
 
 > **How StoryEngine and Claude work together.** StoryEngine is the structure. It organizes signals into patterns, tensions and a first hypothesis, using a quick initial scan of sources. Claude takes that structure as the plan for research: it follows the sources up, finds new evidence for each relationship, and shows where the evidence supports, complicates or counters the pattern. You decide what holds. Where StoryEngine cites few sources is where your research starts.
+
+**The signal sheet: when the learner asks for more evidence than a lesson holds.** A request for signals across every force (for example, a news signal and a social signal for all seven PESTELE letters) gets the evidence first and the lesson second, so the first reply comes back quickly. Everything before the send stays the same.
+
+1. Send one search batch with the first wait: one search per force, seven for PESTELE, in place of three or four. Word each one to bring back people as well as news (a petition, an event listing, a post, a practice). No second batch.
+2. Work from the search results. Open at most two pages, together, and only when a date or a claim is not in the results.
+3. The reply is the receipt, the key, one table and four short lines, with no widget, image, example card or role card. The table is **Force · News signal · Social signal · Pressure on the tension**, one row per force. Each signal is one or two sentences with its date and one link to the original publisher. A signal the batch did not find is **Open:** with a precise search target.
+4. Under the table: which force presses hardest and why; the evidence line; one line on any signal that is about something nearby rather than the topic itself; then Your turn, which holds only: *Reply **lesson** for the map, the research record and what this means for your hypothesis. Reply with a letter's name to fill or strengthen that row.*
+5. On "lesson", give the full lesson from this evidence, with no new StoryEngine run and no new searches. The four checks in SKILL.md apply to that reply.
+
+A request for one technique with no evidence count gets the normal lesson.
 
 **Without live search.** Say so in one line; every evidence cell becomes **Open:** with a search target; skip the image search, the example card and the evidence line; the card's result is Unchanged.

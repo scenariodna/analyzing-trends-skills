@@ -1,5 +1,6 @@
 # Methodology provenance
 
+- **Release (3.1.6):** package ID `storyengine-workshop-3.1.6-chatgpt`, approved by Tim Stock 27 December 2026. Parent 3.1.5. Signal sheet for requests that ask for signals across every force.
 - **Reliability patch (3.1.5):** package ID `storyengine-workshop-3.1.5-chatgpt`, 24 December 2026. Parent 3.1.4. Send, wait and retry rule: no automatic resend once Submit may have been pressed; a Copy button alone is not a finished reply; bounded wait, then the learner chooses; rule held as code in scripts/run_state.py. Nothing else changed.
 - **ChatGPT edition (3.1.4):** package ID `storyengine-workshop-3.1.4-chatgpt`, 20 December 2026. Johari Window geometry corrected in the shared render_record.py and research-record.md (TL Arena, TR Blind spot, BL Facade, BR Unknown, with axis labels).
 - **ChatGPT edition (3.1.3):** package ID `storyengine-workshop-3.1.3-chatgpt`, released 20 December 2026. SKILL.md tells shell-reading hosts such as Codex to read lesson-pack.md and paths.md whole and says style preferences never drop or reshape a lesson part, after Integration drifted in Codex.

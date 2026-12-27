@@ -2,6 +2,10 @@
 
 Package history for maintainers. Do not surface it in learner-facing output unless asked.
 
+## 3.2.2 (Claude, released 27 December 2026)
+
+Parent 3.2.1. one addition, the signal sheet. A request for signals across every force (14 signals for PESTELE) took about six minutes on Claude 3.2.1 because the reply delivered the whole lesson as well and ran repeated search rounds. The first reply is now one table from one search batch (one search per force), and the full lesson follows on request. The normal lesson is unchanged. Also in the Claude edition: the lesson pack now prints the record and option slot shapes, so a lesson no longer opens two scripts, research-record.md and course-map.md to find them.
+
 ## 3.2.1 (Claude, reliability patch, 24 December 2026)
 
 Parent 3.2.0. Send, wait and retry rule only. Once Submit may have been pressed there is no automatic resend: silence, an empty chat after a reload, a sign-out, an error line or a missing prompt do not prove the run did not happen. A Copy button alone is no longer read as a finished reply. After eight waits (about five minutes) the chat stays open and the learner chooses to wait, resend once in a new chat, or paste. The rule is code in scripts/run_state.py. Lessons, maps, cards and method are unchanged.

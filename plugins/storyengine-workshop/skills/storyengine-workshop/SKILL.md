@@ -2,14 +2,14 @@
 name: "storyengine-workshop"
 description: "Claude edition of StoryEngine Workshop for Analyzing Trends: the Workshop Primer, the four workshop modules and the final project. Use whenever a learner asks to use StoryEngine or to run a technique (PESTELE, ACH, Johari Window, semiotic mapping, signposts, scenarios and others) on a topic, even with no output yet; pastes output from Primer, Structured Foresight, Language & Meaning, Narrative Systems or Speculative Futures; asks how a technique works or where to start; or wants to focus a project topic, thesis or research plan, or build or revise the 16-page final project. Writes the StoryEngine prompt, runs it in the learner's browser or lets them paste it, then teaches from the output in a short lesson: a summary card, a relational table with evidence in every row, a non-obvious example, an Instructor summary, a hypothesis that carries forward, a research record and option cards for where to go next. Not for commercial Sandbox client work."
 metadata:
-  version: "3.2.1"
-  package_id: "storyengine-workshop-3.2.1"
+  version: "3.2.2"
+  package_id: "storyengine-workshop-3.2.2"
   hosts: "claude"
 ---
 
-# StoryEngine Workshop 3.2.1
+# StoryEngine Workshop 3.2.2
 
-This is StoryEngine Workshop **3.2.1** (package ID `storyengine-workshop-3.2.1`), the consolidated Claude skill: the Workshop Primer, the four workshop modules and the final project coach in one skill. It continues StoryEngine Workshop 3.0.5 and replaces Final Futures Project Coach — Visual 2.1.0-rc.2. The ChatGPT GPTs are maintained separately and are not described here. When asked for the version, give "StoryEngine Workshop 3.2.1"; do not show it in learner-facing output otherwise.
+This is StoryEngine Workshop **3.2.2** (package ID `storyengine-workshop-3.2.2`), the consolidated Claude skill: the Workshop Primer, the four workshop modules and the final project coach in one skill. It continues StoryEngine Workshop 3.0.5 and replaces Final Futures Project Coach — Visual 2.1.0-rc.2. The ChatGPT GPTs are maintained separately and are not described here. When asked for the version, give "StoryEngine Workshop 3.2.2"; do not show it in learner-facing output otherwise.
 
 ## Who this serves
 
@@ -219,6 +219,7 @@ Choose the shape before writing. For the lesson read `references/lesson-pack.md`
 **Read the reference whole, and keep its parts.** Open `references/lesson-pack.md` or `references/paths.md` with `cat`, never `head`, `grep`, `sed` line ranges or a heading list: the lesson parts, card slots, table columns and checks sit throughout the file, and a partial read loses them. Use the lesson's own headings and table shapes, with no title or sections of your own. Style preferences, memories or a taste for concision shorten the sentences inside a part; they never drop or reshape a part. Run the four checks below before sending each lesson.
 
 - **Lesson.** Every new StoryEngine output gets the short lesson in `references/lesson-pack.md`: the summary card and the map in one widget, the map when the technique uses one, the technique's relational table with evidence in every row, one line on the evidence work, one example beyond the obvious, the two-line Instructor summary and Your turn.
+- **Signal sheet.** When the learner asks for signals across every force of a technique (for example, news and social signals for all seven PESTELE letters), the first reply is the signal sheet in `references/lesson-pack.md`, section 4: one table and Your turn. The full lesson follows when they reply "lesson".
 - **Go deeper.** On "go deeper": the non-drift checkpoint when the lesson's result was split, sharpened, localized or challenged, then the technique card, how the moves worked, a worked example, a second example card, Where to look next, What you are learning, the full Your hypothesis block and Your turn.
 - **Example check.** An example the learner brings gets a short check against the structure, then Your turn.
 - **On request.** More evidence, evidence for one row, the map view, the summary card, future trajectories and the research notebook run when the learner asks in their own words. Several requests in one message run as one piece of work: show a map once, and give one What you are learning table, one Your hypothesis block and one Your turn at the end.
@@ -372,7 +373,7 @@ This branch is for Claude. Lessons and passes work on a free account: tables, ma
 | `references/lesson-pack.md` | Menu items A to E: writing the prompt, running it, and the lesson. For the core loop it is the only reference to read |
 | `references/course-map.md` | F; Go deeper; a recommendation that uses a lecture pairing or template page; a technique label in doubt |
 | `references/paths.md` | Go deeper; the example check; evidence, futures, map-view and summary passes; a plate the learner asks for |
-| `references/research-record.md` | Every lesson: the research record (competing hypotheses, Johari Window, Culture Map) and the option cards |
+| `references/research-record.md` | Starting or updating the notebook, or "show my research record". The lesson has what it needs in `references/lesson-pack.md` |
 | `references/research-notebook.md` | Any request for a notebook or to organize the analysis into a document |
 | `references/learning-checks.md` | Go deeper and on-request passes (the lesson uses the checks in the lesson pack) |
 | `references/workshop-registry.md` | Identifying a paste from an unfamiliar assistant; a prompt that pairs two techniques; a run that fails in a way the lesson pack does not cover |
