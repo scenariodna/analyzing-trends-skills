@@ -2,9 +2,9 @@
 
 Package history for maintainers. Do not surface it in learner-facing output unless asked.
 
-## 3.2.5-rc.1 (Claude, test build, 28 December 2026)
+## 3.2.5 (Claude, released 28 December 2026)
 
-Parent 3.2.4. (1) The lesson widget is drawn by a stored template (widget/lesson-v1.js in the public repository, loaded through jsDelivr at a fixed commit), so Claude writes only the lesson's content once: about 4,300 characters instead of about 13,600, and no render command. Output is character-identical to render_lesson_widget.py, which stays as the fallback. If the file cannot load, the content shows as plain text. (2) The signal sheet moved to references/signal-sheet.md and the example is compact, so lesson-pack.md loads in one read. (3) A Johari map example. Lesson parts, searches, maps, method and the ChatGPT edition unchanged.
+Parent 3.2.4. (1) The lesson widget is drawn by a stored template (widget/lesson-v1.js in the public repository, loaded through jsDelivr at a fixed commit), so Claude writes only the lesson's content once: about 4,300 characters instead of about 13,600, and no render command. Output is character-identical to render_lesson_widget.py, which stays as the fallback. If the file cannot load, the content shows as plain text. (2) The signal sheet moved to references/signal-sheet.md and the example is compact, so lesson-pack.md loads in one read. (3) A Johari map example. Lesson parts, searches, maps, method and the ChatGPT edition unchanged. Timed on one run-club lesson: the widget took 11 seconds, 36 on 3.2.4.
 
 ## 3.2.4 (Claude, released 28 December 2026)
 

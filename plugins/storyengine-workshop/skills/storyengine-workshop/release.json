@@ -1,9 +1,9 @@
 {
   "name": "storyengine-workshop",
-  "version": "3.2.5-rc.1",
-  "package_id": "storyengine-workshop-3.2.5-rc.1",
-  "archive_name": "storyengine-workshop-3.2.5-rc.1.zip",
-  "status": "test build 28 December 2026, not released",
+  "version": "3.2.5",
+  "package_id": "storyengine-workshop-3.2.5",
+  "archive_name": "storyengine-workshop-3.2.5.zip",
+  "status": "released 28 December 2026",
   "hosts": [
     "claude"
   ],
@@ -34,7 +34,7 @@
   "gateway_url": "https://storyengine.scenariodna.com/",
   "interaction_default": "manual",
   "changes": [
-    "3.2.5-rc.1 Claude test build (28 December 2026): (1) The lesson widget is drawn by a stored template (widget/lesson-v1.js in the public repository, loaded through jsDelivr at a fixed commit), so Claude writes only the lesson's content once: about 4,300 characters instead of about 13,600, and no render command. Output is character-identical to render_lesson_widget.py, which stays as the fallback. If the file cannot load, the content shows as plain text. (2) The signal sheet moved to references/signal-sheet.md and the example is compact, so lesson-pack.md loads in one read. (3) A Johari map example. Lesson parts, searches, maps, method and the ChatGPT edition unchanged.",
+    "3.2.5 Claude edition (28 December 2026), approved by Tim Stock 28 December 2026, on 3.2.4: (1) The lesson widget is drawn by a stored template (widget/lesson-v1.js in the public repository, loaded through jsDelivr at a fixed commit), so Claude writes only the lesson's content once: about 4,300 characters instead of about 13,600, and no render command. Output is character-identical to render_lesson_widget.py, which stays as the fallback. If the file cannot load, the content shows as plain text. (2) The signal sheet moved to references/signal-sheet.md and the example is compact, so lesson-pack.md loads in one read. (3) A Johari map example. Lesson parts, searches, maps, method and the ChatGPT edition unchanged. Timed on one run-club lesson: the widget took 11 seconds, 36 on 3.2.4.",
     "3.2.4 Claude edition (28 December 2026), approved by Tim Stock 28 December 2026, on 3.2.3: speed without less research, from Tim's run-club test (a little over 3 minutes; recent runs about 2:30; Tim: never much past 3 minutes, and the extra searching stays). (1) Same research, fewer rounds: the first batch is one search per table row plus one for the example card, sent with the first wait; every follow-up (thin rows, original publishers, dates, pages to open) is listed at once and sent together, beside the next wait when StoryEngine is still writing, so it fills StoryEngine's silence; one last round only for what the reply itself raises. (2) A filled lesson.json in lesson-pack.md (card, map, record, option cards) that the tests render, so the widget is built once. (3) render_lesson_widget.py lists every problem in a refused file at once and fixes the slips that cost rebuilds (numbered hypothesis text, map items given as objects, a cell given as one string). (4) The widget's style block writes its colour fallbacks once (about 5% shorter to write out); screenshots at 680 and 360 px, with and without host colours, are pixel-identical to 3.2.3. Lesson parts, maps, method, word limits and the ChatGPT edition unchanged.",
     "3.2.3 Claude edition (27 December 2026): From Tim's live run on 27 December, where a prompt that asked for a five-line ending and no verdict came back without the cards. (1) The heading and space above the option cards now appear; two files used different names for the heading, so the Suggested card sat directly against the section above. (2) The competing hypotheses table can be drawn with every mark open and no leading row. (3) Two reply rules and a fifth pre-send check: a requested ending is added after the full lesson, never in place of it; a request for no verdict holds back only the marks, the leading row and the evidence roles.",
     "3.2.2 Claude edition (27 December 2026): one addition, the signal sheet. A request for signals across every force (14 signals for PESTELE) took about six minutes on Claude 3.2.1 because the reply delivered the whole lesson as well and ran repeated search rounds. The first reply is now one table from one search batch (one search per force), and the full lesson follows on request. The normal lesson is unchanged. Also in the Claude edition: the lesson pack now prints the record and option slot shapes, so a lesson no longer opens two scripts, research-record.md and course-map.md to find them.",
@@ -85,7 +85,7 @@
     "ChatGPT GPTs are maintained separately; parity notes are in references/release-notes.md."
   ],
   "files": {
-    "SKILL.md": "4a97bdfeb7ce31eee7dd1cc2671738eedd015d6480eab172d4f48a20cb42328a",
+    "SKILL.md": "6f92fcf4b4f1d97870913f973184f597a7608cacc0c5e3c00bc0f95e21a75d21",
     "assets/icon.svg": "e9301497fa98ef56aaca7ede0857b9a18dc06c34040f0679c609a6bf49b1d38b",
     "assets/one-sheet/futures-layout-reference.png": "224efc7f3759a97c359cbf6d185d28f636087b7bf3584e0a4876d96500af4256",
     "assets/one-sheet/gold-standard-one-sheet.png": "0ebd71851ad3009552304d0e43bcf3a8b58752ab0593a44b68506dd6512ba3bc",
@@ -131,9 +131,9 @@
     "references/project/source-documents/final-project-template-spring-2026.pdf": "138d18999ea04132077a48711756f2c0eb10892e366dfee7e8810e163431acf2",
     "references/project/stages.md": "5783d62cd21092f25f297d9b0cfb47cce30550835407fa4b66bd7f607e4bdc95",
     "references/project/storyengine-in-the-project.md": "6da432c2106d5b1f39558a2ef4d1dd0cf1f674b8283a2dc57254f243e3e2ba3c",
-    "references/provenance.md": "52f4b6c695319aea007baa298841dea8d8abc1cf77230f811299cdba582d1ade",
+    "references/provenance.md": "2a86c1f6439a89e572dd56505495ce4f4cf42e2c6f27e8193ca538dbf4d9f4f3",
     "references/quick-start.md": "ee536a0791ebd788d3f9a39e31796cd8b400c3ba9e7a4c5bab32697d0ab805ff",
-    "references/release-notes.md": "ea88cab46d51e01225c88a5c8daa29c1a9b9c24a82083c8d54264affa411f02c",
+    "references/release-notes.md": "31a8c2257ddf29614749b3337a862eb212c47a95bb964da7fd5955730ebacc2e",
     "references/research-notebook.md": "5de6769e884a2ab6545c4d8b1726f5de55b58166c83bddb2577a77418ad3e274",
     "references/research-record.md": "67cbc1a1aba13bdd773ab2c244a9faba5ff73149c4df2a6f1685d306418f18c3",
     "references/signal-sheet.md": "e1fe75f79aaa050925e53b48cf72ed594e5bda88db236e467f07a626d67e157a",
