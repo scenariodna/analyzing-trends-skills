@@ -2,6 +2,10 @@
 
 Package history for maintainers. Do not surface it in learner-facing output unless asked.
 
+## 3.2.4 (Claude, released 28 December 2026)
+
+Parent 3.2.3. speed without less research, from Tim's run-club test (a little over 3 minutes; recent runs about 2:30; Tim: never much past 3 minutes, and the extra searching stays). (1) Same research, fewer rounds: the first batch is one search per table row plus one for the example card, sent with the first wait; every follow-up (thin rows, original publishers, dates, pages to open) is listed at once and sent together, beside the next wait when StoryEngine is still writing, so it fills StoryEngine's silence; one last round only for what the reply itself raises. (2) A filled lesson.json in lesson-pack.md (card, map, record, option cards) that the tests render, so the widget is built once. (3) render_lesson_widget.py lists every problem in a refused file at once and fixes the slips that cost rebuilds (numbered hypothesis text, map items given as objects, a cell given as one string). (4) The widget's style block writes its colour fallbacks once (about 5% shorter to write out); screenshots at 680 and 360 px, with and without host colours, are pixel-identical to 3.2.3. Lesson parts, maps, method, word limits and the ChatGPT edition unchanged.
+
 ## 3.2.3 (Claude, released 27 December 2026)
 
 Parent 3.2.2. From Tim's live run on 27 December, where a prompt that asked for a five-line ending and no verdict came back without the cards. (1) The heading and space above the option cards now appear; two files used different names for the heading, so the Suggested card sat directly against the section above. (2) The competing hypotheses table can be drawn with every mark open and no leading row. (3) Two reply rules and a fifth pre-send check: a requested ending is added after the full lesson, never in place of it; a request for no verdict holds back only the marks, the leading row and the evidence roles. Lessons, maps, method and signal sheet unchanged.

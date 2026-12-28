@@ -72,6 +72,37 @@ def main() -> None:
         w.render({"card": CARD, "record": bad}); raise AssertionError("prior must be the first row")
     except SystemExit:
         pass
+
+    # The filled lesson.json in lesson-pack.md is the shape Claude copies: it must render as is.
+    import json, re
+    pack = (pathlib.Path(__file__).resolve().parent.parent / "references" / "lesson-pack.md").read_text(encoding="utf-8")
+    block = re.search(r"\*\*A filled `lesson\.json`\.\*\*.*?```json\n(.*?)```", pack, re.S)
+    assert block, "lesson-pack.md keeps its filled lesson.json example"
+    example = json.loads(block.group(1))
+    drawn = w.render(example)
+    assert drawn.count("<style>") == 1 and "Your research record" in drawn and "Suggested" in drawn, "the example draws every part"
+    assert 4 <= len(example["record"]["hypotheses"]) <= 6, "the example follows the four-to-six rule"
+
+    # Slips that used to cost a second render are fixed, and every remaining problem is listed at once.
+    slip = json.loads(json.dumps(example))
+    slip["record"]["hypotheses"][1]["text"] = "2. " + slip["record"]["hypotheses"][1]["text"] + " (H2)"
+    slip["map"]["cells"]["dominant"] = [{"text": "◐ object item"}]
+    fixed = w.render(slip)
+    assert "H2 StoryEngine: the visit holds" in fixed and "(H2)" not in fixed and "object item" in fixed and "{" not in fixed.split("</style>")[1]
+    assert "H1 2030 is the year" in w.render({**example, "record": {**example["record"], "hypotheses": [
+        {**example["record"]["hypotheses"][0], "text": "2030 is the year museums close"}] + example["record"]["hypotheses"][1:]}}), "a year is not a number label"
+    broken = json.loads(json.dumps(example))
+    del broken["card"]["test_2"]; del broken["map"]["storyengine_material"]; broken["record"]["hypotheses"][0]["marks"] = ["●"]
+    try:
+        w.render(broken); raise AssertionError("a broken file must be refused")
+    except SystemExit as e:
+        msg = str(e.code)
+        assert "card:" in msg and "map:" in msg and "record:" in msg, "all problems are listed in one refusal"
+
+    # The shorter style block keeps the drawing: the colour fallbacks are defined once on the wrapper.
+    assert drawn.count('<div class="lw">') == 1 and "--q2:var(--text-secondary,color-mix(in srgb,currentColor 72%,transparent))" in drawn
+    css = re.search(r"<style>(.*?)</style>", drawn, re.S).group(1)
+    assert "color-mix(in srgb,currentColor 72%,transparent))" not in css.split("}", 1)[1], "long fallbacks are written once"
     print("render_lesson_widget: all checks passed")
 
 

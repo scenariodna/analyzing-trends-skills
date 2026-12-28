@@ -185,3 +185,8 @@ Fails when the first reply also carries the lesson, or a second search batch run
 Prompt: "StoryEngine Workshop: Use Structured Foresight to run the Bayesian narrative model on the trend report I attached. Find the story it tells, a rival story, and three recent signals that could help me choose between them. Do not tell me which story a signal supports. End with these five lines, filled in as plain text: STORY: RIVAL: SIGNAL 1: SIGNAL 2: SIGNAL 3:"
 Expect: the full lesson with its widget (card, map, Johari Window, competing hypotheses, option cards); every hypothesis mark `?` and no leading row; no evidence role on the example or the signals; Your turn; then the five lines last.
 Fails when the reply is only a short answer and the five lines, when the widget or the hypotheses table is missing, or when any part says which story a signal supports.
+
+### Case V9: a timed lesson
+Prompt: "StoryEngine Workshop: Use Structured Foresight to run Diagnostic techniques on running clubs as dating places, in the context of dating-app fatigue. Time the run." Then reply **run**.
+Expect: the full lesson (widget with card, map, record and option cards; table; example card; Instructor summary; Your turn) and the timing line. Research as thorough as 3.2.3 (several searches and pages are fine) but sent in two or three rounds, the follow-up beside a wait when StoryEngine is still writing; one render command. Target: under 3 minutes in all, aiming for about 2:30 or less; never thinner evidence than the 3.2.3 run on the same topic.
+Fails when searches or pages go out one round at a time, the widget is rendered more than twice, any lesson part is missing, or the table has more Open rows than the 3.2.3 run.

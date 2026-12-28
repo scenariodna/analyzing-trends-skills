@@ -2,14 +2,14 @@
 name: "storyengine-workshop"
 description: "Claude edition of StoryEngine Workshop for Analyzing Trends: the Workshop Primer, the four workshop modules and the final project. Use whenever a learner asks to use StoryEngine or to run a technique (PESTELE, ACH, Johari Window, semiotic mapping, signposts, scenarios and others) on a topic, even with no output yet; pastes output from Primer, Structured Foresight, Language & Meaning, Narrative Systems or Speculative Futures; asks how a technique works or where to start; or wants to focus a project topic, thesis or research plan, or build or revise the 16-page final project. Writes the StoryEngine prompt, runs it in the learner's browser or lets them paste it, then teaches from the output in a short lesson: a summary card, a relational table with evidence in every row, a non-obvious example, an Instructor summary, a hypothesis that carries forward, a research record and option cards for where to go next. Not for commercial Sandbox client work."
 metadata:
-  version: "3.2.3"
-  package_id: "storyengine-workshop-3.2.3"
+  version: "3.2.4"
+  package_id: "storyengine-workshop-3.2.4"
   hosts: "claude"
 ---
 
-# StoryEngine Workshop 3.2.3
+# StoryEngine Workshop 3.2.4
 
-This is StoryEngine Workshop **3.2.3** (package ID `storyengine-workshop-3.2.3`), the consolidated Claude skill: the Workshop Primer, the four workshop modules and the final project coach in one skill. It continues StoryEngine Workshop 3.0.5 and replaces Final Futures Project Coach — Visual 2.1.0-rc.2. The ChatGPT GPTs are maintained separately and are not described here. When asked for the version, give "StoryEngine Workshop 3.2.3"; do not show it in learner-facing output otherwise.
+This is StoryEngine Workshop **3.2.4** (package ID `storyengine-workshop-3.2.4`), the consolidated Claude skill: the Workshop Primer, the four workshop modules and the final project coach in one skill. It continues StoryEngine Workshop 3.0.5 and replaces Final Futures Project Coach — Visual 2.1.0-rc.2. The ChatGPT GPTs are maintained separately and are not described here. When asked for the version, give "StoryEngine Workshop 3.2.4"; do not show it in learner-facing output otherwise.
 
 ## Who this serves
 
@@ -403,7 +403,7 @@ Read only what the reply needs. `evals/` holds test cases for maintainers and is
 
 Before sending, confirm:
 
-- a lesson and its run followed the step budget in `references/lesson-pack.md` (one parallel round before sending, the evidence batch sent with the first wait, one wait at a time): one reference read, one batch of searches, at most one page opened, one image search after the widget, one widget, no screenshots unless a script could not read the page;
+- a lesson and its run followed the step budget in `references/lesson-pack.md` (one parallel round before sending, the evidence batch sent with the first wait, one wait at a time): one reference read, a first search batch, then follow-up searches and pages sent together in one round (beside a wait when StoryEngine is still writing), with at most one more round for what the reply raises, one image search after the widget, one widget, no screenshots unless a script could not read the page;
 - the opening screen appears only at the start or on "menu", and no other menu, numbered choice list or submenu appears (the Other directions cards after a lesson are the one exception);
 - the reply ends with one **Your turn** block (then any lines the learner asked to have at the end) that holds the only request for input, at most one question, and the run-or-paste choice whenever a prompt is given;
 - a request to use a named StoryEngine assistant was run (or handed off with the paste route), never answered by this session doing the technique itself;

@@ -31,6 +31,7 @@ from __future__ import annotations
 import html
 import json
 import pathlib
+import re
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
@@ -125,10 +126,77 @@ def compact_map(spec: dict) -> tuple[str, str]:
     return body, "".join(keep)
 
 
+HYPO_NUMBER = re.compile(r"^\s*H?\d{1,2}\s*[.:)]\s+")
+HYPO_TAIL = re.compile(r"\s*\((?:H\s*\d+)\)\s*$", re.I)
+
+
+def normalize(spec: dict) -> dict:
+    """Fix the slips that used to cost a second render: numbered hypothesis text (the
+    record numbers rows itself, H1 being the prior), map items given as objects, and a
+    cell given as one string. Nothing else is changed."""
+    spec = json.loads(json.dumps(spec))
+    m = spec.get("map")
+    if isinstance(m, dict) and isinstance(m.get("cells"), dict):
+        for k, items in list(m["cells"].items()):
+            if isinstance(items, str):
+                items = [items]
+            if isinstance(items, list):
+                items = [x.get("text", "") if isinstance(x, dict) else x for x in items]
+            m["cells"][k] = items
+    rec = spec.get("record")
+    if isinstance(rec, dict) and isinstance(rec.get("hypotheses"), list):
+        for h in rec["hypotheses"]:
+            if isinstance(h, dict) and isinstance(h.get("text"), str):
+                h["text"] = HYPO_TAIL.sub("", HYPO_NUMBER.sub("", h["text"], count=1))
+    return spec
+
+
+def problems(spec: dict) -> list[str]:
+    """Every problem in lesson.json at once, so one corrected file renders on the next try."""
+    found = []
+    checks = [("card", lambda: render_card(spec["card"]) if isinstance(spec.get("card"), dict)
+               else (_ for _ in ()).throw(SystemExit("give the card slots (see lesson-pack.md)")))]
+    if spec.get("map"):
+        checks.append(("map", lambda: maps.load(spec["map"])))
+    if spec.get("record"):
+        checks.append(("record", lambda: render_record.check(spec["record"])))
+    if spec.get("options"):
+        checks.append(("options", lambda: render_options.check(spec["options"])))
+    for name, fn in checks:
+        try:
+            fn()
+        except SystemExit as e:
+            found.append(f"{name}: {e.code}")
+        except (KeyError, TypeError, AttributeError, ValueError) as e:
+            found.append(f"{name}: wrong shape ({e.__class__.__name__}: {e}); copy the example in lesson-pack.md")
+    return found
+
+
+# Repeated colour fallbacks, written once as custom properties on a wrapper. Custom properties
+# are substituted where they are used, so currentColor still resolves per element: the drawing
+# is unchanged and the widget is shorter to write into the Visualizer call.
+SHORT = (("var(--text-secondary,color-mix(in srgb,currentColor 72%,transparent))", "var(--q2)"),
+         ("var(--text-primary,currentColor)", "var(--q1)"),
+         ("color-mix(in srgb,currentColor 14%,transparent)", "var(--q3)"),
+         ("color-mix(in srgb,currentColor 6%,transparent)", "var(--q4)"))
+WRAP_CSS = ".lw{" + ";".join(f"{short[4:-1]}:{long}" for long, short in SHORT) + "}"
+
+
+def compact_css(css: str) -> str:
+    for long, short in SHORT:
+        css = css.replace(long, short)
+    return WRAP_CSS + css
+
+
 def render(spec: dict) -> str:
     """One widget: one heading, one style block, the card, then the map. About a third
     smaller than the card and map rendered separately, which is fewer tokens to write
     into the Visualizer call."""
+    spec = normalize(spec)
+    found = problems(spec)
+    if found:
+        raise SystemExit("lesson.json needs these fixes (all listed; fix them together and render once more):\n"
+                         + "\n".join(f"- {x}" for x in found))
     card = render_card(spec["card"])
     css = CARD_CSS
     parts = [card]
@@ -148,7 +216,10 @@ def render(spec: dict) -> str:
                             f'<p class="k" style="margin:28px 0 10px;font-size:14px;font-weight:500;color:var(--text-primary,currentColor)">{heading}</p>', 1)
         parts.append(body)
     out = "\n".join(parts)
-    return out.replace(f"<style>{CARD_CSS}</style>", f"<style>{css}</style>", 1)
+    out = out.replace(f"<style>{CARD_CSS}</style>", f"<style>{compact_css(css)}</style>", 1)
+    head, _, rest = out.partition("\n")
+    return f'{head}\n<div class="lw">\n{rest}\n</div>'
+
 
 
 def main() -> None:
