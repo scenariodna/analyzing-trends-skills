@@ -2,6 +2,10 @@
 
 Package history for maintainers. Do not surface it in learner-facing output unless asked.
 
+## 3.2.5-rc.1 (Claude, test build, 28 December 2026)
+
+Parent 3.2.4. (1) The lesson widget is drawn by a stored template (widget/lesson-v1.js in the public repository, loaded through jsDelivr at a fixed commit), so Claude writes only the lesson's content once: about 4,300 characters instead of about 13,600, and no render command. Output is character-identical to render_lesson_widget.py, which stays as the fallback. If the file cannot load, the content shows as plain text. (2) The signal sheet moved to references/signal-sheet.md and the example is compact, so lesson-pack.md loads in one read. (3) A Johari map example. Lesson parts, searches, maps, method and the ChatGPT edition unchanged.
+
 ## 3.2.4 (Claude, released 28 December 2026)
 
 Parent 3.2.3. speed without less research, from Tim's run-club test (a little over 3 minutes; recent runs about 2:30; Tim: never much past 3 minutes, and the extra searching stays). (1) Same research, fewer rounds: the first batch is one search per table row plus one for the example card, sent with the first wait; every follow-up (thin rows, original publishers, dates, pages to open) is listed at once and sent together, beside the next wait when StoryEngine is still writing, so it fills StoryEngine's silence; one last round only for what the reply itself raises. (2) A filled lesson.json in lesson-pack.md (card, map, record, option cards) that the tests render, so the widget is built once. (3) render_lesson_widget.py lists every problem in a refused file at once and fixes the slips that cost rebuilds (numbered hypothesis text, map items given as objects, a cell given as one string). (4) The widget's style block writes its colour fallbacks once (about 5% shorter to write out); screenshots at 680 and 360 px, with and without host colours, are pixel-identical to 3.2.3. Lesson parts, maps, method, word limits and the ChatGPT edition unchanged.

@@ -1,5 +1,6 @@
 # Methodology provenance
 
+- **Test build (3.2.5-rc.1):** package ID `storyengine-workshop-3.2.5-rc.1`, prepared 28 December 2026. Parent 3.2.4. Stored lesson template, one-read lesson pack, Johari map example. Not released.
 - **Release (3.2.4):** package ID `storyengine-workshop-3.2.4`, approved by Tim Stock 28 December 2026. Parent 3.2.3. Speed without less research: follow-up searches and pages sent together, during StoryEngine's wait; a filled lesson.json example, a widget script that lists every problem at once, a shorter style block.
 - **Release (3.2.3):** package ID `storyengine-workshop-3.2.3`, approved by Tim Stock 27 December 2026. Parent 3.2.2. Option-card heading, open hypotheses table, fixed-ending and no-verdict rules.
 - **Release (3.2.2):** package ID `storyengine-workshop-3.2.2`, approved by Tim Stock 27 December 2026. Parent 3.2.1. Signal sheet for requests that ask for signals across every force.

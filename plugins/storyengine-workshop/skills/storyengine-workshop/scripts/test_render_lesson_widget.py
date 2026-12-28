@@ -76,12 +76,17 @@ def main() -> None:
     # The filled lesson.json in lesson-pack.md is the shape Claude copies: it must render as is.
     import json, re
     pack = (pathlib.Path(__file__).resolve().parent.parent / "references" / "lesson-pack.md").read_text(encoding="utf-8")
-    block = re.search(r"\*\*A filled `lesson\.json`\.\*\*.*?```json\n(.*?)```", pack, re.S)
+    block = re.search(r"\*\*The filled content\.\*\*.*?```json\n(.*?)```", pack, re.S)
     assert block, "lesson-pack.md keeps its filled lesson.json example"
     example = json.loads(block.group(1))
     drawn = w.render(example)
     assert drawn.count("<style>") == 1 and "Your research record" in drawn and "Suggested" in drawn, "the example draws every part"
     assert 4 <= len(example["record"]["hypotheses"]) <= 6, "the example follows the four-to-six rule"
+
+    # The Johari example draws too, with the record showing only the hypotheses.
+    joh = re.search(r"\*\*A Johari map\*\*.*?```json\n(.*?)```", pack, re.S)
+    jo = {**example, **json.loads("{" + joh.group(1) + "}"), "record": {**example["record"], "show": ["hypotheses"]}}
+    assert "Hidden / Facade" in w.render(jo), "the Johari example draws"
 
     # Slips that used to cost a second render are fixed, and every remaining problem is listed at once.
     slip = json.loads(json.dumps(example))

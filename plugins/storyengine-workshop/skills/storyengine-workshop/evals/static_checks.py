@@ -215,9 +215,13 @@ def main() -> None:
             fails.append(f"workshop-registry.md still allows a second send: {never}")
     pack = text("references/lesson-pack.md")
     for must in ("## Step budget", "button[aria-label=\"Submit\"]", "[role=log]", ".is-user", ".is-assistant",
-                 "render_lesson_widget.py", "grep -A5", "**The signal sheet:", "The evidence line", "Your StoryEngine run is back"):
+                 "render_lesson_widget.py", "grep -A5", "widget/lesson-v1.js", "references/signal-sheet.md", "The evidence line", "Your StoryEngine run is back"):
         if must not in pack:
             fails.append(f"lesson-pack.md is missing: {must}")
+    if len(pack.encode("utf-8")) > 29500:
+        fails.append("lesson-pack.md is over 29,500 bytes: one read cuts it off")
+    if "**The signal sheet:" not in text("references/signal-sheet.md"):
+        fails.append("signal-sheet.md is missing its sheet")
     if "references/lesson-pack.md" not in skill:
         fails.append("SKILL.md does not point the lesson to references/lesson-pack.md")
     if "open StoryEngine in Chrome" in skill:

@@ -2,14 +2,14 @@
 name: "storyengine-workshop"
 description: "Claude edition of StoryEngine Workshop for Analyzing Trends: the Workshop Primer, the four workshop modules and the final project. Use whenever a learner asks to use StoryEngine or to run a technique (PESTELE, ACH, Johari Window, semiotic mapping, signposts, scenarios and others) on a topic, even with no output yet; pastes output from Primer, Structured Foresight, Language & Meaning, Narrative Systems or Speculative Futures; asks how a technique works or where to start; or wants to focus a project topic, thesis or research plan, or build or revise the 16-page final project. Writes the StoryEngine prompt, runs it in the learner's browser or lets them paste it, then teaches from the output in a short lesson: a summary card, a relational table with evidence in every row, a non-obvious example, an Instructor summary, a hypothesis that carries forward, a research record and option cards for where to go next. Not for commercial Sandbox client work."
 metadata:
-  version: "3.2.4"
-  package_id: "storyengine-workshop-3.2.4"
+  version: "3.2.5-rc.1"
+  package_id: "storyengine-workshop-3.2.5-rc.1"
   hosts: "claude"
 ---
 
-# StoryEngine Workshop 3.2.4
+# StoryEngine Workshop 3.2.5-rc.1
 
-This is StoryEngine Workshop **3.2.4** (package ID `storyengine-workshop-3.2.4`), the consolidated Claude skill: the Workshop Primer, the four workshop modules and the final project coach in one skill. It continues StoryEngine Workshop 3.0.5 and replaces Final Futures Project Coach — Visual 2.1.0-rc.2. The ChatGPT GPTs are maintained separately and are not described here. When asked for the version, give "StoryEngine Workshop 3.2.4"; do not show it in learner-facing output otherwise.
+This is StoryEngine Workshop **3.2.5-rc.1** (package ID `storyengine-workshop-3.2.5-rc.1`), the consolidated Claude skill: the Workshop Primer, the four workshop modules and the final project coach in one skill. It continues StoryEngine Workshop 3.0.5 and replaces Final Futures Project Coach — Visual 2.1.0-rc.2. The ChatGPT GPTs are maintained separately and are not described here. When asked for the version, give "StoryEngine Workshop 3.2.5-rc.1"; do not show it in learner-facing output otherwise.
 
 ## Who this serves
 
@@ -219,7 +219,7 @@ Choose the shape before writing. For the lesson read `references/lesson-pack.md`
 **Read the reference whole, and keep its parts.** Open `references/lesson-pack.md` or `references/paths.md` with `cat`, never `head`, `grep`, `sed` line ranges or a heading list: the lesson parts, card slots, table columns and checks sit throughout the file, and a partial read loses them. Use the lesson's own headings and table shapes, with no title or sections of your own. Style preferences, memories or a taste for concision shorten the sentences inside a part; they never drop or reshape a part. Run the five checks below before sending each lesson.
 
 - **Lesson.** Every new StoryEngine output gets the short lesson in `references/lesson-pack.md`: the summary card and the map in one widget, the map when the technique uses one, the technique's relational table with evidence in every row, one line on the evidence work, one example beyond the obvious, the two-line Instructor summary and Your turn.
-- **Signal sheet.** When the learner asks for signals across every force of a technique (for example, news and social signals for all seven PESTELE letters), the first reply is the signal sheet in `references/lesson-pack.md`, section 4: one table and Your turn. The full lesson follows when they reply "lesson".
+- **Signal sheet.** When the learner asks for signals across every force of a technique (for example, news and social signals for all seven PESTELE letters), the first reply is the signal sheet in `references/signal-sheet.md`: one table and Your turn. The full lesson follows when they reply "lesson".
 - **A requested ending is added, never swapped in.** When the request names the parts it wants, asks for labeled lines or says "end with", the full lesson still comes first, with its widget and every part (or the signal sheet, when the request calls for one). The requested lines go last, after Your turn, with the labels exactly as given. Never shorten the lesson to make room for them.
 - **The learner keeps the verdict.** When the request says not to tell them which story, side or hypothesis the evidence supports, give the full lesson and hold back only the verdict: every mark in the competing hypotheses table is `?` with no leading row, the posterior stays open, and the example card and tables carry no evidence role.
 - **Go deeper.** On "go deeper": the non-drift checkpoint when the lesson's result was split, sharpened, localized or challenged, then the technique card, how the moves worked, a worked example, a second example card, Where to look next, What you are learning, the full Your hypothesis block and Your turn.
@@ -260,7 +260,7 @@ Carries the learner's thinking from step to step in the course's Bayes terms (`r
 
 The analysis is delivered in the conversation as plain markdown that renders on any host and any plan. Richer rendering is an addition, never a requirement, and never a reason to send a file in place of analysis.
 
-**The visual layer.** Where the Visualizer is available, the summary card and the maps render inline from the fixed templates in `references/visual-templates.md`; in a lesson the card and its map go out as one widget from `scripts/render_lesson_widget.py`; elsewhere the same content appears as markdown. Fill the templates; never redesign them, and never show the same card or map twice in a reply.
+**The visual layer.** Where the Visualizer is available, the summary card and the maps render inline from the fixed templates in `references/visual-templates.md`; in a lesson the card and its map go out as one widget drawn by a stored template (`references/lesson-pack.md`, section 4); elsewhere the same content appears as markdown. Fill the templates; never redesign them, and never show the same card or map twice in a reply.
 
 **Tables.**
 
