@@ -1,5 +1,5 @@
 /* StoryEngine Workshop lesson widget, template v1. Draws the summary card, map, research
-   record and option cards from window.LESSON. Styles, colours and map geometry are generated
+   record and option cards when the widget calls drawLesson(content). Styles, colours and map geometry are generated
    from the skill's own render scripts; do not edit them here. Never change a published
    version: publish a new one, so earlier lessons keep their design. */
 (function (root) {
@@ -193,10 +193,12 @@
   }
 
   if (typeof module !== "undefined" && module.exports) { module.exports = { render: render }; return; }
-  var el = document.getElementById("lesson");
-  try { el.innerHTML = render(root.LESSON); }
-  catch (e) {
-    el.innerHTML = '<p style="font-size:14px;margin:0 0 6px;color:var(--text-primary)">This card could not be drawn. Ask Claude to fix it:</p><ul style="font-size:13px;margin:0;padding-left:18px;color:var(--text-secondary)">' +
-      (e.list || [e.message]).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>";
-  }
+  root.drawLesson = function (spec) {
+    var el = document.getElementById("lesson");
+    try { el.innerHTML = render(spec); }
+    catch (e) {
+      el.innerHTML = '<p style="font-size:14px;margin:0 0 6px;color:var(--text-primary)">This card could not be drawn. Ask Claude to fix it:</p><ul style="font-size:13px;margin:0;padding-left:18px;color:var(--text-secondary)">' +
+        (e.list || [e.message]).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>";
+    }
+  };
 })(typeof window !== "undefined" ? window : this);
